@@ -700,8 +700,8 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-top: clamp(72px, 9vh, 96px);
-  padding-bottom: clamp(20px, 3vh, 36px);
+  padding-top: clamp(72px, 8.5vh, 92px);
+  padding-bottom: clamp(16px, 2.5vh, 28px);
 }
 
 .gj-gate-inner {
@@ -710,7 +710,7 @@
 
 .gj-gate-head {
   position: relative;
-  margin-bottom: clamp(18px, 2.6vh, 28px);
+  margin-bottom: clamp(14px, 2.2vh, 24px);
 }
 
 .gj-t5 {
@@ -721,7 +721,12 @@
 
 .gj-banner {
   position: relative;
-  height: clamp(300px, 54svh, 540px);
+  width: 100%;
+  max-width: min(100%, calc((100svh - 260px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  height: auto;
+  min-height: 280px;
+  margin: 0 auto;
   border-radius: 16px;
   overflow: hidden;
   background: #141414;
@@ -752,6 +757,10 @@
   background: #141320;
 }
 
+.gj-gate-slide:first-child {
+  background: linear-gradient(180deg, #171236 0%, #1d1447 50%, #120e2b 100%);
+}
+
 .gj-banner img,
 .gj-banner-vid {
   position: absolute;
@@ -761,6 +770,11 @@
   object-fit: cover;
   object-position: 50% 30%;
   opacity: 1;
+}
+
+.gj-banner-vid {
+  object-fit: contain;
+  object-position: 50% 50%;
 }
 
 .gj-banner-scrim {
@@ -3097,6 +3111,8 @@
   }
 
   .gj-banner {
+    max-width: 100%;
+    aspect-ratio: auto;
     height: clamp(340px, 52svh, 420px);
   }
 

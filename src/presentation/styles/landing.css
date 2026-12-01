@@ -700,8 +700,8 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-top: clamp(72px, 8.5vh, 92px);
-  padding-bottom: clamp(16px, 2.5vh, 28px);
+  padding-top: clamp(84px, 10.5vh, 108px);
+  padding-bottom: clamp(20px, 3vh, 32px);
 }
 
 .gj-gate-inner {
@@ -710,11 +710,13 @@
 
 .gj-gate-head {
   position: relative;
-  margin-bottom: clamp(14px, 2.2vh, 24px);
+  width: 100%;
+  max-width: min(840px, 100%, calc((100svh - 320px) * 16 / 9));
+  margin: 0 auto clamp(16px, 2.2vh, 24px);
 }
 
 .gj-t5 {
-  right: 9%;
+  right: 4%;
   bottom: 6px;
   --r: 9deg;
 }
@@ -722,10 +724,10 @@
 .gj-banner {
   position: relative;
   width: 100%;
-  max-width: min(100%, calc((100svh - 260px) * 16 / 9));
+  max-width: min(840px, 100%, calc((100svh - 320px) * 16 / 9));
   aspect-ratio: 16 / 9;
   height: auto;
-  min-height: 280px;
+  min-height: 240px;
   margin: 0 auto;
   border-radius: 16px;
   overflow: hidden;

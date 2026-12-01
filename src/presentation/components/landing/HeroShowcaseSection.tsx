@@ -83,7 +83,12 @@ export function HeroShowcaseSection({
         <div className="gj-deck" aria-hidden="true">
           {DECK1_ASSETS.map((item, i) => {
             if (item.kind === "cutout") {
-              const bgCls = item.theme === "sky" ? "gj-s1-sky" : "gj-s1-rose"
+              const bgCls =
+                item.theme === "sky"
+                  ? "gj-s1-sky"
+                  : item.theme === "sunburst"
+                    ? "gj-s1-sunburst"
+                    : "gj-s1-rose"
               return (
                 <div
                   key={`${item.path}-${i}`}
@@ -160,9 +165,7 @@ export function HeroShowcaseSection({
             }
             if (item.kind === "showcase") {
               const isMint = item.theme === "mint"
-              const isSun = item.theme === "sunburst"
-              const isLight = isMint || isSun
-              const bgCls = isMint ? "gj-s1-mint" : isSun ? "gj-s1-sunburst" : item.theme === "dark" ? "gj-s1-dark" : "gj-s1-teal"
+              const bgCls = isMint ? "gj-s1-mint" : "gj-s1-dark"
               return (
                 <div
                   key={`${item.badge}-${i}`}
@@ -172,18 +175,14 @@ export function HeroShowcaseSection({
                   className={"gj-card gj-c1 gj-s1 " + bgCls}
                 >
                   <div className="gj-s1-top">
-                    <span className={"gj-s1-pill " + (isLight ? "gj-s1-pill-ink" : item.theme === "dark" ? "gj-s1-pill-gold" : "")}>
+                    <span className={"gj-s1-pill " + (isMint ? "gj-s1-pill-ink" : "gj-s1-pill-gold")}>
                       {item.badge}
                     </span>
                   </div>
-                  <div className={"gj-s1-heroico " + (isLight ? "is-mint" : "")}>
-                    {"icon" in item && item.icon ? (
-                      <img src={asset(item.icon)} alt="" width={60} height={60} className="gj-s1-bigico" />
-                    ) : (
-                      <Svg d={ICON.heart} size={28} stroke={1.7} />
-                    )}
+                  <div className={"gj-s1-heroico " + (isMint ? "is-mint" : "")}>
+                    <img src={asset(item.icon)} alt="" width={60} height={60} className="gj-s1-bigico" />
                   </div>
-                  <div className={"gj-s1-copy gj-s1-copy-sm " + (isLight ? "gj-s1-copydark" : "")}>
+                  <div className={"gj-s1-copy gj-s1-copy-sm " + (isMint ? "gj-s1-copydark" : "")}>
                     <b>{item.title}</b>
                     <small>{item.sub}</small>
                   </div>

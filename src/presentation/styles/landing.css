@@ -1732,18 +1732,35 @@
 }
 
 .gj-dqs-hero h3 {
+  position: relative;
+  z-index: 2;
   font-size: clamp(22px, 2.2vw, 30px);
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.12;
-  max-width: 420px;
+  max-width: min(320px, 60%);
 }
 
 .gj-dqs-hero p {
+  position: relative;
+  z-index: 2;
   font-size: 12px;
   line-height: 1.45;
   color: rgba(20, 20, 20, 0.78);
-  max-width: 400px;
+  max-width: min(300px, 58%);
+}
+
+.gj-dqs-donor {
+  position: absolute;
+  right: -6px;
+  bottom: 0;
+  height: 88%;
+  width: auto;
+  max-width: 50%;
+  object-fit: contain;
+  object-position: 100% 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.22));
 }
 
 .gj-dqs-chips {
@@ -2819,6 +2836,10 @@
   .gj-dqs-hero h3,
   .gj-dqs-hero p {
     max-width: 100%;
+  }
+
+  .gj-dqs-donor {
+    opacity: 0.24;
   }
 
   .gj-art-actions {

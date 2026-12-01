@@ -51,11 +51,14 @@ export const DOWNLOAD_OPTIONS: readonly DownloadPlatformOption[] = [
 
 export const DECK1_ASSETS = [
   {
-    kind: "showcase" as const,
+    kind: "cutout" as const,
     theme: "sunburst" as const,
-    badge: "COMING SOON",
-    title: "DonasiQu",
-    sub: "Segera Hadir · Sedekah & Wakaf",
+    badge: "DonasiQu",
+    sub: "Segera Hadir",
+    inkPill: true,
+    darkText: true,
+    float: false,
+    path: "media/donasiqu-program.webp",
   },
   {
     kind: "cutout" as const,

@@ -39,6 +39,15 @@ export function DonasiQuSection({ asset, campaigns }: DonasiQuSectionProps) {
               <span>Laporan Terbuka</span>
             </div>
             <DownloadDropdown variant="pill" label="Pantau di Gongaji App" align="start" placement="top" />
+            <img
+              src={asset("media/donasiqu-program.webp")}
+              alt="Ilustrasi sedekah dan wakaf DonasiQu by Gongaji"
+              className="gj-dqs-donor"
+              width={470}
+              height={560}
+              loading="lazy"
+              draggable={false}
+            />
           </div>
 
           <div className="gj-dqs-list" data-rv>

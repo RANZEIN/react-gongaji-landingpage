@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
 import { DownloadDropdown } from "@/components/ui/download-dropdown"
+import { EmptyMediaStack, StackedEmptyState } from "@/components/ui/empty-state"
 import {
   BAND_BOT_ASSETS,
   BAND_TOP_ASSETS,
@@ -1121,20 +1122,8 @@ export default function GongajiLanding({
                     Status DonasiQu →
                   </a>
                 </div>
-                <div className="gj-dq-player" aria-hidden="true">
-                  <div className="gj-dq-player-top">
-                    <span>donasiqu-profil.mp4</span>
-                    <small>Coming Soon</small>
-                  </div>
-                  <div className="gj-dq-player-mid">
-                    <span className="gj-dq-playring">
-                      <Svg d={ICON.play} size={14} fill="currentColor" stroke={0} />
-                    </span>
-                    <small>Video belum diunggah</small>
-                  </div>
-                  <div className="gj-dq-player-bar">
-                    <i />
-                  </div>
+                <div className="gj-dq-stage-media" aria-hidden="true">
+                  <EmptyMediaStack icon="video" tone="dark" tagText="Segera Hadir" />
                 </div>
               </div>
             )}
@@ -1554,42 +1543,14 @@ export default function GongajiLanding({
             <div className="gj-col gj-col-r">
               <article className="gj-bcard gj-img" data-rv>
                 <div className="gj-photo gj-dq-bento">
-                  <div className="gj-dq-bento-inner" aria-hidden="true">
-                    <div className="gj-dq-wcard">
-                      <span className="gj-dq-wico">
-                        <Svg d={ICON.heart} size={14} stroke={1.8} />
-                      </span>
-                      <div className="gj-dq-wlines">
-                        <i className="w70" />
-                        <i className="w45" />
-                      </div>
-                      <small>Segera</small>
-                    </div>
-                    <div className="gj-dq-wcard is-dim">
-                      <span className="gj-dq-wico">
-                        <Svg d={ICON.book} size={14} stroke={1.8} />
-                      </span>
-                      <div className="gj-dq-wlines">
-                        <i className="w60" />
-                        <i className="w40" />
-                      </div>
-                      <small>Segera</small>
-                    </div>
-                  </div>
-                  <div className="gj-qu-card gj-qu-soon" aria-hidden="true">
-                    <div className="gj-qu-top">
-                      <span className="gj-qu-dot">
-                        <Svg d={ICON.spark} size={11} stroke={2} />
-                      </span>
-                      <span>Coming Soon</span>
-                    </div>
-                    <strong>Sedang Dipersiapkan</strong>
-                    <small>Bersama Qubba Foundation</small>
-                  </div>
-                  <div className="gj-ph-badge" aria-hidden="true">
-                    <strong>DonasiQu · Segera Hadir</strong>
-                    <span>Sedekah, zakat &amp; wakaf transparan dalam persiapan</span>
-                  </div>
+                  <StackedEmptyState
+                    compact
+                    icon="heart"
+                    badge="Coming Soon"
+                    title="Program DonasiQu dalam Persiapan"
+                    topics={["Wakaf Mushaf", "Guru Ngaji", "Kemanusiaan"]}
+                    stackTag="Segera Hadir"
+                  />
                 </div>
                 <h3 className="gj-h4">03 — DonasiQu · Berbagi Kebaikan (Segera Hadir)</h3>
                 <p className="gj-small">
@@ -1788,21 +1749,14 @@ export default function GongajiLanding({
                   </article>
                 ))
               ) : (
-                <div className="gj-dqs-empty" role="status">
-                  <div className="gj-dqs-empty-ico" aria-hidden="true">
-                    <Svg d={ICON.heart} size={24} stroke={1.7} />
-                  </div>
-                  <span className="gj-dqs-empty-tag">Segera Hadir</span>
-                  <h4>Belum Ada Program Donasi Aktif</h4>
-                  <p>
-                    Program penggalangan dana untuk wakaf mushaf santri, insentif guru ngaji, dan bantuan kemanusiaan akan segera tersedia saat DonasiQu resmi diluncurkan.
-                  </p>
-                  <div className="gj-dqs-empty-topics" aria-hidden="true">
-                    <span>Wakaf Mushaf</span>
-                    <span>Insentif Guru Ngaji</span>
-                    <span>Kemanusiaan</span>
-                  </div>
-                </div>
+                <StackedEmptyState
+                  icon="heart"
+                  badge="Coming Soon"
+                  title="Belum Ada Program Donasi Aktif"
+                  description="Program penggalangan dana untuk wakaf mushaf santri, insentif guru ngaji, dan bantuan kemanusiaan akan segera tersedia saat DonasiQu resmi diluncurkan."
+                  topics={["Wakaf Mushaf", "Insentif Guru Ngaji", "Kemanusiaan"]}
+                  stackTag="Segera Hadir"
+                />
               )}
             </div>
           </div>
@@ -2265,14 +2219,7 @@ const CSS =
   ".gj-dq-copy p{font-size:clamp(12px,1.05vw,14px);line-height:1.5;color:rgba(255,255,255,.78)}" +
   ".gj-dq-btn{margin-top:4px;display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:#f8be24;color:#141414;font-size:12px;font-weight:600;transition:transform .25s " + EASE + "}" +
   ".gj-dq-btn:hover{transform:translate3d(0,-2px,0)}" +
-  ".gj-dq-player{position:relative;z-index:2;justify-self:end;width:min(360px,100%);aspect-ratio:16/10;border-radius:14px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.2);padding:14px;display:flex;flex-direction:column;justify-content:space-between;backdrop-filter:blur(8px)}" +
-  ".gj-dq-player-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10px;color:rgba(255,255,255,.58)}" +
-  ".gj-dq-player-top small{padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);font-size:9.5px;font-weight:600}" +
-  ".gj-dq-player-mid{display:flex;flex-direction:column;align-items:center;gap:8px;margin:auto 0}" +
-  ".gj-dq-playring{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.06);color:rgba(255,255,255,.86);display:grid;place-items:center}" +
-  ".gj-dq-player-mid small{font-size:11px;color:rgba(255,255,255,.68)}" +
-  ".gj-dq-player-bar{height:4px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}" +
-  ".gj-dq-player-bar i{display:block;width:28%;height:100%;border-radius:999px;background:rgba(248,190,36,.65)}" +
+  ".gj-dq-stage-media{position:relative;z-index:2;justify-self:end;padding-right:16px}" +
   ".gj-arrows{position:absolute;right:22px;bottom:20px;z-index:2;display:flex;gap:6px}" +
   ".gj-arrows button{width:36px;height:36px;border-radius:50%;background:#fff;color:#141414;display:grid;place-items:center;transition:transform .3s " + EASE + "}" +
   // trusted
@@ -2410,18 +2357,7 @@ const CSS =
   ".gj-qu-card{position:absolute;right:12px;top:12px;width:clamp(146px,15vw,186px);padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.95);color:#121118;box-shadow:0 14px 28px -16px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:5px;pointer-events:none}" +
   ".gj-qu-top{display:flex;align-items:center;justify-content:space-between;gap:6px}" +
   ".gj-qu-top img{width:20px;height:20px;object-fit:contain}" +
-  ".gj-qu-top span{font-size:8.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:999px;background:#e8f8ef;color:#0f6d3f}" +
-  ".gj-qu-soon .gj-qu-top span{background:#fef3c7;color:#92400e}" +
-  ".gj-qu-dot{width:20px;height:20px;border-radius:6px;background:#f2f1fa;color:#5145b9;display:grid;place-items:center}" +
-  ".gj-dq-bento{background:radial-gradient(circle at 20% 20%,rgba(81,69,185,.28),transparent 54%),linear-gradient(155deg,#181530,#11101d);padding:16px;display:flex;align-items:flex-start;justify-content:flex-start}" +
-  ".gj-dq-bento-inner{display:flex;flex-direction:column;gap:8px;width:clamp(146px,52%,248px);margin-top:2px}" +
-  ".gj-dq-wcard{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:11px;background:rgba(255,255,255,.07);border:1px dashed rgba(255,255,255,.16);color:#fff}" +
-  ".gj-dq-wcard.is-dim{opacity:.58}" +
-  ".gj-dq-wico{width:28px;height:28px;border-radius:8px;background:rgba(248,190,36,.14);color:#ffe570;display:grid;place-items:center;flex:none}" +
-  ".gj-dq-wlines{flex:1;display:flex;flex-direction:column;gap:5px}" +
-  ".gj-dq-wlines i{display:block;height:5px;border-radius:999px;background:rgba(255,255,255,.22)}" +
-  ".gj-dq-wlines i.w70{width:78%}.gj-dq-wlines i.w60{width:64%}.gj-dq-wlines i.w45{width:48%}.gj-dq-wlines i.w40{width:42%}" +
-  ".gj-dq-wcard small{font-size:9px;font-weight:600;color:rgba(255,255,255,.6)}" +
+  ".gj-dq-bento{padding:0;background:transparent;display:block}" +
   ".gj-qu-card strong{font-size:11.5px;font-weight:600;line-height:1.2}" +
   ".gj-qu-bar{height:5px;border-radius:999px;background:#ebe9f7;overflow:hidden}" +
   ".gj-qu-bar i{display:block;height:100%;border-radius:999px;background:#5145b9}" +
@@ -2474,15 +2410,6 @@ const CSS =
   ".gj-dqs-bar i{display:block;height:100%;border-radius:999px;background:#5145b9}" +
   ".gj-dqs-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--mute)}" +
   ".gj-dqs-foot b{color:var(--ink);font-weight:600}" +
-  ".gj-dqs-empty{flex:1;min-height:330px;padding:32px 26px;border-radius:16px;background:var(--card);border:1px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}" +
-  ".gj-dqs-empty-ico{width:56px;height:56px;border-radius:14px;background:#f2f1fa;color:#5145b9;display:grid;place-items:center;margin-bottom:2px}" +
-  ".dark .gj-dqs-empty-ico,.gj-dark .gj-dqs-empty-ico{background:#221f3a;color:#aba6de}" +
-  ".gj-dqs-empty-tag{height:22px;padding:0 10px;border-radius:999px;background:#f2f1fa;color:#5145b9;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;display:inline-flex;align-items:center}" +
-  ".dark .gj-dqs-empty-tag,.gj-dark .gj-dqs-empty-tag{background:#221f3a;color:#aba6de}" +
-  ".gj-dqs-empty h4{font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.25}" +
-  ".gj-dqs-empty p{font-size:12.5px;line-height:1.55;color:var(--mute);max-width:400px}" +
-  ".gj-dqs-empty-topics{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}" +
-  ".gj-dqs-empty-topics span{font-size:11px;font-weight:500;padding:4px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}" +
   // live articles section (3-column editorial grid)
   ".gj-artikel{position:relative;z-index:2;padding:clamp(60px,10vh,110px) 0}" +
   ".gj-art-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:32px;flex-wrap:wrap}" +
@@ -2653,7 +2580,7 @@ const CSS =
   ".gj-slide-meta{display:none}" +
   ".gj-banner:has(.gj-dq-stage){height:auto;min-height:330px}" +
   ".gj-dq-stage{position:relative;grid-template-columns:1fr;gap:14px;padding:22px 20px 68px 66px}" +
-  ".gj-dq-player{display:none}" +
+  ".gj-dq-stage-media{display:none}" +
   ".gj-dq-copy h3{font-size:20px}" +
   ".gj-dq-copy p{font-size:12px}" +
   "}" +

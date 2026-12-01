@@ -169,8 +169,251 @@ body {
   .gj-root .gj-dl-menu,
   .gj-root .gj-dl-chev,
   .gj-root .gj-dl-item,
-  .gj-root .gj-dl-ext {
+  .gj-root .gj-dl-ext,
+  .gj-root .gj-es-layer {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* Reusable Layered Empty State UI (shadcn Empty + stacked preview) */
+.gj-root .gj-es {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 330px;
+  padding: 28px 24px;
+  border-radius: 16px;
+  background: radial-gradient(circle at 50% 0%, rgba(81, 69, 185, 0.06), transparent 62%), var(--card);
+  border: 1px dashed var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+}
+.gj-root .gj-es.is-compact {
+  min-height: 0;
+  height: 100%;
+  padding: 18px 16px;
+  border-radius: 16px;
+  background: radial-gradient(circle at 50% 0%, rgba(81, 69, 185, 0.08), transparent 64%), var(--bg);
+  gap: 6px;
+}
+.gj-root .gj-es.is-dark {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+.gj-root .gj-es-stack {
+  position: relative;
+  width: 212px;
+  height: 122px;
+  margin-bottom: 14px;
+  flex: none;
+}
+.gj-root .gj-es-stack.is-compact {
+  width: 176px;
+  height: 98px;
+  margin-bottom: 8px;
+}
+.gj-root .gj-es-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gj-root .gj-es-stack.is-dark .gj-es-layer {
+  background: rgba(26, 24, 46, 0.92);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.gj-root .gj-es-back-l {
+  transform: translate3d(-10px, 8px, 0) rotate(-6deg) scale(0.94);
+  opacity: 0.65;
+  box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.18);
+}
+.gj-root .gj-es-back-r {
+  transform: translate3d(10px, 6px, 0) rotate(5deg) scale(0.96);
+  opacity: 0.82;
+  box-shadow: 0 12px 24px -14px rgba(0, 0, 0, 0.2);
+}
+.gj-root .gj-es-front {
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 18px 34px -18px rgba(18, 17, 24, 0.24);
+}
+.gj-root .gj-es-stack.is-compact .gj-es-front {
+  padding: 10px 12px;
+}
+.gj-root .gj-es-stack.is-dark .gj-es-front {
+  background: linear-gradient(155deg, #211d42, #16142b);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 24px 44px -18px rgba(0, 0, 0, 0.6);
+}
+@media (hover: hover) and (pointer: fine) {
+  .gj-root .gj-es:hover .gj-es-back-l,
+  .gj-root .gj-dq-stage:hover .gj-es-back-l,
+  .gj-root .gj-bcard:hover .gj-es-back-l {
+    transform: translate3d(-18px, 10px, 0) rotate(-11deg) scale(0.94);
+  }
+  .gj-root .gj-es:hover .gj-es-back-r,
+  .gj-root .gj-dq-stage:hover .gj-es-back-r,
+  .gj-root .gj-bcard:hover .gj-es-back-r {
+    transform: translate3d(18px, 8px, 0) rotate(9deg) scale(0.96);
+  }
+  .gj-root .gj-es:hover .gj-es-front,
+  .gj-root .gj-dq-stage:hover .gj-es-front,
+  .gj-root .gj-bcard:hover .gj-es-front {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+.gj-root .gj-es-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.gj-root .gj-es-ico {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: rgba(81, 69, 185, 0.12);
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.dark .gj-root .gj-es-ico,
+.gj-root.gj-dark .gj-es-ico {
+  background: rgba(171, 166, 222, 0.16);
+}
+.gj-root .gj-es-stack.is-dark .gj-es-ico {
+  background: rgba(248, 190, 36, 0.16);
+  color: #ffe570;
+}
+.gj-root .gj-es-badge {
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+}
+.gj-root .gj-es-stack.is-dark .gj-es-badge {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.85);
+}
+.gj-root .gj-es-skel {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 2px;
+}
+.gj-root .gj-es-skel i {
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+}
+.gj-root .gj-es-skel i.w75 {
+  width: 76%;
+}
+.gj-root .gj-es-skel i.w50 {
+  width: 52%;
+}
+.gj-root .gj-es-stack.is-dark .gj-es-skel i {
+  background: rgba(255, 255, 255, 0.18);
+}
+.gj-root .gj-es-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+.gj-root .gj-es-track i {
+  display: block;
+  width: 32%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--blue);
+  opacity: 0.45;
+}
+.gj-root .gj-es-stack.is-dark .gj-es-track {
+  background: rgba(255, 255, 255, 0.12);
+}
+.gj-root .gj-es-stack.is-dark .gj-es-track i {
+  background: #f8be24;
+  opacity: 0.72;
+}
+.gj-root .gj-es-pill {
+  height: 22px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(81, 69, 185, 0.1);
+  color: var(--blue);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+}
+.dark .gj-root .gj-es-pill,
+.gj-root.gj-dark .gj-es-pill {
+  background: rgba(171, 166, 222, 0.16);
+  color: #aba6de;
+}
+.gj-root .gj-es-title {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.gj-root .gj-es.is-compact .gj-es-title {
+  font-size: 14px;
+}
+.gj-root .gj-es-desc {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--mute);
+  max-width: 380px;
+}
+.gj-root .gj-es-topics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+.gj-root .gj-es-topics span {
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--mute);
+}
+.gj-root .gj-es.is-compact .gj-es-topics span {
+  background: var(--card);
+  font-size: 10px;
+}
+@media (max-width: 767px) {
+  .gj-root .gj-photo.gj-dq-bento {
+    aspect-ratio: auto;
+    min-height: 248px;
   }
 }

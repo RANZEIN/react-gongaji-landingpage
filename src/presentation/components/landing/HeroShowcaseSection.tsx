@@ -73,7 +73,7 @@ export function HeroShowcaseSection({
             </a>
           </div>
         </div>
-        <span className="gj-tag gj-t3 gj-redtag">@qursus · @donasiqu</span>
+        <span className="gj-tag gj-t3 gj-soontag">Segera Hadir</span>
         <span className="gj-tag gj-t4 gj-ink">50rb+ unduhan</span>
         <div className="gj-updown" aria-hidden="true">
           <Svg d={ICON.up} size={12} />

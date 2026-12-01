@@ -85,6 +85,12 @@
   color: #141414;
 }
 
+.gj-soontag {
+  background: #3a3286;
+  color: #ffffff;
+  box-shadow: 0 10px 24px -8px rgba(18, 17, 24, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
 .gj-ink {
   background: #141414;
   color: #fff;

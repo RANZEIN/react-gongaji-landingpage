@@ -123,14 +123,14 @@ export const DECK1_ASSETS = [
 
 export const GATEWAY_SLIDES: readonly GatewaySlide[] = [
   {
-    path: "media/banner-gongaji-app.webp",
+    path: "mentors/qursus-mentor.webp",
     video: "media/video-gongaji-app.mp4",
     alt: "Gongaji App — teman membangun kebiasaan bersama Al-Qur'an",
     badge: "01 · Gongaji App",
     caption: "Tilawah harian, murottal, & 25+ fitur ibadah",
   },
   {
-    path: "media/banner-qursus.webp",
+    path: "mentors/qursus-mentor.webp",
     video: "media/video-qursus.mp4",
     alt: "Qursus by Gongaji — belajar mengaji online bersama pengajar",
     badge: "02 · Qursus",

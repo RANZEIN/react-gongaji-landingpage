@@ -54,7 +54,7 @@ export function GatewayBannerSection({ asset }: GatewayBannerSectionProps) {
             GATEWAY_SLIDES.map((item, i) =>
               item.path ? (
                 <img
-                  key={item.path}
+                  key={`${item.badge}-${item.path}`}
                   src={asset(item.path)}
                   alt={i === slide ? item.alt : ""}
                   className={i === slide ? "on" : ""}

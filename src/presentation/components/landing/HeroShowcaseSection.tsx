@@ -2,6 +2,7 @@ import type { CSSProperties, MutableRefObject, RefObject } from "react"
 import { DECK1_ASSETS } from "@/infrastructure/content/landingContent"
 import { DownloadDropdown } from "@/presentation/components/ui/DownloadDropdown"
 import { ICON, Svg } from "@/presentation/components/ui/Icon"
+import { IPhoneFrame } from "@/presentation/components/ui/PhoneMockup"
 import { RevealWords } from "@/presentation/components/ui/RevealWords"
 
 export interface HeroShowcaseSectionProps {
@@ -201,9 +202,9 @@ export function HeroShowcaseSection({
                   <span className="gj-s1-pill gj-s1-pill-indigo">{item.badge}</span>
                   <span className="gj-s1-pill gj-s1-pill-gold">{item.rating}</span>
                 </div>
-                <div className="gj-s1-phone">
+                <IPhoneFrame className="gj-s1-phone" croppedBottom islandSize="sm">
                   <img src={asset(item.path)} alt="" width={216} height={240} className="gj-s1-screen" draggable={false} />
-                </div>
+                </IPhoneFrame>
               </div>
             )
           })}

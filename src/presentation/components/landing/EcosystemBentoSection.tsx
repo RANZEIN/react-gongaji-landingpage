@@ -2,7 +2,7 @@ import { GONGAJI_LINKS } from "@/infrastructure/config/gongajiConfig"
 import { DownloadDropdown } from "@/presentation/components/ui/DownloadDropdown"
 import { StackedEmptyState } from "@/presentation/components/ui/EmptyState"
 import { ICON, Svg } from "@/presentation/components/ui/Icon"
-import { PhoneMockup } from "@/presentation/components/ui/PhoneMockup"
+import { PhoneMockup, IPhoneFrame } from "@/presentation/components/ui/PhoneMockup"
 import { RevealWords } from "@/presentation/components/ui/RevealWords"
 
 export interface EcosystemBentoSectionProps {
@@ -88,7 +88,7 @@ export function EcosystemBentoSection({ asset }: EcosystemBentoSectionProps) {
               <span className="gj-pen" aria-hidden="true">
                 <Svg d={ICON.book} size={13} />
               </span>
-              <div className="gj-phone">
+              <IPhoneFrame className="gj-phone" darkScreen>
                 <div className="gj-ph-status">
                   <span>Ekosistem Gongaji</span>
                   <span>50rb+ Unduhan</span>
@@ -113,7 +113,7 @@ export function EcosystemBentoSection({ asset }: EcosystemBentoSectionProps) {
                   <em>Bersama Qubba Foundation</em>
                   <small>Gongaji App · Qursus · DonasiQu</small>
                 </div>
-              </div>
+              </IPhoneFrame>
             </article>
           </div>
         </div>

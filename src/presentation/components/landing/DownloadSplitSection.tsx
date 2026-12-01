@@ -1,5 +1,6 @@
 import { GONGAJI_LINKS } from "@/infrastructure/config/gongajiConfig"
 import { ICON, Svg } from "@/presentation/components/ui/Icon"
+import { IPhoneFrame } from "@/presentation/components/ui/PhoneMockup"
 
 export interface DownloadSplitSectionProps {
   asset: (rel: string) => string
@@ -12,12 +13,12 @@ export function DownloadSplitSection({ asset }: DownloadSplitSectionProps) {
         <article className="gj-meet" data-rv>
           <div className="gj-duo-phones" aria-hidden="true">
             <span className="gj-duo-pill">50rb+ Unduhan</span>
-            <div className="gj-phone-back">
+            <IPhoneFrame className="gj-phone-back">
               <img src={asset("app/app-quran.webp")} alt="" width={210} height={380} draggable={false} />
-            </div>
-            <div className="gj-phone-front">
+            </IPhoneFrame>
+            <IPhoneFrame className="gj-phone-front">
               <img src={asset("app/app-home.webp")} alt="" width={230} height={420} draggable={false} />
-            </div>
+            </IPhoneFrame>
           </div>
           <div className="gj-duo-copy">
             <Svg d={ICON.download} size={14} />
@@ -52,10 +53,10 @@ export function DownloadSplitSection({ asset }: DownloadSplitSectionProps) {
 
         <article className="gj-arch" data-rv>
           <div className="gj-duo-phones gj-qursus-phones" aria-hidden="true">
-            <span className="gj-duo-pill is-qursus">Kelas Live 3 Bulanb</span>
-            <div className="gj-phone-front">
+            <span className="gj-duo-pill is-qursus">Kelas Live 3 Bulan</span>
+            <IPhoneFrame className="gj-phone-front">
               <img src={asset("app/screen-qursus.webp")} alt="" width={230} height={420} draggable={false} />
-            </div>
+            </IPhoneFrame>
           </div>
           <div className="gj-duo-copy">
             <Svg d={ICON.spark} size={14} />

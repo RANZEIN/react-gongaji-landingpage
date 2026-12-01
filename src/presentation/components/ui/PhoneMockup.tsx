@@ -1,4 +1,40 @@
+import type { ReactNode } from "react"
+
 export type PhoneMockupTone = "gongaji" | "qursus"
+
+export interface IPhoneFrameProps {
+  children: ReactNode
+  className?: string
+  croppedBottom?: boolean
+  darkScreen?: boolean
+  islandSize?: "xs" | "sm" | "md"
+}
+
+/** Realistic titanium iPhone frame with Dynamic Island, side buttons, and home indicator. */
+export function IPhoneFrame({
+  children,
+  className = "",
+  croppedBottom = false,
+  darkScreen = false,
+  islandSize = "md",
+}: IPhoneFrameProps) {
+  return (
+    <div
+      className={[
+        "gj-iphone",
+        croppedBottom ? "is-cropped" : "",
+        darkScreen ? "is-dark" : "",
+        className,
+      ]
+        .filter(Boolean)
+        .join(" ")}
+    >
+      <span className={`gj-iphone-island is-${islandSize}`} aria-hidden="true" />
+      <div className="gj-iphone-screen">{children}</div>
+      {!croppedBottom ? <span className="gj-iphone-homebar" aria-hidden="true" /> : null}
+    </div>
+  )
+}
 
 export interface PhoneMockupProps {
   src: string
@@ -18,12 +54,9 @@ export function PhoneMockup({ src, alt, tone = "gongaji", badge, meta }: PhoneMo
         </div>
       ) : null}
 
-      <div className="gj-bphone-device">
-        <span className="gj-bphone-island" aria-hidden="true" />
-        <div className="gj-bphone-screen">
-          <img src={src} alt={alt} width={471} height={1024} loading="lazy" draggable={false} />
-        </div>
-      </div>
+      <IPhoneFrame className="gj-bphone-device" croppedBottom>
+        <img src={src} alt={alt} width={471} height={1024} loading="lazy" draggable={false} />
+      </IPhoneFrame>
     </div>
   )
 }

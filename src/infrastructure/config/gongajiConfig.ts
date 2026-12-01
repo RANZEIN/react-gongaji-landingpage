@@ -1,7 +1,7 @@
 export const GONGAJI_LINKS = {
   playStore: "https://play.google.com/store/apps/details?id=com.qursa.qursa&pcampaignid=web_share",
   appStore: "https://apps.apple.com/id/app/go-ngaji/id6740255632",
-  qursus: "https://qursus-staging.gongaji.id/",
+  qursus: "https://qursus.gongaji.id/",
   qursusSignup: "https://qursus.gongaji.id/",
   email: "hello@gongaji.id",
   whatsapp: "+62 851-7993-8395",

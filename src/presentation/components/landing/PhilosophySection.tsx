@@ -2,6 +2,7 @@ import type { CSSProperties, MutableRefObject, RefObject } from "react"
 import { DECK2_CARDS, DOODLES } from "@/infrastructure/content/landingContent"
 import { GongajiMarkIcon } from "@/presentation/components/ui/BrandLogo"
 import { ICON, Svg } from "@/presentation/components/ui/Icon"
+import { IPhoneFrame } from "@/presentation/components/ui/PhoneMockup"
 import { RevealWords } from "@/presentation/components/ui/RevealWords"
 
 export interface PhilosophySectionProps {
@@ -194,9 +195,9 @@ export function PhilosophySection({
                   <div className="gj-s2-top">
                     <span className="gj-s2-pill">{card.badge}</span>
                   </div>
-                  <div className="gj-s2-phonebox">
+                  <IPhoneFrame className="gj-s2-phonebox" croppedBottom islandSize="xs">
                     <img src={asset(card.photo)} alt="" width={160} height={110} draggable={false} />
-                  </div>
+                  </IPhoneFrame>
                   <div className="gj-s2-copy">
                     <b>{card.title}</b>
                     <small>{card.sub}</small>

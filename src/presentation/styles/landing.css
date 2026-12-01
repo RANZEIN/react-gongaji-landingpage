@@ -721,7 +721,7 @@
 
 .gj-banner {
   position: relative;
-  height: clamp(290px, 50svh, 490px);
+  height: clamp(300px, 54svh, 540px);
   border-radius: 16px;
   overflow: hidden;
   background: #141414;

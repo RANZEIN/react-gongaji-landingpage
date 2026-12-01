@@ -13,10 +13,10 @@ export function DownloadSplitSection({ asset }: DownloadSplitSectionProps) {
           <div className="gj-duo-phones" aria-hidden="true">
             <span className="gj-duo-pill">50rb+ Unduhan · 25+ Fitur</span>
             <div className="gj-phone-back">
-              <img src={asset("09-download-cta/app-quran.webp")} alt="" width={210} height={380} draggable={false} />
+              <img src={asset("app/app-quran.webp")} alt="" width={210} height={380} draggable={false} />
             </div>
             <div className="gj-phone-front">
-              <img src={asset("09-download-cta/app-home.webp")} alt="" width={230} height={420} draggable={false} />
+              <img src={asset("app/app-home.webp")} alt="" width={230} height={420} draggable={false} />
             </div>
           </div>
           <div className="gj-duo-copy">
@@ -35,7 +35,7 @@ export function DownloadSplitSection({ asset }: DownloadSplitSectionProps) {
                 rel="noopener noreferrer"
                 aria-label="Download Gongaji di Google Play"
               >
-                <img src={asset("09-download-cta/badge-google-play.svg")} alt="" height={40} />
+                <img src={asset("badges/google-play.svg")} alt="" height={40} />
               </a>
               <a
                 className="gj-store-badge"
@@ -44,7 +44,7 @@ export function DownloadSplitSection({ asset }: DownloadSplitSectionProps) {
                 rel="noopener noreferrer"
                 aria-label="Download Gongaji di App Store"
               >
-                <img src={asset("09-download-cta/badge-app-store.svg")} alt="" height={40} />
+                <img src={asset("badges/app-store.svg")} alt="" height={40} />
               </a>
             </div>
           </div>
@@ -53,7 +53,7 @@ export function DownloadSplitSection({ asset }: DownloadSplitSectionProps) {
         <article className="gj-arch" data-rv>
           <div className="gj-qursus-ui" aria-hidden="true">
             <div className="gj-qursus-photo">
-              <img src={asset("09-download-cta/qursus-mentor.webp")} alt="" width={520} height={240} draggable={false} />
+              <img src={asset("mentors/qursus-mentor.webp")} alt="" width={520} height={240} draggable={false} />
               <span className="gj-qursus-live">Kelas Live · 5–8 Peserta</span>
             </div>
             <div className="gj-qursus-steps">

@@ -34,21 +34,21 @@ export function InteractiveHoopSection({
                 Baca. Belajar. Berbagi.
                 <span className="gj-mthumbs">
                   <i style={{ background: "#5145B9" }} />
-                  <img src={asset("08-lime-marquee/thumb-1-app-home.webp")} alt="" width={44} height={44} />
-                  <img src={asset("08-lime-marquee/thumb-2-app-quran.webp")} alt="" width={44} height={44} />
+                  <img src={asset("app/app-home.webp")} alt="" width={44} height={44} />
+                  <img src={asset("app/app-quran.webp")} alt="" width={44} height={44} />
                   <small>#JADILEBIHMUDAH</small>
                 </span>
                 25+ Fitur di Gongaji App
                 <span className="gj-mthumbs">
-                  <img src={asset("08-lime-marquee/thumb-3-teaching-smile.webp")} alt="" width={44} height={44} />
+                  <img src={asset("mentors/mentor-center.webp")} alt="" width={44} height={44} />
                 </span>
                 Sub-Brand Qursus · 5 Level
                 <span className="gj-mthumbs">
-                  <img src={asset("08-lime-marquee/thumb-4-qursus-murid.webp")} alt="" width={44} height={44} />
+                  <img src={asset("mentors/qursus-murid.webp")} alt="" width={44} height={44} />
                 </span>
                 Sub-Brand DonasiQu · Qubba Foundation
                 <span className="gj-mthumbs">
-                  <img src={asset("08-lime-marquee/thumb-5-teaching-mushaf.webp")} alt="" width={44} height={44} />
+                  <img src={asset("mentors/teaching-mushaf.webp")} alt="" width={44} height={44} />
                 </span>
               </span>
             ))}

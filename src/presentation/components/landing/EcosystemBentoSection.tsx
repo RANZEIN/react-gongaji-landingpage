@@ -2,6 +2,7 @@ import { GONGAJI_LINKS } from "@/infrastructure/config/gongajiConfig"
 import { DownloadDropdown } from "@/presentation/components/ui/DownloadDropdown"
 import { StackedEmptyState } from "@/presentation/components/ui/EmptyState"
 import { ICON, Svg } from "@/presentation/components/ui/Icon"
+import { PhoneMockup } from "@/presentation/components/ui/PhoneMockup"
 import { RevealWords } from "@/presentation/components/ui/RevealWords"
 
 export interface EcosystemBentoSectionProps {
@@ -23,61 +24,17 @@ export function EcosystemBentoSection({ asset }: EcosystemBentoSectionProps) {
 
         <div className="gj-bento">
           <div className="gj-col">
-            <article className="gj-bcard gj-b1" data-rv>
+            <article className="gj-bcard gj-img" data-rv>
+              <PhoneMockup
+                tone="gongaji"
+                src={asset("app/screen-gongaji.webp")}
+                alt="Tampilan aplikasi Go Ngaji dengan jadwal shalat, Quran Booster, dan 25+ fitur ibadah"
+                badge="25+ Fitur Gratis"
+                meta="4,8★ & 4,9★"
+              />
               <span className="gj-label">
-                <Svg d={ICON.download} size={10} stroke={2} /> Go Ngaji App · 4,8★ &amp; 4,9★
+                <Svg d={ICON.download} size={10} stroke={2} /> Go Ngaji App · Tilawah &amp; Ibadah
               </span>
-              <div className="gj-pile" aria-hidden="true">
-                <div className="gj-pcard gj-pc1">
-                  <div className="gj-pc-top">
-                    <span className="gj-pc-pill">AL-QUR’AN</span>
-                    <img src={asset("05-bento-pilar/tafsir.webp")} alt="" width={24} height={24} className="gj-pc-ico" />
-                  </div>
-                  <div className="gj-pc-mid">
-                    <strong>30 Hari</strong>
-                    <span>Target Khatam · Hari ke-12</span>
-                  </div>
-                  <div>
-                    <div className="gj-pc-bar">
-                      <i style={{ width: "72%" }} />
-                    </div>
-                    <span className="gj-pc-meta">Al-Baqarah : 142</span>
-                  </div>
-                </div>
-                <div className="gj-pcard gj-pc2">
-                  <div className="gj-pc-top">
-                    <span className="gj-pc-pill gj-pc-pill-w">IBADAH</span>
-                    <img src={asset("05-bento-pilar/jadwal-sholat.webp")} alt="" width={24} height={24} className="gj-pc-ico" />
-                  </div>
-                  <div className="gj-pc-mid">
-                    <strong>04:03</strong>
-                    <span>Adzan &amp; Arah Kiblat</span>
-                  </div>
-                  <div className="gj-pc-chips">
-                    <span>Dzikir</span>
-                    <span>Manasik VR</span>
-                  </div>
-                </div>
-                <div className="gj-pcard gj-pc3">
-                  <div className="gj-pc-top">
-                    <span className="gj-pc-pill gj-pc-pill-y">MUROTTAL</span>
-                    <img src={asset("05-bento-pilar/dzikir.webp")} alt="" width={24} height={24} className="gj-pc-ico" />
-                  </div>
-                  <div className="gj-pc-mid">
-                    <strong>11 Qari</strong>
-                    <span>Tikrar &amp; Qu-Lib 300+ Buku</span>
-                  </div>
-                  <div className="gj-pc-bars">
-                    <i style={{ height: "42%" }} />
-                    <i style={{ height: "85%" }} />
-                    <i style={{ height: "62%" }} />
-                    <i style={{ height: "100%" }} />
-                    <i style={{ height: "70%" }} />
-                    <i style={{ height: "48%" }} />
-                  </div>
-                </div>
-                <span className="gj-tag gj-blue gj-t9">25+ fitur</span>
-              </div>
               <h3 className="gj-h4">01 — Go Ngaji · Teman Tilawah &amp; Ibadah Harian</h3>
               <p className="gj-small">
                 Aplikasi Al-Qur’an digital dengan penanda ayat otomatis, target khatam 30 hari, murottal 11 qari, Qu-Lib 300+ buku, serta 25+ fitur ibadah harian gratis.
@@ -86,19 +43,16 @@ export function EcosystemBentoSection({ asset }: EcosystemBentoSectionProps) {
             </article>
 
             <article className="gj-bcard gj-img" data-rv>
-              <div className="gj-photo">
-                <img
-                  src={asset("05-bento-pilar/card2-qursus.webp")}
-                  alt="Kelas live Qursus by Gongaji bersama pengajar mengaji daring"
-                  width={1280}
-                  height={800}
-                  style={{ objectPosition: "50% 25%" }}
-                />
-                <div className="gj-ph-badge" aria-hidden="true">
-                  <strong>Qursus · Kelas Live 3 Bulan</strong>
-                  <span>Grup kecil 5–8 peserta · Ikhwan &amp; Akhwat terpisah</span>
-                </div>
-              </div>
+              <PhoneMockup
+                tone="qursus"
+                src={asset("app/screen-qursus.webp")}
+                alt="Tampilan Qursus by Gongaji kelas belajar tahsin dan Al-Qur'an terbimbing mentor"
+                badge="Kelas Live 3 Bulan"
+                meta="5–8 Peserta"
+              />
+              <span className="gj-label">
+                <Svg d={ICON.spark} size={10} stroke={2} /> Qursus by Gongaji · Ikhwan &amp; Akhwat Terpisah
+              </span>
               <h3 className="gj-h4">02 — Qursus · Belajar Ngaji Dibimbing Pengajar</h3>
               <p className="gj-small">
                 Sub-brand edukasi Gongaji dengan kelas live berjenjang dari Pemula 1 hingga Mahir 2. Lengkap dengan evaluasi berkala, rapor perkembangan, dan sertifikat.
@@ -149,7 +103,7 @@ export function EcosystemBentoSection({ asset }: EcosystemBentoSectionProps) {
                   </div>
                 </div>
                 <div className="gj-ph-qulib">
-                  <img src={asset("05-bento-pilar/tafsir.webp")} alt="" width={34} height={34} aria-hidden="true" />
+                  <img src={asset("icons/tafsir.webp")} alt="" width={34} height={34} aria-hidden="true" />
                   <div>
                     <strong>Baca · Belajar · Berbagi</strong>
                     <span>Tilawah harian, kelas ngaji &amp; donasi</span>
@@ -167,4 +121,3 @@ export function EcosystemBentoSection({ asset }: EcosystemBentoSectionProps) {
     </section>
   )
 }
-

@@ -34,7 +34,7 @@ export function FeaturedArticlesSection({ asset, articles, onNavigate }: Feature
               item={item}
               onNavigate={onNavigate}
               openInNewTab={!onNavigate}
-              fallbackImage={asset("06-artikel-carousel/01-belajar-pemula.webp")}
+              fallbackImage={asset("articles/fallback-cover.webp")}
             />
           ))}
         </div>

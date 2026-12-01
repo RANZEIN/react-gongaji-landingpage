@@ -44,7 +44,7 @@ export function PhilosophySection({
             <span className="gj-sw gj-mintw">tilawah </span>
             <span className="gj-sw">dan hafalan </span>
             <span className="gj-chip gj-sw">
-              <img src={asset("03-filosofi-deck/chip-1-quran.webp")} alt="" width={44} height={44} />
+              <img src={asset("icons/tafsir.webp")} alt="" width={44} height={44} />
             </span>{" "}
             <span className="gj-sw">Gongaji App </span>
             <br />
@@ -54,7 +54,7 @@ export function PhilosophySection({
               </span>
             ))}{" "}
             <span className="gj-chip gj-sw">
-              <img src={asset("03-filosofi-deck/chip-2-mentor.webp")} alt="" width={44} height={44} />
+              <img src={asset("mentors/qursus-session.webp")} alt="" width={44} height={44} />
             </span>{" "}
             <span className="gj-sw">25+ fitur </span>
             <span className="gj-sw">ibadah harian.</span>

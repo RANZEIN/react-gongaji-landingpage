@@ -11,7 +11,7 @@ export const GONGAJI_LINKS = {
 
 export const THEME_STORAGE_KEY = "gongaji-theme"
 
-export const FALLBACK_ARTICLE_IMAGE = "/assets/06-artikel-carousel/01-belajar-pemula.webp"
+export const FALLBACK_ARTICLE_IMAGE = "/assets/articles/fallback-cover.webp"
 
 export const ARTICLES_PAGE_SIZE = 12
 

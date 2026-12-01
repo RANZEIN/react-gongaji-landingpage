@@ -66,7 +66,7 @@ export function QursusSection({
 
         <div ref={bannerRef} className="gj-orange">
           <img
-            src={asset("07-mentor-wall/mentor-center.webp")}
+            src={asset("mentors/mentor-center.webp")}
             alt="Pengajar Qursus tersenyum saat membimbing kelas daring"
             width={1600}
             height={900}
@@ -84,7 +84,7 @@ export function QursusSection({
               {liked ? "Disukai" : "Suka"}
             </button>
             <div className="gj-by">
-              <img src={asset("07-mentor-wall/ilham.webp")} alt="" width={28} height={28} />
+              <img src={asset("mentors/ilham.webp")} alt="" width={28} height={28} />
               <span>
                 <b>Fajar Nugraha · Pemula 2</b>
                 <small>“Kelasnya kecil, salah langsung dibenerin.”</small>

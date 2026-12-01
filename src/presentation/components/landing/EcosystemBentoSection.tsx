@@ -29,7 +29,7 @@ export function EcosystemBentoSection({ asset }: EcosystemBentoSectionProps) {
                 tone="gongaji"
                 src={asset("app/screen-gongaji.webp")}
                 alt="Tampilan aplikasi Go Ngaji dengan jadwal shalat, Quran Booster, dan 25+ fitur ibadah"
-                badge="25+ Fitur Gratis"
+                badge="25+ Fitur"
                 meta="4.8★"
               />
               <span className="gj-label">

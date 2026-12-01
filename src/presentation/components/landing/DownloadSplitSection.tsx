@@ -11,7 +11,7 @@ export function DownloadSplitSection({ asset }: DownloadSplitSectionProps) {
       <div className="gj-wrap gj-duo-grid">
         <article className="gj-meet" data-rv>
           <div className="gj-duo-phones" aria-hidden="true">
-            <span className="gj-duo-pill">50rb+ Unduhan · 25+ Fitur</span>
+            <span className="gj-duo-pill">50rb+ Unduhan</span>
             <div className="gj-phone-back">
               <img src={asset("app/app-quran.webp")} alt="" width={210} height={380} draggable={false} />
             </div>
@@ -52,24 +52,7 @@ export function DownloadSplitSection({ asset }: DownloadSplitSectionProps) {
 
         <article className="gj-arch" data-rv>
           <div className="gj-duo-phones gj-qursus-phones" aria-hidden="true">
-            <span className="gj-duo-pill is-qursus">Kelas Live · 5–8 Peserta</span>
-            <div className="gj-phone-back gj-qursus-backphone">
-              <div className="gj-qscreen-head">
-                <small>JENJANG QURSUS</small>
-                <b>Pemula 1 – Mahir 2</b>
-              </div>
-              <div className="gj-qscreen-steps">
-                <span className="done">Pemula 1 · Selesai</span>
-                <span className="on">Pemula 2 · Aktif</span>
-                <span>Pemula 3</span>
-                <span>Mahir 1</span>
-                <span>Mahir 2</span>
-              </div>
-              <div className="gj-qscreen-tags">
-                <span>Asesmen Awal</span>
-                <span>Sertifikat Resmi</span>
-              </div>
-            </div>
+            <span className="gj-duo-pill is-qursus">Kelas Live 3 Bulanb</span>
             <div className="gj-phone-front">
               <img src={asset("app/screen-qursus.webp")} alt="" width={230} height={420} draggable={false} />
             </div>

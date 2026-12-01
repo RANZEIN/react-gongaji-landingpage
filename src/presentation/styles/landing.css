@@ -2557,73 +2557,11 @@
   border: 1px solid var(--line);
 }
 
-.gj-qursus-backphone {
-  background: linear-gradient(155deg, #3a3286 0%, #241f56 100%);
-  color: #fff;
-  padding: 18px 12px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.gj-qscreen-head {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.gj-qscreen-head small {
-  font-size: 8.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.gj-qscreen-head b {
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.2;
-  color: #ffda03;
-}
-
-.gj-qscreen-steps {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.gj-qscreen-steps span {
-  padding: 5px 8px;
-  border-radius: 7px;
-  font-size: 9.5px;
-  font-weight: 600;
-  background: rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.gj-qscreen-steps span.done {
-  background: #a6e8c1;
-  color: #0f5b38;
-}
-
-.gj-qscreen-steps span.on {
-  background: #ffda03;
-  color: #141414;
-}
-
-.gj-qscreen-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.gj-qscreen-tags span {
-  font-size: 8.5px;
-  font-weight: 500;
-  padding: 3px 7px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  color: rgba(255, 255, 255, 0.88);
+.gj-qursus-phones .gj-phone-front {
+  left: 50%;
+  top: 44px;
+  width: clamp(172px, 17.5vw, 240px);
+  transform: translate3d(-50%, 0, 0) rotate(2deg);
 }
 
 .gj-meet::after {
@@ -2843,6 +2781,10 @@
 
   .gj-duo-grid {
     grid-template-columns: 1fr;
+  }
+
+  .gj-qursus-phones .gj-phone-front {
+    top: 56px;
   }
 
   .gj-plans {

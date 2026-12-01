@@ -34,7 +34,7 @@ export function InteractiveHoopSection({
                 Baca. Belajar. Berbagi.
                 <span className="gj-mthumbs">
                   <i style={{ background: "#5145B9" }} />
-                  <img src={asset("app/app-home.webp")} alt="" width={44} height={44} />
+                  <img src={asset("app/screen-gongaji.webp")} alt="" width={44} height={44} />
                   <img src={asset("app/app-quran.webp")} alt="" width={44} height={44} />
                   <small>#JADILEBIHMUDAH</small>
                 </span>

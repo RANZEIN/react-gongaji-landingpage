@@ -120,7 +120,7 @@ export const DECK1_ASSETS = [
     kind: "app" as const,
     badge: "Gongaji App",
     rating: "4.8 ★",
-    path: "app/app-home.webp",
+    path: "app/screen-gongaji.webp",
   },
 ] as const
 

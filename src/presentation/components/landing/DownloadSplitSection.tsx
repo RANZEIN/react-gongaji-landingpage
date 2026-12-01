@@ -17,7 +17,7 @@ export function DownloadSplitSection({ asset }: DownloadSplitSectionProps) {
               <img src={asset("app/app-quran.webp")} alt="" width={210} height={380} draggable={false} />
             </IPhoneFrame>
             <IPhoneFrame className="gj-phone-front">
-              <img src={asset("app/app-home.webp")} alt="" width={230} height={420} draggable={false} />
+              <img src={asset("app/screen-gongaji.webp")} alt="" width={230} height={420} draggable={false} />
             </IPhoneFrame>
           </div>
           <div className="gj-duo-copy">

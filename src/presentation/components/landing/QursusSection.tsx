@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, type MutableRefObject, type RefObject } from "react"
-import { WALL_ASSETS } from "@/infrastructure/content/landingContent"
+import { QURSUS_FEATURED_MENTOR, WALL_ASSETS } from "@/infrastructure/content/landingContent"
 import { ICON, Svg } from "@/presentation/components/ui/Icon"
 
 export interface QursusSectionProps {
@@ -84,11 +84,24 @@ export function QursusSection({
               {liked ? "Disukai" : "Suka"}
             </button>
             <div className="gj-by">
-              <img src={asset("mentors/mentor-center.webp")} alt="" width={28} height={28} />
-              <span>
-                <b>Pengajar Qursus · Kelas Live</b>
-                <small>“Kelas kecil 5–8 peserta, bacaan dibimbing langsung sampai lancar.”</small>
-              </span>
+              <div className="gj-by-head">
+                <img
+                  src={asset(QURSUS_FEATURED_MENTOR.avatar)}
+                  alt={QURSUS_FEATURED_MENTOR.name}
+                  width={36}
+                  height={36}
+                />
+                <div className="gj-by-title">
+                  <b>{QURSUS_FEATURED_MENTOR.name}</b>
+                  <span className="gj-by-role">{QURSUS_FEATURED_MENTOR.badge}</span>
+                </div>
+              </div>
+              <div className="gj-by-tags">
+                {QURSUS_FEATURED_MENTOR.highlights.map((tag) => (
+                  <span key={tag}>{tag}</span>
+                ))}
+              </div>
+              <p className="gj-by-meta">{QURSUS_FEATURED_MENTOR.summary}</p>
             </div>
           </div>
         </div>

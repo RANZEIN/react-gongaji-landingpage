@@ -767,7 +767,7 @@
   background: #fff;
 }
 
-.gj-switch i + i {
+.gj-switch i+i {
   background: #5145b9;
 }
 
@@ -1399,15 +1399,50 @@
   transform: none;
 }
 
-.gj-doodle:nth-child(1) { left: 20%; top: 0; }
-.gj-doodle:nth-child(2) { left: 0; top: 38%; }
-.gj-doodle:nth-child(3) { left: 17%; top: 36%; }
-.gj-doodle:nth-child(4) { left: 36%; top: 42%; }
-.gj-doodle:nth-child(5) { left: 61%; top: 40%; }
-.gj-doodle:nth-child(6) { left: 4%; top: 76%; }
-.gj-doodle:nth-child(7) { left: 22%; top: 78%; }
-.gj-doodle:nth-child(8) { left: 44%; top: 80%; }
-.gj-doodle:nth-child(9) { left: 66%; top: 6%; }
+.gj-doodle:nth-child(1) {
+  left: 20%;
+  top: 0;
+}
+
+.gj-doodle:nth-child(2) {
+  left: 0;
+  top: 38%;
+}
+
+.gj-doodle:nth-child(3) {
+  left: 17%;
+  top: 36%;
+}
+
+.gj-doodle:nth-child(4) {
+  left: 36%;
+  top: 42%;
+}
+
+.gj-doodle:nth-child(5) {
+  left: 61%;
+  top: 40%;
+}
+
+.gj-doodle:nth-child(6) {
+  left: 4%;
+  top: 76%;
+}
+
+.gj-doodle:nth-child(7) {
+  left: 22%;
+  top: 78%;
+}
+
+.gj-doodle:nth-child(8) {
+  left: 44%;
+  top: 80%;
+}
+
+.gj-doodle:nth-child(9) {
+  left: 66%;
+  top: 6%;
+}
 
 /* Drifting Feature Bands */
 .gj-bands {
@@ -1636,7 +1671,7 @@
   overflow: hidden;
 }
 
-.gj-photo > img {
+.gj-photo>img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -2120,7 +2155,7 @@
   box-shadow: 0 40px 70px -40px rgba(34, 26, 95, 0.65);
 }
 
-.gj-orange > img {
+.gj-orange>img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -2132,7 +2167,7 @@
 .gj-orange-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(25, 25, 25, 0) 45%, rgba(25, 25, 25, 0.72) 100%);
+  background: linear-gradient(180deg, rgba(16, 15, 28, 0) 38%, rgba(16, 15, 28, 0.86) 100%);
   pointer-events: none;
 }
 
@@ -2187,29 +2222,79 @@
   right: 12px;
   bottom: 12px;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 8px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  background: rgba(16, 15, 28, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   color: #fff;
 }
 
+.gj-by-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
 .gj-by img {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
   object-fit: cover;
   object-position: 50% 20%;
 }
 
+.gj-by-title {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
 .gj-by b {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.gj-by-role {
+  display: inline-block;
+  font-size: 10px;
+  line-height: 1.2;
+  color: #ffda03;
   font-weight: 600;
 }
 
-.gj-by small {
-  display: block;
-  font-size: 10px;
-  opacity: 0.85;
+.gj-by-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.gj-by-tags span {
+  font-size: 9.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.gj-by-meta {
+  margin: 0;
+  font-size: 10.5px;
+  line-height: 1.38;
+  color: rgba(255, 255, 255, 0.86);
+  text-wrap: pretty;
 }
 
 /* Qursus Pricing */
@@ -2536,10 +2621,21 @@
 }
 
 @keyframes gj-swish {
-  0% { transform: scaleY(1) scaleX(1); }
-  35% { transform: scaleY(1.22) scaleX(0.84); }
-  70% { transform: scaleY(0.92) scaleX(1.06); }
-  100% { transform: scaleY(1) scaleX(1); }
+  0% {
+    transform: scaleY(1) scaleX(1);
+  }
+
+  35% {
+    transform: scaleY(1.22) scaleX(0.84);
+  }
+
+  70% {
+    transform: scaleY(0.92) scaleX(1.06);
+  }
+
+  100% {
+    transform: scaleY(1) scaleX(1);
+  }
 }
 
 .gj-ball {
@@ -2763,7 +2859,7 @@
     box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.45);
   }
 
-  .gj-photo:hover > img {
+  .gj-photo:hover>img {
     transform: scale(1.05);
   }
 
@@ -2910,6 +3006,27 @@
     top: 56px;
   }
 
+  .gj-by {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    padding: 9px 10px;
+    gap: 6px;
+  }
+
+  .gj-by img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .gj-by b {
+    font-size: 11.5px;
+  }
+
+  .gj-by-meta {
+    font-size: 9.5px;
+  }
+
   .gj-plans {
     flex-direction: column;
     align-items: stretch;
@@ -2989,6 +3106,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .gj-w,
   .gj-late,
   .gj-fade,
@@ -3050,4 +3168,3 @@
   visibility: hidden;
   pointer-events: none;
 }
-

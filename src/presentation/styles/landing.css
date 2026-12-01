@@ -2545,102 +2545,79 @@
   display: block;
 }
 
-.gj-qursus-ui {
-  position: relative;
-  margin: 22px 22px 0;
-  padding: 12px;
-  border-radius: 14px;
+.gj-duo-pill.is-qursus {
   background: var(--bg);
+  color: var(--ink);
   border: 1px solid var(--line);
+}
+
+.gj-qursus-backphone {
+  background: linear-gradient(155deg, #3a3286 0%, #241f56 100%);
+  color: #fff;
+  padding: 18px 12px 14px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  box-shadow: 0 18px 36px -22px rgba(18, 17, 24, 0.18);
-  transition: transform 0.8s var(--ease);
 }
 
-.gj-qursus-photo {
-  position: relative;
-  height: clamp(108px, 13vw, 182px);
-  border-radius: 10px;
-  overflow: hidden;
+.gj-qscreen-head {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
 }
 
-.gj-qursus-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 24%;
-  display: block;
+.gj-qscreen-head small {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.72);
 }
 
-.gj-qursus-live {
-  position: absolute;
-  left: 10px;
-  bottom: 10px;
-  height: 22px;
-  padding: 0 9px;
-  border-radius: 999px;
-  background: rgba(18, 17, 24, 0.8);
-  backdrop-filter: blur(8px);
-  color: #fff;
-  font-size: 10px;
+.gj-qscreen-head b {
+  font-size: 13px;
   font-weight: 600;
-  display: inline-flex;
-  align-items: center;
+  line-height: 1.2;
+  color: #ffda03;
+}
+
+.gj-qscreen-steps {
+  display: flex;
+  flex-direction: column;
   gap: 5px;
 }
 
-.gj-qursus-live::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #34d399;
-}
-
-.gj-qursus-steps {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 5px;
-}
-
-.gj-qursus-steps span {
-  text-align: center;
-  padding: 6px 4px;
-  border-radius: 8px;
+.gj-qscreen-steps span {
+  padding: 5px 8px;
+  border-radius: 7px;
   font-size: 9.5px;
   font-weight: 600;
-  background: var(--card);
-  color: var(--mute);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.8);
 }
 
-.gj-qursus-steps span.done {
+.gj-qscreen-steps span.done {
   background: #a6e8c1;
   color: #0f5b38;
 }
 
-.gj-qursus-steps span.on {
-  background: #5145b9;
-  color: #fff;
+.gj-qscreen-steps span.on {
+  background: #ffda03;
+  color: #141414;
 }
 
-.gj-qursus-tags {
+.gj-qscreen-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 4px;
 }
 
-.gj-qursus-tags span {
-  font-size: 9.5px;
+.gj-qscreen-tags span {
+  font-size: 8.5px;
   font-weight: 500;
-  padding: 4px 8px;
+  padding: 3px 7px;
   border-radius: 999px;
-  border: 1px solid var(--line);
-  color: var(--mute);
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .gj-meet::after {
@@ -2648,6 +2625,14 @@
   position: absolute;
   inset: 42% 0 0;
   background: linear-gradient(180deg, rgba(58, 50, 134, 0), rgba(58, 50, 134, 0.96) 56%);
+  pointer-events: none;
+}
+
+.gj-arch::after {
+  content: "";
+  position: absolute;
+  inset: 42% 0 0;
+  background: linear-gradient(180deg, transparent, var(--card) 58%);
   pointer-events: none;
 }
 
@@ -2716,7 +2701,7 @@
   }
 
   .gj-meet:hover .gj-duo-phones,
-  .gj-arch:hover .gj-qursus-ui {
+  .gj-arch:hover .gj-duo-phones {
     transform: translate3d(0, -4px, 0);
   }
 

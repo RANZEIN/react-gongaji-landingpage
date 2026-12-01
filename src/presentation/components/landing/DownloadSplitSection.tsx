@@ -51,28 +51,27 @@ export function DownloadSplitSection({ asset }: DownloadSplitSectionProps) {
         </article>
 
         <article className="gj-arch" data-rv>
-          <div className="gj-qursus-ui" aria-hidden="true">
-            <div className="gj-qursus-photo">
-              <img src={asset("mentors/qursus-mentor.webp")} alt="" width={520} height={240} draggable={false} />
-              <span className="gj-qursus-live">Kelas Live · 5–8 Peserta</span>
+          <div className="gj-duo-phones gj-qursus-phones" aria-hidden="true">
+            <span className="gj-duo-pill is-qursus">Kelas Live · 5–8 Peserta</span>
+            <div className="gj-phone-back gj-qursus-backphone">
+              <div className="gj-qscreen-head">
+                <small>JENJANG QURSUS</small>
+                <b>Pemula 1 – Mahir 2</b>
+              </div>
+              <div className="gj-qscreen-steps">
+                <span className="done">Pemula 1 · Selesai</span>
+                <span className="on">Pemula 2 · Aktif</span>
+                <span>Pemula 3</span>
+                <span>Mahir 1</span>
+                <span>Mahir 2</span>
+              </div>
+              <div className="gj-qscreen-tags">
+                <span>Asesmen Awal</span>
+                <span>Sertifikat Resmi</span>
+              </div>
             </div>
-            <div className="gj-qursus-steps">
-              {[
-                { label: "Pemula 1", st: "done" },
-                { label: "Pemula 2", st: "on" },
-                { label: "Pemula 3", st: "" },
-                { label: "Mahir 1", st: "" },
-                { label: "Mahir 2", st: "" },
-              ].map((lv) => (
-                <span key={lv.label} className={lv.st}>
-                  {lv.label}
-                </span>
-              ))}
-            </div>
-            <div className="gj-qursus-tags">
-              <span>Asesmen Awal</span>
-              <span>Ikhwan &amp; Akhwat Terpisah</span>
-              <span>Rapor &amp; Sertifikat</span>
+            <div className="gj-phone-front">
+              <img src={asset("app/screen-qursus.webp")} alt="" width={230} height={420} draggable={false} />
             </div>
           </div>
           <div className="gj-duo-copy">

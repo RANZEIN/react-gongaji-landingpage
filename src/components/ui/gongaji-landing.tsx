@@ -970,12 +970,7 @@ export default function GongajiLanding({
           <div className="gj-deck" aria-hidden="true">
             {DECK1_ASSETS.map((item, i) => {
               if (item.kind === "cutout") {
-                const bgCls =
-                  item.theme === "sky"
-                    ? "gj-s1-sky"
-                    : item.theme === "sunburst"
-                      ? "gj-s1-sunburst"
-                      : "gj-s1-rose"
+                const bgCls = item.theme === "sky" ? "gj-s1-sky" : "gj-s1-rose"
                 return (
                   <div key={item.path + "-" + i} ref={(el) => { deck.current[i] = el }} className={"gj-card gj-c1 " + bgCls}>
                     <img src={asset(item.path)} alt="" width={240} height={254} className={item.float ? "gj-s1-mcut" : "gj-s1-cut"} draggable={false} />
@@ -1027,7 +1022,9 @@ export default function GongajiLanding({
               }
               if (item.kind === "showcase") {
                 const isMint = item.theme === "mint"
-                const bgCls = isMint ? "gj-s1-mint" : item.theme === "dark" ? "gj-s1-dark" : "gj-s1-teal"
+                const isSun = item.theme === "sunburst"
+                const isLight = isMint || isSun
+                const bgCls = isMint ? "gj-s1-mint" : isSun ? "gj-s1-sunburst" : item.theme === "dark" ? "gj-s1-dark" : "gj-s1-teal"
                 return (
                   <div
                     key={item.badge + "-" + i}
@@ -1035,12 +1032,12 @@ export default function GongajiLanding({
                     className={"gj-card gj-c1 gj-s1 " + bgCls}
                   >
                     <div className="gj-s1-top">
-                      <span className={"gj-s1-pill " + (isMint ? "gj-s1-pill-ink" : item.theme === "dark" ? "gj-s1-pill-gold" : "")}>{item.badge}</span>
+                      <span className={"gj-s1-pill " + (isLight ? "gj-s1-pill-ink" : item.theme === "dark" ? "gj-s1-pill-gold" : "")}>{item.badge}</span>
                     </div>
-                    <div className={"gj-s1-heroico " + (isMint ? "is-mint" : "")}>
+                    <div className={"gj-s1-heroico " + (isLight ? "is-mint" : "")}>
                       <img src={asset(item.icon)} alt="" width={60} height={60} className="gj-s1-bigico" />
                     </div>
-                    <div className={"gj-s1-copy gj-s1-copy-sm " + (isMint ? "gj-s1-copydark" : "")}>
+                    <div className={"gj-s1-copy gj-s1-copy-sm " + (isLight ? "gj-s1-copydark" : "")}>
                       <b>{item.title}</b>
                       <small>{item.sub}</small>
                     </div>
@@ -1124,7 +1121,7 @@ export default function GongajiLanding({
                     Dokumentasi penyaluran mushaf, guru ngaji, &amp; program wakaf bersama Qubba Foundation sedang dipersiapkan.
                   </p>
                   <a className="gj-dq-btn" href="#donasiqu">
-                    Lihat Program DonasiQu →
+                    Status DonasiQu →
                   </a>
                 </div>
               </div>
@@ -1545,27 +1542,26 @@ export default function GongajiLanding({
             <div className="gj-col gj-col-r">
               <article className="gj-bcard gj-img" data-rv>
                 <div className="gj-photo">
-                  <img src={asset("05-bento-pilar/card3-donasiqu.webp")} alt="Penyaluran mushaf dan bantuan DonasiQu by Gongaji" width={1280} height={800} style={{ objectPosition: "50% 35%" }} />
-                  <div className="gj-qu-card" aria-hidden="true">
+                  <img src={asset("02-gateway-banner/donasiqu-empty-stage.webp")} alt="DonasiQu by Gongaji segera hadir" width={1376} height={768} style={{ objectPosition: "62% 48%" }} />
+                  <div className="gj-qu-card gj-qu-soon" aria-hidden="true">
                     <div className="gj-qu-top">
                       <img src={asset("05-bento-pilar/donasi.webp")} alt="" width={20} height={20} />
-                      <span>Terverifikasi</span>
+                      <span>Coming Soon</span>
                     </div>
-                    <strong>1.200+ Mushaf &amp; Bantuan</strong>
-                    <div className="gj-qu-bar"><i style={{ width: "72%" }} /></div>
+                    <strong>Sedang Dipersiapkan</strong>
                     <small>Bersama Qubba Foundation</small>
                   </div>
                   <div className="gj-ph-badge" aria-hidden="true">
-                    <strong>DonasiQu · Qubba Foundation</strong>
-                    <span>Sedekah, zakat &amp; wakaf dengan laporan terbuka</span>
+                    <strong>DonasiQu · Segera Hadir</strong>
+                    <span>Sedekah, zakat &amp; wakaf transparan dalam persiapan</span>
                   </div>
                 </div>
-                <h3 className="gj-h4">03 — DonasiQu · Berbagi Kebaikan &amp; Wakaf Transparan</h3>
+                <h3 className="gj-h4">03 — DonasiQu · Berbagi Kebaikan (Segera Hadir)</h3>
                 <p className="gj-small">
-                  Sub-brand filantropi Gongaji bersama Yayasan Quran Bina Bangsa untuk menyalurkan sedekah, zakat, dan wakaf mushaf bagi santri serta guru ngaji secara terbuka.
+                  Sub-brand filantropi Gongaji bersama Yayasan Quran Bina Bangsa (Qubba Foundation) untuk sedekah, zakat, dan wakaf transparan sedang dalam tahap persiapan.
                 </p>
                 <a className="gj-chipbtn" href="#donasiqu">
-                  Lihat Program DonasiQu
+                  Coming Soon →
                 </a>
               </article>
               <article className="gj-bcard gj-phone-wrap" data-rv>
@@ -1721,40 +1717,58 @@ export default function GongajiLanding({
           </div>
           <div className="gj-dqs-grid">
             <div className="gj-dqs-hero" data-rv>
-              <span className="gj-dqs-pill">Qubba Foundation · Terverifikasi</span>
-              <h3>1.200+ Mushaf &amp; Bantuan Tersalurkan</h3>
-              <p>Setiap donasi dicatat terbuka dan disalurkan berkala untuk santri, guru ngaji, serta masyarakat membutuhkan.</p>
+              <span className="gj-dqs-pill">Coming Soon · Qubba Foundation</span>
+              <h3>Platform DonasiQu Segera Hadir</h3>
+              <p>Bersama Yayasan Quran Bina Bangsa (Qubba Foundation), DonasiQu sedang dipersiapkan sebagai kanal sedekah, zakat, dan wakaf dengan laporan penyaluran terbuka.</p>
               <div className="gj-dqs-chips">
-                <span>Laporan Terbuka</span>
+                <span>Segera Hadir</span>
                 <span>Sedekah &amp; Wakaf</span>
+                <span>Laporan Terbuka</span>
               </div>
-              <DownloadDropdown variant="pill" label="Salurkan Lewat Gongaji App" align="start" placement="top" />
-              <img src={asset("10-donasiqu/donor-spotlight.webp")} alt="" width={280} height={320} className="gj-dqs-donor" aria-hidden="true" draggable={false} />
+              <DownloadDropdown variant="pill" label="Pantau di Gongaji App" align="start" placement="top" />
             </div>
             <div className="gj-dqs-list" data-rv>
-              {campaigns.map((camp) => (
-                <article key={camp.id} className="gj-dqs-item">
-                  <div className={"gj-dqs-thumb" + (camp.isIcon ? " is-icon" : "")}>
-                    <img src={asset(camp.image)} alt={camp.title} width={76} height={76} />
+              {campaigns.length > 0 ? (
+                campaigns.map((camp) => (
+                  <article key={camp.id} className="gj-dqs-item">
+                    <div className={"gj-dqs-thumb" + (camp.isIcon ? " is-icon" : "")}>
+                      <img src={asset(camp.image)} alt={camp.title} width={76} height={76} />
+                    </div>
+                    <div className="gj-dqs-body">
+                      <div className="gj-dqs-meta">
+                        <span>{camp.category}</span>
+                        <small>{camp.daysLeft}</small>
+                      </div>
+                      <h4>{camp.title}</h4>
+                      <div className="gj-dqs-bar">
+                        <i style={{ width: camp.pct + "%" }} />
+                      </div>
+                      <div className="gj-dqs-foot">
+                        <span>
+                          <b>{camp.raisedText}</b> / {camp.targetText}
+                        </span>
+                        <small>{camp.donors} donatur</small>
+                      </div>
+                    </div>
+                  </article>
+                ))
+              ) : (
+                <div className="gj-dqs-empty" role="status">
+                  <div className="gj-dqs-empty-ico" aria-hidden="true">
+                    <img src={asset("04-fitur-icons/donasi.webp")} alt="" width={40} height={40} />
                   </div>
-                  <div className="gj-dqs-body">
-                    <div className="gj-dqs-meta">
-                      <span>{camp.category}</span>
-                      <small>{camp.daysLeft}</small>
-                    </div>
-                    <h4>{camp.title}</h4>
-                    <div className="gj-dqs-bar">
-                      <i style={{ width: camp.pct + "%" }} />
-                    </div>
-                    <div className="gj-dqs-foot">
-                      <span>
-                        <b>{camp.raisedText}</b> / {camp.targetText}
-                      </span>
-                      <small>{camp.donors} donatur</small>
-                    </div>
+                  <span className="gj-dqs-empty-tag">Segera Hadir</span>
+                  <h4>Belum Ada Program Donasi Aktif</h4>
+                  <p>
+                    Program penggalangan dana untuk wakaf mushaf santri, insentif guru ngaji, dan bantuan kemanusiaan akan segera tersedia saat DonasiQu resmi diluncurkan.
+                  </p>
+                  <div className="gj-dqs-empty-topics" aria-hidden="true">
+                    <span>Wakaf Mushaf</span>
+                    <span>Insentif Guru Ngaji</span>
+                    <span>Kemanusiaan</span>
                   </div>
-                </article>
-              ))}
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -2009,7 +2023,9 @@ export default function GongajiLanding({
               <span className="gj-new">Live</span>
             </li>
             <li>
-              <a href="#donasiqu">DonasiQu</a>
+              <a href="#donasiqu">
+                DonasiQu <span className="gj-soon">Segera</span>
+              </a>
             </li>
             <li>
               <a href={GONGAJI_LINKS.playStore} target="_blank" rel="noopener noreferrer">
@@ -2030,7 +2046,9 @@ export default function GongajiLanding({
               <i className="gj-dot" /> <a href="#pricing">Biaya &amp; Beasiswa</a>
             </li>
             <li>
-              <a href="#donasiqu">Program DonasiQu</a>
+              <a href="#donasiqu">
+                Program DonasiQu <span className="gj-soon">Segera</span>
+              </a>
             </li>
             <li>
               <a href="#artikel">
@@ -2350,6 +2368,7 @@ const CSS =
   ".gj-qu-top{display:flex;align-items:center;justify-content:space-between;gap:6px}" +
   ".gj-qu-top img{width:20px;height:20px;object-fit:contain}" +
   ".gj-qu-top span{font-size:8.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:999px;background:#e8f8ef;color:#0f6d3f}" +
+  ".gj-qu-soon .gj-qu-top span{background:#fef3c7;color:#92400e}" +
   ".gj-qu-card strong{font-size:11.5px;font-weight:600;line-height:1.2}" +
   ".gj-qu-bar{height:5px;border-radius:999px;background:#ebe9f7;overflow:hidden}" +
   ".gj-qu-bar i{display:block;height:100%;border-radius:999px;background:#5145b9}" +
@@ -2378,8 +2397,8 @@ const CSS =
   ".gj-dqs-hero{position:relative;border-radius:16px;padding:26px;background:radial-gradient(circle at 75% 24%,#ffec94,#f8be24);color:#141414;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:330px;opacity:0;transform:translate3d(0,40px,0);transition:opacity .9s " + EASE + ",transform .9s " + EASE + "}" +
   ".gj-dqs-hero.gj-in{opacity:1;transform:none}" +
   ".gj-dqs-pill{height:22px;padding:0 10px;border-radius:999px;background:#141414;color:#fff;font-size:10px;font-weight:600;display:inline-flex;align-items:center}" +
-  ".gj-dqs-hero h3{font-size:clamp(22px,2.2vw,30px);font-weight:600;letter-spacing:-.03em;line-height:1.12;max-width:65%}" +
-  ".gj-dqs-hero p{font-size:12px;line-height:1.45;color:rgba(20,20,20,.78);max-width:60%}" +
+  ".gj-dqs-hero h3{font-size:clamp(22px,2.2vw,30px);font-weight:600;letter-spacing:-.03em;line-height:1.12;max-width:420px}" +
+  ".gj-dqs-hero p{font-size:12px;line-height:1.45;color:rgba(20,20,20,.78);max-width:400px}" +
   ".gj-dqs-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;position:relative;z-index:2}" +
   ".gj-dqs-chips span{font-size:10px;font-weight:600;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.55);color:#141414}" +
   ".gj-dqs-hero .gj-btn{margin-top:auto;position:relative;z-index:2;background:#141414;color:#fff}" +
@@ -2402,6 +2421,16 @@ const CSS =
   ".gj-dqs-bar i{display:block;height:100%;border-radius:999px;background:#5145b9}" +
   ".gj-dqs-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--mute)}" +
   ".gj-dqs-foot b{color:var(--ink);font-weight:600}" +
+  ".gj-dqs-empty{flex:1;min-height:330px;padding:32px 26px;border-radius:16px;background:var(--card);border:1px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}" +
+  ".gj-dqs-empty-ico{width:64px;height:64px;border-radius:16px;background:#f2f1fa;display:grid;place-items:center;margin-bottom:2px}" +
+  ".dark .gj-dqs-empty-ico,.gj-dark .gj-dqs-empty-ico{background:#221f3a}" +
+  ".gj-dqs-empty-ico img{width:40px;height:40px;object-fit:contain}" +
+  ".gj-dqs-empty-tag{height:22px;padding:0 10px;border-radius:999px;background:#f2f1fa;color:#5145b9;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;display:inline-flex;align-items:center}" +
+  ".dark .gj-dqs-empty-tag,.gj-dark .gj-dqs-empty-tag{background:#221f3a;color:#aba6de}" +
+  ".gj-dqs-empty h4{font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.25}" +
+  ".gj-dqs-empty p{font-size:12.5px;line-height:1.55;color:var(--mute);max-width:400px}" +
+  ".gj-dqs-empty-topics{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}" +
+  ".gj-dqs-empty-topics span{font-size:11px;font-weight:500;padding:4px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}" +
   // live articles section (3-column editorial grid)
   ".gj-artikel{position:relative;z-index:2;padding:clamp(60px,10vh,110px) 0}" +
   ".gj-art-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:32px;flex-wrap:wrap}" +

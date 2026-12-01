@@ -25,14 +25,12 @@ export const GONGAJI_LOGO = {
 // 01-hero: Stage 1 fanned hero deck (right-front -> left-back reading order: Gongaji App in front -> DonasiQu on far left)
 export const DECK1_ASSETS = [
   {
-    kind: "cutout" as const,
+    kind: "showcase" as const,
     theme: "sunburst" as const,
-    badge: "DonasiQu · Donasi",
-    sub: "",
-    inkPill: true,
-    darkText: true,
-    float: false,
-    path: "01-hero/cutout-donasiqu.webp",
+    badge: "COMING SOON",
+    title: "DonasiQu",
+    sub: "Segera Hadir · Sedekah & Wakaf",
+    icon: "04-fitur-icons/donasi.webp",
   },
   {
     kind: "cutout" as const,
@@ -117,9 +115,9 @@ export const GATEWAY_SLIDES = [
   {
     path: null,
     video: null,
-    alt: "DonasiQu by Gongaji — program sedekah dan wakaf transparan",
+    alt: "DonasiQu by Gongaji — segera hadir",
     badge: "03 · DonasiQu",
-    caption: "Donasi & wakaf transparan bersama Qubba Foundation",
+    caption: "Segera hadir · Sedekah & wakaf bersama Qubba Foundation",
   },
 ] as const
 
@@ -232,46 +230,7 @@ export type DonasiQuCampaign = {
   readonly isIcon?: boolean
 }
 
-export const DONASIQU_CAMPAIGNS: readonly DonasiQuCampaign[] = [
-  {
-    id: "mushaf-santri-garut",
-    category: "Pendidikan",
-    campaigner: "Yayasan Cahaya Qur’ani · Terverifikasi",
-    title: "Mushaf untuk santri TPQ pelosok Garut",
-    raisedText: "Rp38,5 jt",
-    targetText: "Rp60 jt",
-    pct: 64,
-    donors: 412,
-    daysLeft: "18 hari lagi",
-    image: "10-donasiqu/campaign-garut.webp",
-  },
-  {
-    id: "insentif-guru-ngaji",
-    category: "Guru Ngaji",
-    campaigner: "Qubba Foundation · Terverifikasi",
-    title: "Insentif 50 guru ngaji daerah terpencil",
-    raisedText: "Rp72,1 jt",
-    targetText: "Rp100 jt",
-    pct: 72,
-    donors: 638,
-    daysLeft: "Program rutin",
-    image: "10-donasiqu/icon-donasi.webp",
-    isIcon: true,
-  },
-  {
-    id: "pangan-qurban-pelosok",
-    category: "Kemanusiaan",
-    campaigner: "Qubba Foundation · Terverifikasi",
-    title: "Bantuan pangan, qurban & air bersih wilayah terdampak",
-    raisedText: "Rp45,0 jt",
-    targetText: "Rp75 jt",
-    pct: 60,
-    donors: 319,
-    daysLeft: "Laporan terbuka",
-    image: "10-donasiqu/icon-qurban.webp",
-    isIcon: true,
-  },
-]
+export const DONASIQU_CAMPAIGNS: readonly DonasiQuCampaign[] = []
 
 // 06-artikel-carousel: Artikel Islami dari Gongaji Public Article API
 // Di local dev memanggil langsung staging; di production (Vercel) melewati proxy /api/article agar bebas CORS.

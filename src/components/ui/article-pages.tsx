@@ -206,7 +206,7 @@ function SubpageFooter({ onNavigate }: { onNavigate: (to: string) => void }) {
             </li>
             <li>
               <a href="/#donasiqu" onClick={(e) => handleNav(e, "/#donasiqu")}>
-                DonasiQu
+                DonasiQu <span className="gj-soon">Segera</span>
               </a>
             </li>
             <li>
@@ -234,7 +234,7 @@ function SubpageFooter({ onNavigate }: { onNavigate: (to: string) => void }) {
             </li>
             <li>
               <a href="/#donasiqu" onClick={(e) => handleNav(e, "/#donasiqu")}>
-                Program DonasiQu
+                Program DonasiQu <span className="gj-soon">Segera</span>
               </a>
             </li>
             <li>

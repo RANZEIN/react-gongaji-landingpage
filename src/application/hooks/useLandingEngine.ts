@@ -292,7 +292,7 @@ export function useLandingEngine() {
         }
         const words = pn2.querySelectorAll(".gj-sw")
         words.forEach((el, i) => {
-          ; (el as HTMLElement).style.opacity = inkAt(reduced ? 1 : q, i, words.length).toFixed(3)
+          ;(el as HTMLElement).style.opacity = inkAt(reduced ? 1 : q, i, words.length).toFixed(3)
         })
         const wt = refs.whether.current
         if (wt) {

@@ -34,7 +34,7 @@ export function GatewayBannerSection({
     videoRefs.current.forEach((vid) => {
       if (!vid) return
       vid.muted = true
-      vid.play().catch(() => { })
+      vid.play().catch(() => {})
     })
   }, [watchVideo])
 

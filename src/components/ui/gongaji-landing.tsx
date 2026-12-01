@@ -1035,7 +1035,11 @@ export default function GongajiLanding({
                       <span className={"gj-s1-pill " + (isLight ? "gj-s1-pill-ink" : item.theme === "dark" ? "gj-s1-pill-gold" : "")}>{item.badge}</span>
                     </div>
                     <div className={"gj-s1-heroico " + (isLight ? "is-mint" : "")}>
-                      <img src={asset(item.icon)} alt="" width={60} height={60} className="gj-s1-bigico" />
+                      {"icon" in item && item.icon ? (
+                        <img src={asset(item.icon)} alt="" width={60} height={60} className="gj-s1-bigico" />
+                      ) : (
+                        <Svg d={ICON.heart} size={28} stroke={1.7} />
+                      )}
                     </div>
                     <div className={"gj-s1-copy gj-s1-copy-sm " + (isLight ? "gj-s1-copydark" : "")}>
                       <b>{item.title}</b>
@@ -1103,14 +1107,7 @@ export default function GongajiLanding({
               )
             ) : (
               <div className="gj-dq-stage" role="status">
-                <img
-                  src={asset("02-gateway-banner/donasiqu-empty-stage.webp")}
-                  alt="Ilustrasi kotak kebaikan, Al-Qur'an, dan lencana video DonasiQu by Gongaji"
-                  className="on gj-dq-bg"
-                  width={1376}
-                  height={768}
-                  draggable={false}
-                />
+                <div className="gj-dq-gridbg" aria-hidden="true" />
                 <div className="gj-dq-copy">
                   <span className="gj-dq-pill">
                     <i aria-hidden="true" />
@@ -1123,6 +1120,21 @@ export default function GongajiLanding({
                   <a className="gj-dq-btn" href="#donasiqu">
                     Status DonasiQu →
                   </a>
+                </div>
+                <div className="gj-dq-player" aria-hidden="true">
+                  <div className="gj-dq-player-top">
+                    <span>donasiqu-profil.mp4</span>
+                    <small>Coming Soon</small>
+                  </div>
+                  <div className="gj-dq-player-mid">
+                    <span className="gj-dq-playring">
+                      <Svg d={ICON.play} size={14} fill="currentColor" stroke={0} />
+                    </span>
+                    <small>Video belum diunggah</small>
+                  </div>
+                  <div className="gj-dq-player-bar">
+                    <i />
+                  </div>
                 </div>
               </div>
             )}
@@ -1541,11 +1553,34 @@ export default function GongajiLanding({
             </div>
             <div className="gj-col gj-col-r">
               <article className="gj-bcard gj-img" data-rv>
-                <div className="gj-photo">
-                  <img src={asset("02-gateway-banner/donasiqu-empty-stage.webp")} alt="DonasiQu by Gongaji segera hadir" width={1376} height={768} style={{ objectPosition: "62% 48%" }} />
+                <div className="gj-photo gj-dq-bento">
+                  <div className="gj-dq-bento-inner" aria-hidden="true">
+                    <div className="gj-dq-wcard">
+                      <span className="gj-dq-wico">
+                        <Svg d={ICON.heart} size={14} stroke={1.8} />
+                      </span>
+                      <div className="gj-dq-wlines">
+                        <i className="w70" />
+                        <i className="w45" />
+                      </div>
+                      <small>Segera</small>
+                    </div>
+                    <div className="gj-dq-wcard is-dim">
+                      <span className="gj-dq-wico">
+                        <Svg d={ICON.book} size={14} stroke={1.8} />
+                      </span>
+                      <div className="gj-dq-wlines">
+                        <i className="w60" />
+                        <i className="w40" />
+                      </div>
+                      <small>Segera</small>
+                    </div>
+                  </div>
                   <div className="gj-qu-card gj-qu-soon" aria-hidden="true">
                     <div className="gj-qu-top">
-                      <img src={asset("05-bento-pilar/donasi.webp")} alt="" width={20} height={20} />
+                      <span className="gj-qu-dot">
+                        <Svg d={ICON.spark} size={11} stroke={2} />
+                      </span>
                       <span>Coming Soon</span>
                     </div>
                     <strong>Sedang Dipersiapkan</strong>
@@ -1755,7 +1790,7 @@ export default function GongajiLanding({
               ) : (
                 <div className="gj-dqs-empty" role="status">
                   <div className="gj-dqs-empty-ico" aria-hidden="true">
-                    <img src={asset("04-fitur-icons/donasi.webp")} alt="" width={40} height={40} />
+                    <Svg d={ICON.heart} size={24} stroke={1.7} />
                   </div>
                   <span className="gj-dqs-empty-tag">Segera Hadir</span>
                   <h4>Belum Ada Program Donasi Aktif</h4>
@@ -2221,8 +2256,8 @@ const CSS =
   ".gj-more{position:absolute;right:22px;top:16px;color:#fff;opacity:.8;z-index:2}" +
   ".gj-watch{position:absolute;left:24px;bottom:22px;z-index:2;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 16px;border-radius:999px;background:#fff;color:#141414;font-size:12.5px;font-weight:500}" +
   ".gj-watch.is-empty{background:rgba(255,255,255,.14);color:rgba(255,255,255,.86);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);cursor:default}" +
-  ".gj-dq-stage{position:absolute;inset:0;display:flex;align-items:center;padding:44px 80px 98px 86px;background:#0e1118;color:#fff}" +
-  ".gj-dq-bg{object-position:62% 50%!important;opacity:1!important;transform:none!important}" +
+  ".gj-dq-stage{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:28px;padding:44px 76px 94px 86px;background:radial-gradient(circle at 82% 24%,rgba(81,69,185,.28),transparent 48%),#0e1118;color:#fff}" +
+  ".gj-dq-gridbg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:radial-gradient(circle at 68% 45%,#000,transparent 74%);mask-image:radial-gradient(circle at 68% 45%,#000,transparent 74%);pointer-events:none}" +
   ".gj-dq-copy{display:flex;flex-direction:column;align-items:flex-start;gap:10px;position:relative;z-index:2;max-width:440px}" +
   ".gj-dq-pill{display:inline-flex;align-items:center;gap:7px;height:24px;padding:0 11px;border-radius:999px;background:rgba(245,184,46,.14);border:1px solid rgba(245,184,46,.34);color:#ffe570;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}" +
   ".gj-dq-pill i{width:6px;height:6px;border-radius:50%;background:#ffe570}" +
@@ -2230,6 +2265,14 @@ const CSS =
   ".gj-dq-copy p{font-size:clamp(12px,1.05vw,14px);line-height:1.5;color:rgba(255,255,255,.78)}" +
   ".gj-dq-btn{margin-top:4px;display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:#f8be24;color:#141414;font-size:12px;font-weight:600;transition:transform .25s " + EASE + "}" +
   ".gj-dq-btn:hover{transform:translate3d(0,-2px,0)}" +
+  ".gj-dq-player{position:relative;z-index:2;justify-self:end;width:min(360px,100%);aspect-ratio:16/10;border-radius:14px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.2);padding:14px;display:flex;flex-direction:column;justify-content:space-between;backdrop-filter:blur(8px)}" +
+  ".gj-dq-player-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10px;color:rgba(255,255,255,.58)}" +
+  ".gj-dq-player-top small{padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);font-size:9.5px;font-weight:600}" +
+  ".gj-dq-player-mid{display:flex;flex-direction:column;align-items:center;gap:8px;margin:auto 0}" +
+  ".gj-dq-playring{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.06);color:rgba(255,255,255,.86);display:grid;place-items:center}" +
+  ".gj-dq-player-mid small{font-size:11px;color:rgba(255,255,255,.68)}" +
+  ".gj-dq-player-bar{height:4px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}" +
+  ".gj-dq-player-bar i{display:block;width:28%;height:100%;border-radius:999px;background:rgba(248,190,36,.65)}" +
   ".gj-arrows{position:absolute;right:22px;bottom:20px;z-index:2;display:flex;gap:6px}" +
   ".gj-arrows button{width:36px;height:36px;border-radius:50%;background:#fff;color:#141414;display:grid;place-items:center;transition:transform .3s " + EASE + "}" +
   // trusted
@@ -2369,6 +2412,16 @@ const CSS =
   ".gj-qu-top img{width:20px;height:20px;object-fit:contain}" +
   ".gj-qu-top span{font-size:8.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:999px;background:#e8f8ef;color:#0f6d3f}" +
   ".gj-qu-soon .gj-qu-top span{background:#fef3c7;color:#92400e}" +
+  ".gj-qu-dot{width:20px;height:20px;border-radius:6px;background:#f2f1fa;color:#5145b9;display:grid;place-items:center}" +
+  ".gj-dq-bento{background:radial-gradient(circle at 20% 20%,rgba(81,69,185,.28),transparent 54%),linear-gradient(155deg,#181530,#11101d);padding:16px;display:flex;align-items:flex-start;justify-content:flex-start}" +
+  ".gj-dq-bento-inner{display:flex;flex-direction:column;gap:8px;width:clamp(146px,52%,248px);margin-top:2px}" +
+  ".gj-dq-wcard{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:11px;background:rgba(255,255,255,.07);border:1px dashed rgba(255,255,255,.16);color:#fff}" +
+  ".gj-dq-wcard.is-dim{opacity:.58}" +
+  ".gj-dq-wico{width:28px;height:28px;border-radius:8px;background:rgba(248,190,36,.14);color:#ffe570;display:grid;place-items:center;flex:none}" +
+  ".gj-dq-wlines{flex:1;display:flex;flex-direction:column;gap:5px}" +
+  ".gj-dq-wlines i{display:block;height:5px;border-radius:999px;background:rgba(255,255,255,.22)}" +
+  ".gj-dq-wlines i.w70{width:78%}.gj-dq-wlines i.w60{width:64%}.gj-dq-wlines i.w45{width:48%}.gj-dq-wlines i.w40{width:42%}" +
+  ".gj-dq-wcard small{font-size:9px;font-weight:600;color:rgba(255,255,255,.6)}" +
   ".gj-qu-card strong{font-size:11.5px;font-weight:600;line-height:1.2}" +
   ".gj-qu-bar{height:5px;border-radius:999px;background:#ebe9f7;overflow:hidden}" +
   ".gj-qu-bar i{display:block;height:100%;border-radius:999px;background:#5145b9}" +
@@ -2422,9 +2475,8 @@ const CSS =
   ".gj-dqs-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--mute)}" +
   ".gj-dqs-foot b{color:var(--ink);font-weight:600}" +
   ".gj-dqs-empty{flex:1;min-height:330px;padding:32px 26px;border-radius:16px;background:var(--card);border:1px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}" +
-  ".gj-dqs-empty-ico{width:64px;height:64px;border-radius:16px;background:#f2f1fa;display:grid;place-items:center;margin-bottom:2px}" +
-  ".dark .gj-dqs-empty-ico,.gj-dark .gj-dqs-empty-ico{background:#221f3a}" +
-  ".gj-dqs-empty-ico img{width:40px;height:40px;object-fit:contain}" +
+  ".gj-dqs-empty-ico{width:56px;height:56px;border-radius:14px;background:#f2f1fa;color:#5145b9;display:grid;place-items:center;margin-bottom:2px}" +
+  ".dark .gj-dqs-empty-ico,.gj-dark .gj-dqs-empty-ico{background:#221f3a;color:#aba6de}" +
   ".gj-dqs-empty-tag{height:22px;padding:0 10px;border-radius:999px;background:#f2f1fa;color:#5145b9;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;display:inline-flex;align-items:center}" +
   ".dark .gj-dqs-empty-tag,.gj-dark .gj-dqs-empty-tag{background:#221f3a;color:#aba6de}" +
   ".gj-dqs-empty h4{font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.25}" +
@@ -2599,10 +2651,9 @@ const CSS =
   ".gj-hoop-hud{top:4px;padding:4px 10px;font-size:10.5px}.gj-hoop-hud small{display:none}" +
   ".gj-trust-head{flex-direction:column;align-items:flex-start}" +
   ".gj-slide-meta{display:none}" +
-  ".gj-banner:has(.gj-dq-stage){height:clamp(340px,92vw,400px)}" +
-  ".gj-dq-stage{padding:24px 20px 68px 66px;align-items:flex-end}" +
-  ".gj-dq-bg{object-position:76% 36%!important}" +
-  ".gj-dq-stage::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,15,22,.16) 0%,rgba(12,15,22,.78) 62%,rgba(12,15,22,.92) 100%);pointer-events:none;z-index:1}" +
+  ".gj-banner:has(.gj-dq-stage){height:auto;min-height:330px}" +
+  ".gj-dq-stage{position:relative;grid-template-columns:1fr;gap:14px;padding:22px 20px 68px 66px}" +
+  ".gj-dq-player{display:none}" +
   ".gj-dq-copy h3{font-size:20px}" +
   ".gj-dq-copy p{font-size:12px}" +
   "}" +

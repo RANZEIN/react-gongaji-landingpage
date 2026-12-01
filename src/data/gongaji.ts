@@ -30,7 +30,6 @@ export const DECK1_ASSETS = [
     badge: "COMING SOON",
     title: "DonasiQu",
     sub: "Segera Hadir · Sedekah & Wakaf",
-    icon: "04-fitur-icons/donasi.webp",
   },
   {
     kind: "cutout" as const,

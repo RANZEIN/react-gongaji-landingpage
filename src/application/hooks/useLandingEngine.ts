@@ -428,23 +428,53 @@ export function useLandingEngine() {
     const stepGateSlide = (dir: 1 | -1, e?: Event, allowExit = true): boolean => {
       const state = getGateState()
       if (!state || !state.isPinned) return false
+      const now = performance.now()
       const targetIdx = state.curIdx + dir
       if (targetIdx < 0 || targetIdx > 2) {
+        if (now < gateLockUntil) {
+          e?.preventDefault()
+          return true
+        }
         if (allowExit) return false
         e?.preventDefault()
         return true
       }
       e?.preventDefault()
-      const now = performance.now()
       if (now < gateLockUntil) return true
-      gateLockUntil = now + 620
+      gateLockUntil = now + 920
       scrollToGateSlide(targetIdx)
       return true
     }
 
+    let wheelAccum = 0
+    let wheelLastAt = 0
     const onGateWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaY) < 4) return
-      stepGateSlide(e.deltaY > 0 ? 1 : -1, e, true)
+      const state = getGateState()
+      if (!state || !state.isPinned || e.deltaY === 0) {
+        wheelAccum = 0
+        return
+      }
+      const now = performance.now()
+      if (now < gateLockUntil) {
+        e.preventDefault()
+        wheelAccum = 0
+        return
+      }
+      const dir = e.deltaY > 0 ? 1 : -1
+      if ((dir < 0 && state.curIdx === 0) || (dir > 0 && state.curIdx === 2)) {
+        wheelAccum = 0
+        return
+      }
+      // Hold pinned position while accumulating enough wheel travel to avoid accidental micro-scroll jumps
+      e.preventDefault()
+      if (now - wheelLastAt > 160 || (wheelAccum !== 0 && Math.sign(e.deltaY) !== Math.sign(wheelAccum))) {
+        wheelAccum = 0
+      }
+      wheelLastAt = now
+      wheelAccum += e.deltaY
+      if (Math.abs(wheelAccum) < 65) return
+      wheelAccum = 0
+      stepGateSlide(dir, e, true)
     }
 
     let touchActive = false
@@ -479,7 +509,7 @@ export function useLandingEngine() {
       const absX = Math.abs(dx)
       const absY = Math.abs(dy)
 
-      if (touchInBanner && absX > absY && absX >= 24) {
+      if (touchInBanner && absX > absY && absX >= 44) {
         if (!touchHandled) {
           stepGateSlide(dx < 0 ? 1 : -1, e, false)
           touchHandled = true
@@ -489,7 +519,7 @@ export function useLandingEngine() {
         return
       }
 
-      if (absY >= absX && absY >= 20) {
+      if (absY >= absX && absY >= 48) {
         if (!touchHandled) {
           if (stepGateSlide(dy < 0 ? 1 : -1, e, true)) touchHandled = true
         } else {

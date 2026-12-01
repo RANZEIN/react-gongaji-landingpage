@@ -10,12 +10,12 @@ export interface DonasiQuSectionProps {
 
 export function DonasiQuSection({ asset, campaigns }: DonasiQuSectionProps) {
   return (
-    <section id="donasiqu" className="gj-sec gj-donasiqu" aria-label="Sub-Brand DonasiQu by Gongaji">
+    <section id="donasiqu" className="gj-sec gj-donasiqu" aria-label="DonasiQu by Gongaji">
       <div className="gj-wrap">
         <div className="gj-dqs-head" data-rv>
           <div>
             <p className="gj-eyebrow">
-              <RevealWords parts={["SUB-BRAND 02 ·", ["DONASIQU BY GONGAJI", "gj-purplew"]]} />
+              <RevealWords parts={["FILANTROPI & WAKAF ·", ["DONASIQU BY GONGAJI", "gj-purplew"]]} />
             </p>
             <h2 className="gj-h2">
               <RevealWords parts={["Kebaikan yang lahir", "\n", "dari rasa percaya."]} at={2} />

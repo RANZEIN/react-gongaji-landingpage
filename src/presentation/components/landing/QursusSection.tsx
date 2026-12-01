@@ -31,12 +31,12 @@ export function QursusSection({
       id="qursus"
       className="gj-stage"
       style={{ height: `calc(${height} * 3)` }}
-      aria-label="Sub-Brand Qursus by Gongaji"
+      aria-label="Qursus by Gongaji"
     >
       <div ref={pin3Ref} className="gj-pin" style={{ height }}>
         <div ref={appRowRef} className="gj-lead">
           <p className="gj-eyebrow">
-            SUB-BRAND 01 · <span className="gj-orangew">QURSUS BY GONGAJI</span>
+            KELAS MENGAJI TERBIMBING · <span className="gj-orangew">QURSUS BY GONGAJI</span>
           </p>
           <h2 className="gj-h2 gj-center">
             Ingin belajar ngaji
@@ -44,7 +44,7 @@ export function QursusSection({
             dibimbing pengajar?
           </h2>
           <p className="gj-small gj-center">
-            Qursus adalah sub-brand edukasi Gongaji dengan kelas live grup kecil 5–8 peserta berjenjang (Pemula 1 – Mahir 2), dipisah ikhwan &amp; akhwat.
+            Qursus menghadirkan kelas live grup kecil 5–8 peserta berjenjang (Pemula 1 – Mahir 2), dengan pendampingan terpisah bagi ikhwan &amp; akhwat.
           </p>
         </div>
 

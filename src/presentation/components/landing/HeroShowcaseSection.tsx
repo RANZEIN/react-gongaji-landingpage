@@ -60,7 +60,7 @@ export function HeroShowcaseSection({
           </h2>
           <p className="gj-body gj-wrapp">
             <RevealWords
-              parts={["Dimulai dari Gongaji App sebagai teman tilawah harian, kini hadir dua sub-brand resmi: Qursus untuk belajar mengaji dan DonasiQu untuk berbagi."]}
+              parts={["Berawal dari Gongaji App sebagai sahabat tilawah harian, kini bertumbuh bersama Qursus untuk belajar mengaji dan DonasiQu untuk berbagi kebaikan."]}
               at={12}
             />
           </p>
@@ -69,7 +69,7 @@ export function HeroShowcaseSection({
               Lihat Fitur App
             </a>
             <a className="gj-ghost" href="#qursus">
-              Jelajahi Sub-Brand
+              Jelajahi Program
             </a>
           </div>
         </div>

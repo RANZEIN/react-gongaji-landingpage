@@ -4,7 +4,7 @@ import { RevealWords } from "@/presentation/components/ui/RevealWords"
 
 export function QursusPricingSection() {
   return (
-    <section id="pricing" className="gj-sec gj-price" aria-label="Biaya Sub-Brand Qursus">
+    <section id="pricing" className="gj-sec gj-price" aria-label="Biaya Program Qursus">
       <div className="gj-wrap gj-price-grid">
         <div data-rv>
           <span className="gj-eye">

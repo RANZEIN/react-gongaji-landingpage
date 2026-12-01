@@ -42,11 +42,11 @@ export function InteractiveHoopSection({
                 <span className="gj-mthumbs">
                   <img src={asset("mentors/mentor-center.webp")} alt="" width={44} height={44} />
                 </span>
-                Sub-Brand Qursus · 5 Level
+                Kelas Mengaji Qursus · 5 Jenjang
                 <span className="gj-mthumbs">
                   <img src={asset("mentors/qursus-murid.webp")} alt="" width={44} height={44} />
                 </span>
-                Sub-Brand DonasiQu · Qubba Foundation
+                DonasiQu · Bersama Qubba Foundation
                 <span className="gj-mthumbs">
                   <img src={asset("mentors/teaching-mushaf.webp")} alt="" width={44} height={44} />
                 </span>

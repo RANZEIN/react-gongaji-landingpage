@@ -55,7 +55,7 @@ export function EcosystemBentoSection({ asset }: EcosystemBentoSectionProps) {
               </span>
               <h3 className="gj-h4">02 — Qursus · Belajar Ngaji Dibimbing Pengajar</h3>
               <p className="gj-small">
-                Sub-brand edukasi Gongaji dengan kelas live berjenjang dari Pemula 1 hingga Mahir 2. Lengkap dengan evaluasi berkala, rapor perkembangan, dan sertifikat.
+                Akademi mengaji daring dengan kelas live berjenjang dari Pemula 1 hingga Mahir 2. Lengkap dengan evaluasi berkala, rapor perkembangan, dan sertifikat resmi.
               </p>
               <a className="gj-chipbtn" href={GONGAJI_LINKS.qursusSignup} target="_blank" rel="noopener noreferrer">
                 Daftar Qursus
@@ -77,7 +77,7 @@ export function EcosystemBentoSection({ asset }: EcosystemBentoSectionProps) {
               </div>
               <h3 className="gj-h4">03 — DonasiQu · Berbagi Kebaikan (Segera Hadir)</h3>
               <p className="gj-small">
-                Sub-brand filantropi Gongaji bersama Yayasan Quran Bina Bangsa (Qubba Foundation) untuk sedekah, zakat, dan wakaf transparan sedang dalam tahap persiapan.
+                Kanal kebaikan dan filantropi bersama Yayasan Quran Bina Bangsa (Qubba Foundation) untuk menyalurkan sedekah, zakat, dan wakaf secara transparan.
               </p>
               <a className="gj-chipbtn" href="#donasiqu">
                 Coming Soon →

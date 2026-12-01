@@ -534,8 +534,8 @@
 }
 
 .gj-t3 {
-  left: calc(47% - 100px);
-  top: calc(53% - 40px);
+  left: 44%;
+  top: calc(62% - clamp(152px, 20vh, 178px));
   --r: -4deg;
 }
 
@@ -2751,8 +2751,8 @@
   }
 
   .gj-t3 {
-    left: 12%;
-    top: 56%;
+    left: 14%;
+    top: calc(66% - 94px);
   }
 
   .gj-t4 {

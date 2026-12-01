@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
+import { DownloadDropdown } from "@/components/ui/download-dropdown"
 import {
   BAND_BOT_ASSETS,
   BAND_TOP_ASSETS,
@@ -905,9 +906,7 @@ export default function GongajiLanding({
           ))}
         </nav>
         <div className="gj-tools">
-          <a className="gj-round" href={GONGAJI_LINKS.playStore} target="_blank" rel="noopener noreferrer" aria-label="Download Gongaji di Google Play">
-            <Svg d={ICON.download} size={15} />
-          </a>
+          <DownloadDropdown variant="icon" align="end" />
           <button
             type="button"
             className="gj-round"
@@ -932,9 +931,7 @@ export default function GongajiLanding({
                 Gongaji adalah ekosistem digital Muslim: aplikasi tilawah harian Gongaji App, kelas belajar mengaji Qursus, dan platform kebaikan DonasiQu.
               </p>
               <div className="gj-btns gj-fade" style={{ ["--d" as string]: "2.05s" } as CSSProperties}>
-                <a className="gj-btn" href="#download">
-                  Unduh Gongaji App
-                </a>
+                <DownloadDropdown variant="pill" label="Unduh Gongaji App" align="center" />
                 <a className="gj-ghost" href="#ekosistem">
                   Kenali Gongaji
                 </a>
@@ -1526,9 +1523,7 @@ export default function GongajiLanding({
                 <p className="gj-small">
                   Aplikasi Al-Qur’an digital dengan penanda ayat otomatis, target khatam 30 hari, murottal 11 qari, Qu-Lib 300+ buku, serta 25+ fitur ibadah harian gratis.
                 </p>
-                <a className="gj-chipbtn" href="#download">
-                  Unduh Go Ngaji App
-                </a>
+                <DownloadDropdown variant="chip" label="Unduh Go Ngaji App" align="start" />
               </article>
               <article className="gj-bcard gj-img" data-rv>
                 <div className="gj-photo">
@@ -1733,9 +1728,7 @@ export default function GongajiLanding({
                 <span>Laporan Terbuka</span>
                 <span>Sedekah &amp; Wakaf</span>
               </div>
-              <a className="gj-btn" href="#download">
-                Salurkan Lewat Gongaji App
-              </a>
+              <DownloadDropdown variant="pill" label="Salurkan Lewat Gongaji App" align="start" placement="top" />
               <img src={asset("10-donasiqu/donor-spotlight.webp")} alt="" width={280} height={320} className="gj-dqs-donor" aria-hidden="true" draggable={false} />
             </div>
             <div className="gj-dqs-list" data-rv>

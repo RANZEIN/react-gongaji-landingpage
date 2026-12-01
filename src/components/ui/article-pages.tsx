@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useMemo, useState, type MouseEvent } from "react"
+import { DownloadDropdown } from "@/components/ui/download-dropdown"
 import {
   cleanArticleExcerpt,
   DEFAULT_ARTICLES,
@@ -111,15 +112,7 @@ function SubpageHeader({
         })}
       </nav>
       <div className="gj-tools">
-        <a
-          className="gj-round"
-          href={GONGAJI_LINKS.playStore}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Download Gongaji di Google Play"
-        >
-          <Svg d={ICON.download} size={15} />
-        </a>
+        <DownloadDropdown variant="icon" align="end" />
         <button
           type="button"
           className="gj-round"
@@ -159,9 +152,7 @@ function SubpageFooter({ onNavigate }: { onNavigate: (to: string) => void }) {
               </p>
             </div>
             <div className="gj-sub-cta-btns">
-              <a className="gj-btn gj-btn-w" href={GONGAJI_LINKS.playStore} target="_blank" rel="noopener noreferrer">
-                Unduh Gongaji App
-              </a>
+              <DownloadDropdown variant="pill-white" label="Unduh Gongaji App" align="start" />
               <a className="gj-btn-outline-w" href={GONGAJI_LINKS.qursus} target="_blank" rel="noopener noreferrer">
                 Kenali Qursus
               </a>

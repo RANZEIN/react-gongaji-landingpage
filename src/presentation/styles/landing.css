@@ -694,12 +694,23 @@
 
 .gj-gate {
   position: relative;
-  padding: clamp(110px, 15vh, 150px) 0 0;
+}
+
+.gj-gate-pin {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: clamp(72px, 9vh, 96px);
+  padding-bottom: clamp(20px, 3vh, 36px);
+}
+
+.gj-gate-inner {
+  width: 100%;
 }
 
 .gj-gate-head {
   position: relative;
-  margin-bottom: 28px;
+  margin-bottom: clamp(18px, 2.6vh, 28px);
 }
 
 .gj-t5 {
@@ -710,7 +721,7 @@
 
 .gj-banner {
   position: relative;
-  height: clamp(300px, 36vw, 520px);
+  height: clamp(290px, 50svh, 490px);
   border-radius: 16px;
   overflow: hidden;
   background: #3a3286;
@@ -724,6 +735,22 @@
   transform: none;
 }
 
+.gj-gate-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.gj-gate-slide {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #141320;
+}
+
 .gj-banner img,
 .gj-banner-vid {
   position: absolute;
@@ -732,15 +759,7 @@
   height: 100%;
   object-fit: cover;
   object-position: 50% 30%;
-  opacity: 0;
-  transform: scale(1.04);
-  transition: opacity 0.8s ease, transform 1.4s var(--ease);
-}
-
-.gj-banner img.on,
-.gj-banner-vid {
   opacity: 1;
-  transform: none;
 }
 
 .gj-banner-scrim {
@@ -767,7 +786,7 @@
   background: #fff;
 }
 
-.gj-switch i + i {
+.gj-switch i+i {
   background: #5145b9;
 }
 
@@ -850,11 +869,41 @@
   transform: translate3d(0, -2px, 0);
 }
 
-.gj-arrows {
+.gj-gate-controls {
   position: absolute;
   right: 22px;
   bottom: 20px;
   z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gj-gate-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(18, 17, 28, 0.45);
+  backdrop-filter: blur(8px);
+}
+
+.gj-gate-dots button {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.42);
+  transition: width 0.25s var(--ease), background 0.25s ease;
+}
+
+.gj-gate-dots button.on {
+  width: 18px;
+  background: #ffda03;
+}
+
+.gj-arrows {
   display: flex;
   gap: 6px;
 }
@@ -1399,15 +1448,50 @@
   transform: none;
 }
 
-.gj-doodle:nth-child(1) { left: 20%; top: 0; }
-.gj-doodle:nth-child(2) { left: 0; top: 38%; }
-.gj-doodle:nth-child(3) { left: 17%; top: 36%; }
-.gj-doodle:nth-child(4) { left: 36%; top: 42%; }
-.gj-doodle:nth-child(5) { left: 61%; top: 40%; }
-.gj-doodle:nth-child(6) { left: 4%; top: 76%; }
-.gj-doodle:nth-child(7) { left: 22%; top: 78%; }
-.gj-doodle:nth-child(8) { left: 44%; top: 80%; }
-.gj-doodle:nth-child(9) { left: 66%; top: 6%; }
+.gj-doodle:nth-child(1) {
+  left: 20%;
+  top: 0;
+}
+
+.gj-doodle:nth-child(2) {
+  left: 0;
+  top: 38%;
+}
+
+.gj-doodle:nth-child(3) {
+  left: 17%;
+  top: 36%;
+}
+
+.gj-doodle:nth-child(4) {
+  left: 36%;
+  top: 42%;
+}
+
+.gj-doodle:nth-child(5) {
+  left: 61%;
+  top: 40%;
+}
+
+.gj-doodle:nth-child(6) {
+  left: 4%;
+  top: 76%;
+}
+
+.gj-doodle:nth-child(7) {
+  left: 22%;
+  top: 78%;
+}
+
+.gj-doodle:nth-child(8) {
+  left: 44%;
+  top: 80%;
+}
+
+.gj-doodle:nth-child(9) {
+  left: 66%;
+  top: 6%;
+}
 
 /* Drifting Feature Bands */
 .gj-bands {
@@ -1636,7 +1720,7 @@
   overflow: hidden;
 }
 
-.gj-photo > img {
+.gj-photo>img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -2120,8 +2204,8 @@
   box-shadow: 0 40px 70px -40px rgba(34, 26, 95, 0.65);
 }
 
-.gj-orange > img,
-.gj-orange > video {
+.gj-orange>img,
+.gj-orange>video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -2587,10 +2671,21 @@
 }
 
 @keyframes gj-swish {
-  0% { transform: scaleY(1) scaleX(1); }
-  35% { transform: scaleY(1.22) scaleX(0.84); }
-  70% { transform: scaleY(0.92) scaleX(1.06); }
-  100% { transform: scaleY(1) scaleX(1); }
+  0% {
+    transform: scaleY(1) scaleX(1);
+  }
+
+  35% {
+    transform: scaleY(1.22) scaleX(0.84);
+  }
+
+  70% {
+    transform: scaleY(0.92) scaleX(1.06);
+  }
+
+  100% {
+    transform: scaleY(1) scaleX(1);
+  }
 }
 
 .gj-ball {
@@ -2814,7 +2909,7 @@
     box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.45);
   }
 
-  .gj-photo:hover > img {
+  .gj-photo:hover>img {
     transform: scale(1.05);
   }
 
@@ -3050,17 +3145,21 @@
     display: none;
   }
 
-  .gj-banner:has(.gj-dq-banner-wrap) {
-    height: auto;
-    min-height: 360px;
+  .gj-banner {
+    height: clamp(340px, 52svh, 420px);
+  }
+
+  .gj-gate-dots {
+    display: none;
   }
 
   .gj-dq-banner-wrap {
-    position: relative;
+    position: absolute;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .gj-w,
   .gj-late,
   .gj-fade,
@@ -3122,4 +3221,3 @@
   visibility: hidden;
   pointer-events: none;
 }
-

@@ -33,6 +33,9 @@ export type LandingRefs = {
   heroText: React.RefObject<HTMLDivElement>
   showText: React.RefObject<HTMLDivElement>
   deck: React.MutableRefObject<(HTMLDivElement | null)[]>
+  gate: React.RefObject<HTMLElement>
+  gatePin: React.RefObject<HTMLDivElement>
+  gateTrack: React.RefObject<HTMLDivElement>
   s2: React.RefObject<HTMLElement>
   pin2: React.RefObject<HTMLDivElement>
   whether: React.RefObject<HTMLDivElement>
@@ -62,6 +65,9 @@ export function useLandingEngine() {
     heroText: useRef<HTMLDivElement>(null),
     showText: useRef<HTMLDivElement>(null),
     deck: useRef<(HTMLDivElement | null)[]>([]),
+    gate: useRef<HTMLElement>(null),
+    gatePin: useRef<HTMLDivElement>(null),
+    gateTrack: useRef<HTMLDivElement>(null),
     s2: useRef<HTMLElement>(null),
     pin2: useRef<HTMLDivElement>(null),
     whether: useRef<HTMLDivElement>(null),
@@ -84,6 +90,19 @@ export function useLandingEngine() {
 
   const [hoopScore, setHoopScore] = useState(0)
   const [swishTick, setSwishTick] = useState(0)
+  const [gateSlide, setGateSlide] = useState(0)
+
+  const scrollToGateSlide = (index: number) => {
+    const gt = refs.gate.current
+    const gpn = refs.gatePin.current
+    if (!gt || !gpn) return
+    const clampedIdx = clamp(Math.round(index), 0, 2)
+    const span = Math.max(1, gt.offsetHeight - gpn.clientHeight)
+    const targetP = 0.08 + (clampedIdx / 2) * (0.92 - 0.08)
+    const targetTop = window.scrollY + gt.getBoundingClientRect().top + targetP * span
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    window.scrollTo({ top: targetTop, behavior: reduceMotion ? "auto" : "smooth" })
+  }
 
   useEffect(() => {
     const root = refs.rootRef.current
@@ -102,6 +121,7 @@ export function useLandingEngine() {
     const t0 = performance.now()
     let raf = 0
     let lastT = t0
+    let lastGateSlide = 0
 
     const sim = {
       on: false,
@@ -222,6 +242,23 @@ export function useLandingEngine() {
         if (t < 2.6) again = true
       }
 
+      // Gateway horizontal video showcase (scroll down glides through all 3 slides)
+      const gt = refs.gate.current
+      const gpn = refs.gatePin.current
+      const gtr = refs.gateTrack.current
+      if (gt && gpn && gtr) {
+        const gh = gpn.clientHeight
+        const gr = gt.getBoundingClientRect()
+        const gp = stageProgress(gr.top, gt.offsetHeight, gh)
+        const slidePos = seg(gp, 0.08, 0.92) * 2
+        gtr.style.transform = `translate3d(${(-slidePos * 100).toFixed(3)}%,0,0)`
+        const nextIdx = clamp(Math.round(slidePos), 0, 2)
+        if (nextIdx !== lastGateSlide) {
+          lastGateSlide = nextIdx
+          setGateSlide(nextIdx)
+        }
+      }
+
       // Stage 2: inked paragraph + riffling deck -> staircase -> folder
       const st2 = refs.s2.current
       const pn2 = refs.pin2.current
@@ -254,7 +291,7 @@ export function useLandingEngine() {
         }
         const words = pn2.querySelectorAll(".gj-sw")
         words.forEach((el, i) => {
-          ;(el as HTMLElement).style.opacity = inkAt(reduced ? 1 : q, i, words.length).toFixed(3)
+          ; (el as HTMLElement).style.opacity = inkAt(reduced ? 1 : q, i, words.length).toFixed(3)
         })
         const wt = refs.whether.current
         if (wt) {
@@ -519,5 +556,5 @@ export function useLandingEngine() {
     }
   }, [])
 
-  return { refs, hoopScore, swishTick }
+  return { refs, hoopScore, swishTick, gateSlide, scrollToGateSlide }
 }

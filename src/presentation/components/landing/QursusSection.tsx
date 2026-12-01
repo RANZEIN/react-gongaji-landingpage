@@ -1,0 +1,98 @@
+"use client"
+
+import { useState, type MutableRefObject, type RefObject } from "react"
+import { WALL_ASSETS } from "@/infrastructure/content/landingContent"
+import { ICON, Svg } from "@/presentation/components/ui/Icon"
+
+export interface QursusSectionProps {
+  height: string
+  asset: (rel: string) => string
+  s3Ref: RefObject<HTMLElement>
+  pin3Ref: RefObject<HTMLDivElement>
+  appRowRef: RefObject<HTMLDivElement>
+  bannerRef: RefObject<HTMLDivElement>
+  wallRefs: MutableRefObject<(HTMLDivElement | null)[]>
+}
+
+export function QursusSection({
+  height,
+  asset,
+  s3Ref,
+  pin3Ref,
+  appRowRef,
+  bannerRef,
+  wallRefs,
+}: QursusSectionProps) {
+  const [liked, setLiked] = useState(false)
+
+  return (
+    <section
+      ref={s3Ref}
+      id="qursus"
+      className="gj-stage"
+      style={{ height: `calc(${height} * 3)` }}
+      aria-label="Sub-Brand Qursus by Gongaji"
+    >
+      <div ref={pin3Ref} className="gj-pin" style={{ height }}>
+        <div ref={appRowRef} className="gj-lead">
+          <p className="gj-eyebrow">
+            SUB-BRAND 01 · <span className="gj-orangew">QURSUS BY GONGAJI</span>
+          </p>
+          <h2 className="gj-h2 gj-center">
+            Ingin belajar ngaji
+            <br />
+            dibimbing pengajar?
+          </h2>
+          <p className="gj-small gj-center">
+            Qursus adalah sub-brand edukasi Gongaji dengan kelas live grup kecil 5–8 peserta berjenjang (Pemula 1 – Mahir 2), dipisah ikhwan &amp; akhwat.
+          </p>
+        </div>
+
+        {WALL_ASSETS.map((item, i) =>
+          item.path ? (
+            <div
+              key={item.path + i}
+              ref={(el) => {
+                wallRefs.current[i] = el
+              }}
+              className="gj-wall"
+              style={{ backgroundColor: item.bg }}
+              aria-hidden="true"
+            >
+              <img src={asset(item.path)} alt="" width={195} height={210} className="gj-portrait" />
+            </div>
+          ) : null,
+        )}
+
+        <div ref={bannerRef} className="gj-orange">
+          <img
+            src={asset("07-mentor-wall/mentor-center.webp")}
+            alt="Pengajar Qursus tersenyum saat membimbing kelas daring"
+            width={1600}
+            height={900}
+          />
+          <div className="gj-orange-scrim" aria-hidden="true" />
+          <div className="gj-orange-ui">
+            <span className="gj-tag gj-redtag gj-t10">@qursus.gongaji</span>
+            <button
+              type="button"
+              className={"gj-like" + (liked ? " on" : "")}
+              aria-pressed={liked}
+              onClick={() => setLiked((l) => !l)}
+            >
+              <Svg d={ICON.heart} size={10} fill={liked ? "currentColor" : "none"} stroke={2} />
+              {liked ? "Disukai" : "Suka"}
+            </button>
+            <div className="gj-by">
+              <img src={asset("07-mentor-wall/ilham.webp")} alt="" width={28} height={28} />
+              <span>
+                <b>Fajar Nugraha · Pemula 2</b>
+                <small>“Kelasnya kecil, salah langsung dibenerin.”</small>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

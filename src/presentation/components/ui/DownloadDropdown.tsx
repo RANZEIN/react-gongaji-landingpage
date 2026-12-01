@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react"
-import { GONGAJI_LINKS } from "@/data/gongaji"
+import { DOWNLOAD_OPTIONS } from "@/infrastructure/content/landingContent"
 
 export type DownloadDropdownVariant = "icon" | "pill" | "pill-white" | "chip"
 export type DownloadDropdownAlign = "start" | "center" | "end"
@@ -15,23 +15,6 @@ export interface DownloadDropdownProps {
   className?: string
   ariaLabel?: string
 }
-
-const DOWNLOAD_OPTIONS = [
-  {
-    id: "play-store",
-    name: "Google Play",
-    meta: "Android · Rating 4,8★",
-    href: GONGAJI_LINKS.playStore,
-    kind: "play" as const,
-  },
-  {
-    id: "app-store",
-    name: "App Store",
-    meta: "iPhone & iPad · Rating 4,9★",
-    href: GONGAJI_LINKS.appStore,
-    kind: "apple" as const,
-  },
-] as const
 
 export function DownloadDropdown({
   variant = "pill",

@@ -1,0 +1,131 @@
+"use client"
+
+import { useState, type CSSProperties } from "react"
+import { useHomeArticles } from "@/application/hooks/useArticles"
+import { useLandingEngine } from "@/application/hooks/useLandingEngine"
+import type { ApiArticle } from "@/domain/entities/article"
+import type { DonasiQuCampaign } from "@/domain/entities/ecosystem"
+import { buildAssetResolver, GONGAJI_LINKS } from "@/infrastructure/config/gongajiConfig"
+import { DONASIQU_CAMPAIGNS } from "@/infrastructure/content/landingContent"
+import { DonasiQuSection } from "@/presentation/components/landing/DonasiQuSection"
+import { DownloadSplitSection } from "@/presentation/components/landing/DownloadSplitSection"
+import { EcosystemBentoSection } from "@/presentation/components/landing/EcosystemBentoSection"
+import { FeatureBandsSection } from "@/presentation/components/landing/FeatureBandsSection"
+import { FeaturedArticlesSection } from "@/presentation/components/landing/FeaturedArticlesSection"
+import { GatewayBannerSection } from "@/presentation/components/landing/GatewayBannerSection"
+import { HeroShowcaseSection } from "@/presentation/components/landing/HeroShowcaseSection"
+import { InteractiveHoopSection } from "@/presentation/components/landing/InteractiveHoopSection"
+import { PhilosophySection } from "@/presentation/components/landing/PhilosophySection"
+import { QursusPricingSection } from "@/presentation/components/landing/QursusPricingSection"
+import { QursusSection } from "@/presentation/components/landing/QursusSection"
+import { TrustMarqueeSection } from "@/presentation/components/landing/TrustMarqueeSection"
+import { Footer } from "@/presentation/components/layout/Footer"
+import { Navbar } from "@/presentation/components/layout/Navbar"
+
+export interface LandingPageProps {
+  height?: string
+  email?: string
+  assetBase?: string
+  campaigns?: readonly DonasiQuCampaign[]
+  articles?: readonly ApiArticle[]
+  dark?: boolean
+  onDarkChange?: (dark: boolean) => void
+  onNavigate?: (to: string) => void
+  className?: string
+  style?: CSSProperties
+}
+
+export function LandingPage({
+  height = "100svh",
+  email = GONGAJI_LINKS.email,
+  assetBase = "/assets/",
+  campaigns = DONASIQU_CAMPAIGNS,
+  articles,
+  dark: controlledDark,
+  onDarkChange,
+  onNavigate,
+  className,
+  style,
+}: LandingPageProps) {
+  const asset = buildAssetResolver(assetBase)
+  const liveArticles = useHomeArticles(articles)
+  const { refs, hoopScore, swishTick } = useLandingEngine()
+
+  const [innerDark, setInnerDark] = useState(false)
+  const dark = controlledDark ?? innerDark
+  const toggleDark = () => {
+    const next = !dark
+    setInnerDark(next)
+    onDarkChange?.(next)
+  }
+
+  return (
+    <div
+      ref={refs.rootRef}
+      className={"gj-root" + (dark ? " gj-dark" : "") + (className ? " " + className : "")}
+      style={style}
+    >
+      <Navbar variant="landing" navRef={refs.navRef} dark={dark} onToggleDark={toggleDark} />
+
+      <HeroShowcaseSection
+        height={height}
+        asset={asset}
+        s1Ref={refs.s1}
+        pin1Ref={refs.pin1}
+        heroTextRef={refs.heroText}
+        showTextRef={refs.showText}
+        deckRefs={refs.deck}
+      />
+
+      <GatewayBannerSection asset={asset} />
+
+      <TrustMarqueeSection />
+
+      <PhilosophySection
+        height={height}
+        asset={asset}
+        s2Ref={refs.s2}
+        pin2Ref={refs.pin2}
+        whetherRef={refs.whether}
+        visionRef={refs.vision}
+        folderRef={refs.folder}
+        deck2Refs={refs.deck2}
+      />
+
+      <FeatureBandsSection asset={asset} bandsRef={refs.bands} bandARef={refs.bandA} bandBRef={refs.bandB} />
+
+      <EcosystemBentoSection asset={asset} />
+
+      <QursusSection
+        height={height}
+        asset={asset}
+        s3Ref={refs.s3}
+        pin3Ref={refs.pin3}
+        appRowRef={refs.appRow}
+        bannerRef={refs.banner}
+        wallRefs={refs.wall}
+      />
+
+      <QursusPricingSection />
+
+      <DonasiQuSection asset={asset} campaigns={campaigns} />
+
+      <FeaturedArticlesSection asset={asset} articles={liveArticles} onNavigate={onNavigate} />
+
+      <InteractiveHoopSection
+        asset={asset}
+        limeRef={refs.limeRef}
+        limeTrackRef={refs.limeTrack}
+        pileRef={refs.pile}
+        ballsRef={refs.balls}
+        hoopScore={hoopScore}
+        swishTick={swishTick}
+      />
+
+      <DownloadSplitSection asset={asset} />
+
+      <Footer variant="landing" email={email} />
+    </div>
+  )
+}
+

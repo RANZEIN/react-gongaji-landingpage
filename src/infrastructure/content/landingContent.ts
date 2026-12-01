@@ -1,12 +1,13 @@
-export const GONGAJI_LINKS = {
-  playStore: "https://play.google.com/store/apps/details?id=com.qursa.qursa&pcampaignid=web_share",
-  appStore: "https://apps.apple.com/id/app/go-ngaji/id6740255632",
-  qursus: "https://qursus-staging.gongaji.id/",
-  email: "hello@gongaji.id",
-  whatsapp: "+62 851-7993-8395",
-  whatsappHref: "https://wa.me/6285179938395",
-  instagram: "@gongaji.official",
-} as const
+import type { ApiArticle } from "@/domain/entities/article"
+import type {
+  BallIconItem,
+  DonasiQuCampaign,
+  DownloadPlatformOption,
+  GatewaySlide,
+  NavItem,
+  WallPortraitAsset,
+} from "@/domain/entities/ecosystem"
+import { GONGAJI_LINKS } from "@/infrastructure/config/gongajiConfig"
 
 export const GONGAJI_LOGO = {
   markPath:
@@ -22,7 +23,32 @@ export const GONGAJI_LOGO = {
   ],
 } as const
 
-// 01-hero: Stage 1 fanned hero deck (right-front -> left-back reading order: Gongaji App in front -> DonasiQu on far left)
+export const NAV_ITEMS: readonly NavItem[] = [
+  { label: "Tentang", href: "#ekosistem" },
+  { label: "Fitur App", href: "#fitur", live: true },
+  { label: "Qursus", href: "#qursus" },
+  { label: "DonasiQu", href: "#donasiqu" },
+  { label: "Artikel", href: "#artikel" },
+  { label: "Kontak", href: `mailto:${GONGAJI_LINKS.email}` },
+]
+
+export const DOWNLOAD_OPTIONS: readonly DownloadPlatformOption[] = [
+  {
+    id: "play-store",
+    name: "Google Play",
+    meta: "Android · Rating 4,8★",
+    href: GONGAJI_LINKS.playStore,
+    kind: "play",
+  },
+  {
+    id: "app-store",
+    name: "App Store",
+    meta: "iPhone & iPad · Rating 4,9★",
+    href: GONGAJI_LINKS.appStore,
+    kind: "apple",
+  },
+]
+
 export const DECK1_ASSETS = [
   {
     kind: "showcase" as const,
@@ -95,8 +121,7 @@ export const DECK1_ASSETS = [
   },
 ] as const
 
-// 02-gateway-banner: Featured ecosystem slides & video per pillar
-export const GATEWAY_SLIDES = [
+export const GATEWAY_SLIDES: readonly GatewaySlide[] = [
   {
     path: "02-gateway-banner/slide-1-gongaji-app.webp",
     video: "02-gateway-banner/gongaji-app-video.mp4",
@@ -118,9 +143,8 @@ export const GATEWAY_SLIDES = [
     badge: "03 · DonasiQu",
     caption: "Segera hadir · Sedekah & wakaf bersama Qubba Foundation",
   },
-] as const
+]
 
-// 03-filosofi-deck: Stage 2 riffling deck -> filed into Gongaji App folder (index 1 is the info card)
 export const DECK2_CARDS = [
   {
     kind: "features" as const,
@@ -175,7 +199,6 @@ export const DECK2_CARDS = [
   },
 ] as const
 
-// 04-fitur-icons: Top & bottom drifting horizontal bands
 export const BAND_TOP_ASSETS = [
   { path: "04-fitur-icons/tafsir.webp", kind: "icon" as const, bg: "#99CC33" },
   { path: "04-fitur-icons/hadist.webp", kind: "icon" as const, bg: "#F95C0F" },
@@ -214,174 +237,7 @@ export const BAND_BOT_ASSETS = [
   { path: "04-fitur-icons/masjid-terdekat.webp", kind: "icon" as const, bg: "#4AC9AC" },
 ] as const
 
-// 10-donasiqu: Sub-Brand 02 (DonasiQu by Gongaji — siap disambungkan ke API campaign)
-export type DonasiQuCampaign = {
-  readonly id: string
-  readonly category: string
-  readonly campaigner: string
-  readonly title: string
-  readonly raisedText: string
-  readonly targetText: string
-  readonly pct: number
-  readonly donors: number
-  readonly daysLeft: string
-  readonly image: string
-  readonly isIcon?: boolean
-}
-
 export const DONASIQU_CAMPAIGNS: readonly DonasiQuCampaign[] = []
-
-// 06-artikel-carousel: Artikel Islami dari Gongaji Public Article API
-// Di local dev memanggil langsung staging; di production (Vercel) melewati proxy /api/article agar bebas CORS.
-const USE_DIRECT_STAGING_API =
-  typeof window !== "undefined" &&
-  (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
-
-export const PUBLIC_ARTICLE_BASE = USE_DIRECT_STAGING_API
-  ? "https://gongaji-service-article-staging-m3gra3glsq-et.a.run.app/v1/public/article"
-  : "/api/article"
-
-export const PUBLIC_ARTICLE_API = `${PUBLIC_ARTICLE_BASE}?limit=3`
-
-export const getPublicArticleDetailUrl = (uuid: string) =>
-  `${PUBLIC_ARTICLE_BASE}/${encodeURIComponent(uuid)}`
-
-export type ApiTaxonomyItem = {
-  readonly uuid: string
-  readonly name: string
-}
-
-export type ApiArticle = {
-  readonly article_uuid: string
-  readonly article_title: string
-  readonly article_excerpt: string | null
-  readonly article_image_url: string | null
-  readonly article_author: string | null
-  readonly article_category: string | null
-  readonly article_published_at: string | null
-  readonly article_total_view: number | null
-  readonly article_total_comment: number | null
-}
-
-export type ApiArticleDetail = {
-  readonly article_uuid: string
-  readonly article_title: string
-  readonly article_description: string | null
-  readonly article_image_url: string | null
-  readonly article_author: string | null
-  readonly article_category: string | null
-  readonly article_tag?: string | null
-  readonly article_published_at: string | null
-  readonly article_total_view: number | null
-  readonly article_total_like?: number | null
-  readonly article_category_list?: readonly ApiTaxonomyItem[] | null
-  readonly article_tag_list?: readonly ApiTaxonomyItem[] | null
-}
-
-export const cleanArticleExcerpt = (raw?: string | null) => (raw ?? "").replace(/\s+/g, " ").trim()
-
-export const formatArticleDate = (iso?: string | null) => {
-  if (!iso) return ""
-  const dt = new Date(iso)
-  if (Number.isNaN(dt.getTime())) return ""
-  return new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", year: "numeric" }).format(dt)
-}
-
-export const splitCategories = (raw?: string | null) =>
-  (raw ?? "")
-    .split(",")
-    .map((c) => c.trim())
-    .filter(Boolean)
-
-export const estimateReadingMinutes = (htmlOrText?: string | null) => {
-  const plain = (htmlOrText ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
-  const words = plain ? plain.split(" ").length : 0
-  return Math.max(1, Math.ceil(words / 180))
-}
-
-export function sanitizeArticleHtml(rawHtml?: string | null): string {
-  const safeInput = rawHtml ?? ""
-  if (!safeInput) return ""
-  if (typeof DOMParser === "undefined") {
-    return safeInput.replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "")
-  }
-  const parser = new DOMParser()
-  const doc = parser.parseFromString(safeInput, "text/html")
-
-  doc.querySelectorAll("script, style, iframe, object, embed, link, meta, form, input, button").forEach((el) => {
-    el.remove()
-  })
-
-  doc.body.querySelectorAll("*").forEach((el) => {
-    for (const attr of Array.from(el.attributes)) {
-      const name = attr.name.toLowerCase()
-      if (name === "style" || name === "class" || name === "id" || name.startsWith("on")) {
-        el.removeAttribute(attr.name)
-      }
-      if ((name === "href" || name === "src") && /^\s*(javascript|data|vbscript):/i.test(attr.value)) {
-        el.removeAttribute(attr.name)
-      }
-    }
-    if (el.tagName === "A") {
-      el.setAttribute("target", "_blank")
-      el.setAttribute("rel", "noopener noreferrer")
-    }
-    if (el.tagName === "IMG") {
-      el.setAttribute("loading", "lazy")
-    }
-  })
-
-  doc.body.querySelectorAll("p, div").forEach((el) => {
-    const text = (el.textContent || "").replace(/\u00a0/g, "").trim()
-    if (!text && !el.querySelector("img, br, hr")) {
-      el.remove()
-    }
-  })
-
-  return doc.body.innerHTML
-}
-
-export async function fetchPublicArticlesPage(page = 1, limit = 24, signal?: AbortSignal) {
-  const res = await fetch(`${PUBLIC_ARTICLE_BASE}?page=${page}&limit=${limit}`, { signal })
-  if (!res.ok) throw new Error(`HTTP ${res.status}`)
-  const json = await res.json()
-  const list = Array.isArray(json?.data?.data) ? (json.data.data as ApiArticle[]) : []
-  const total = typeof json?.data?.total === "number" ? json.data.total : list.length
-  const perPage = typeof json?.data?.limit === "number" && json.data.limit > 0 ? json.data.limit : list.length || limit
-  return { items: list, total, perPage }
-}
-
-export async function fetchAllPublicArticles(signal?: AbortSignal) {
-  const first = await fetchPublicArticlesPage(1, 24, signal)
-  const totalPages = Math.min(20, Math.max(1, Math.ceil(first.total / Math.max(1, first.perPage))))
-  if (totalPages === 1) {
-    return { items: first.items, total: first.total }
-  }
-  const rest = await Promise.all(
-    Array.from({ length: totalPages - 1 }, (_, idx) =>
-      fetchPublicArticlesPage(idx + 2, 24, signal)
-        .then((p) => p.items)
-        .catch(() => [] as ApiArticle[]),
-    ),
-  )
-  const seen = new Set<string>()
-  const merged: ApiArticle[] = []
-  for (const item of [...first.items, ...rest.flat()]) {
-    if (!seen.has(item.article_uuid)) {
-      seen.add(item.article_uuid)
-      merged.push(item)
-    }
-  }
-  return { items: merged, total: Math.max(first.total, merged.length) }
-}
-
-export async function fetchPublicArticleDetail(uuid: string, signal?: AbortSignal): Promise<ApiArticleDetail> {
-  const res = await fetch(getPublicArticleDetailUrl(uuid), { signal })
-  if (!res.ok) throw new Error(`HTTP ${res.status}`)
-  const json = await res.json()
-  if (!json?.data?.article_uuid) throw new Error("Artikel tidak ditemukan")
-  return json.data as ApiArticleDetail
-}
 
 export const DEFAULT_ARTICLES: readonly ApiArticle[] = [
   {
@@ -425,8 +281,7 @@ export const DEFAULT_ARTICLES: readonly ApiArticle[] = [
   },
 ]
 
-// 07-mentor-wall: Stage 3 portrait wall (5x3 grid, center index 7 empty for shrinking banner)
-export const WALL_ASSETS = [
+export const WALL_ASSETS: readonly WallPortraitAsset[] = [
   { path: "07-mentor-wall/dian.webp", bg: "#F2A70B" },
   { path: "07-mentor-wall/ilham.webp", bg: "#00A99D" },
   { path: "07-mentor-wall/teja.webp", bg: "#F26419" },
@@ -442,7 +297,7 @@ export const WALL_ASSETS = [
   { path: "07-mentor-wall/ilham.webp", bg: "#4CD399" },
   { path: "07-mentor-wall/rikrik.webp", bg: "#FF663C" },
   { path: "07-mentor-wall/ardi.webp", bg: "#702EB4" },
-] as const
+]
 
 export const TRUST_ITEMS = [
   "50rb+ Download",
@@ -454,11 +309,32 @@ export const TRUST_ITEMS = [
   "Qubba Foundation",
 ] as const
 
-export const NAV_ITEMS = [
-  { label: "Tentang", href: "#ekosistem" },
-  { label: "Fitur App", href: "#fitur", live: true },
-  { label: "Qursus", href: "#qursus" },
-  { label: "DonasiQu", href: "#donasiqu" },
-  { label: "Artikel", href: "#artikel" },
-  { label: "Kontak", href: `mailto:${GONGAJI_LINKS.email}` },
+export const DOODLES = [
+  "M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z",
+  "M4 6.5A2.5 2.5 0 0 1 6.5 4H12v16H6.5A2.5 2.5 0 0 1 4 17.5z M20 6.5A2.5 2.5 0 0 0 17.5 4H12v16h5.5a2.5 2.5 0 0 0 2.5-2.5z",
+  "M12 8a4 4 0 1 0 .01 0 M8 15a4 4 0 1 0 .01 0 M16 15a4 4 0 1 0 .01 0",
+  "M15 4a7 7 0 1 0 5 11.9A6 6 0 0 1 15 4z",
+  "M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z",
+  "M6 18c0-8 5-12 12-12 0 7-4 12-12 12z M6 18l7-7",
+  "M13 3L5 13h6l-1 8 8-10h-6z",
+  "M12 3l6 4v10l-6 4-6-4V7z M12 3v18 M6 7l12 10 M18 7L6 17",
+  "M12 4a8 8 0 1 0 .01 0 M12 4v16 M4 12h16 M6.5 6.5l11 11",
 ] as const
+
+export const GONGAJI_BALL_ICONS: readonly BallIconItem[] = [
+  { kind: "mark", label: "Gongaji App" },
+  { kind: "img", path: "04-fitur-icons/tafsir.webp", label: "Tafsir Al-Qur'an" },
+  { kind: "img", path: "04-fitur-icons/dzikir.webp", label: "Dzikir Harian" },
+  { kind: "img", path: "04-fitur-icons/jadwal-sholat.webp", label: "Jadwal Shalat" },
+  { kind: "img", path: "04-fitur-icons/arah-kiblat.webp", label: "Arah Kiblat" },
+  { kind: "img", path: "04-fitur-icons/doa.webp", label: "Doa Harian" },
+  { kind: "img", path: "04-fitur-icons/hadist.webp", label: "Kumpulan Hadits" },
+  { kind: "img", path: "04-fitur-icons/vr.webp", label: "Manasik VR" },
+  { kind: "img", path: "04-fitur-icons/qr.webp", label: "QR Content" },
+  { kind: "img", path: "04-fitur-icons/sirah.webp", label: "Qu-Lib & Sirah" },
+  { kind: "img", path: "04-fitur-icons/asmaul-husna.webp", label: "Asmaul Husna" },
+  { kind: "img", path: "04-fitur-icons/kalender-hijriyah.webp", label: "Kalender Hijriyah" },
+  { kind: "img", path: "04-fitur-icons/kalkulator-zakat.webp", label: "Kalkulator Zakat" },
+  { kind: "img", path: "04-fitur-icons/donasi.webp", label: "DonasiQu" },
+]
+

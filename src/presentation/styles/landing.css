@@ -740,6 +740,7 @@
   width: 100%;
   height: 100%;
   will-change: transform;
+  transition: transform 0.62s var(--ease);
 }
 
 .gj-gate-slide {

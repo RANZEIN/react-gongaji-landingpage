@@ -56,6 +56,8 @@ export type LandingRefs = {
   balls: React.MutableRefObject<(HTMLSpanElement | null)[]>
 }
 
+const GATE_SLIDE_PROGRESS = [0.16, 0.5, 0.84] as const
+
 export function useLandingEngine() {
   const refs: LandingRefs = {
     rootRef: useRef<HTMLDivElement>(null),
@@ -96,9 +98,9 @@ export function useLandingEngine() {
     const gt = refs.gate.current
     const gpn = refs.gatePin.current
     if (!gt || !gpn) return
-    const clampedIdx = clamp(Math.round(index), 0, 2)
+    const clampedIdx = clamp(Math.round(index), 0, GATE_SLIDE_PROGRESS.length - 1)
     const span = Math.max(1, gt.offsetHeight - gpn.clientHeight)
-    const targetP = 0.08 + (clampedIdx / 2) * (0.92 - 0.08)
+    const targetP = GATE_SLIDE_PROGRESS[clampedIdx]
     const targetTop = window.scrollY + gt.getBoundingClientRect().top + targetP * span
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     window.scrollTo({ top: targetTop, behavior: reduceMotion ? "auto" : "smooth" })
@@ -242,7 +244,7 @@ export function useLandingEngine() {
         if (t < 2.6) again = true
       }
 
-      // Gateway horizontal video showcase (scroll down glides through all 3 slides)
+      // Gateway horizontal video showcase (snaps cleanly per video slide, never half-scrolled)
       const gt = refs.gate.current
       const gpn = refs.gatePin.current
       const gtr = refs.gateTrack.current
@@ -250,9 +252,8 @@ export function useLandingEngine() {
         const gh = gpn.clientHeight
         const gr = gt.getBoundingClientRect()
         const gp = stageProgress(gr.top, gt.offsetHeight, gh)
-        const slidePos = seg(gp, 0.08, 0.92) * 2
-        gtr.style.transform = `translate3d(${(-slidePos * 100).toFixed(3)}%,0,0)`
-        const nextIdx = clamp(Math.round(slidePos), 0, 2)
+        const nextIdx = gp < 0.33 ? 0 : gp < 0.67 ? 1 : 2
+        gtr.style.transform = `translate3d(${(-nextIdx * 100).toFixed(0)}%,0,0)`
         if (nextIdx !== lastGateSlide) {
           lastGateSlide = nextIdx
           setGateSlide(nextIdx)
@@ -403,6 +404,49 @@ export function useLandingEngine() {
     }
     kick()
 
+    // Wheel-step snapping inside the pinned Gateway showcase so each scroll jumps cleanly to the next slide
+    let gateLockUntil = 0
+    let gateScrollSettleTimer = 0
+    const onGateWheel = (e: WheelEvent) => {
+      const gt = refs.gate.current
+      const gpn = refs.gatePin.current
+      if (!gt || !gpn || Math.abs(e.deltaY) < 4) return
+      const gr = gt.getBoundingClientRect()
+      const gh = gpn.clientHeight
+      if (gr.top > 4 || gr.bottom < gh - 4) return
+
+      const dir = e.deltaY > 0 ? 1 : -1
+      const gp = stageProgress(gr.top, gt.offsetHeight, gh)
+      const curIdx = gp < 0.33 ? 0 : gp < 0.67 ? 1 : 2
+
+      // Allow normal vertical scroll once past the first/last video
+      if ((dir < 0 && curIdx === 0) || (dir > 0 && curIdx === 2)) return
+
+      e.preventDefault()
+      const now = performance.now()
+      if (now < gateLockUntil) return
+      gateLockUntil = now + 620
+      scrollToGateSlide(curIdx + dir)
+    }
+
+    const onGateScrollSettle = () => {
+      window.clearTimeout(gateScrollSettleTimer)
+      gateScrollSettleTimer = window.setTimeout(() => {
+        const gt = refs.gate.current
+        const gpn = refs.gatePin.current
+        if (!gt || !gpn || performance.now() < gateLockUntil) return
+        const gr = gt.getBoundingClientRect()
+        const gh = gpn.clientHeight
+        if (gr.top > -4 || gr.bottom < gh + 4) return
+        const gp = stageProgress(gr.top, gt.offsetHeight, gh)
+        const curIdx = gp < 0.33 ? 0 : gp < 0.67 ? 1 : 2
+        const targetP = GATE_SLIDE_PROGRESS[curIdx]
+        if (Math.abs(gp - targetP) > 0.04) {
+          scrollToGateSlide(curIdx)
+        }
+      }, 180)
+    }
+
     const onPileDown = (e: PointerEvent) => {
       const box = refs.pile.current
       if (!box || !sim.started) return
@@ -537,7 +581,12 @@ export function useLandingEngine() {
       }
       kick()
     }
-    window.addEventListener("scroll", kick, { passive: true })
+    const onScroll = () => {
+      kick()
+      onGateScrollSettle()
+    }
+    window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("wheel", onGateWheel, { passive: false })
     window.addEventListener("resize", onResize)
     mq.addEventListener("change", onMq)
     const heroIn = window.setTimeout(() => refs.heroText.current?.classList.add("gj-in"), reduced ? 0 : 150)
@@ -545,12 +594,14 @@ export function useLandingEngine() {
     return () => {
       cancelAnimationFrame(raf)
       window.clearTimeout(heroIn)
+      window.clearTimeout(gateScrollSettleTimer)
       io.disconnect()
       pileEl?.removeEventListener("pointerdown", onPileDown)
       pileEl?.removeEventListener("pointermove", onPileMove)
       pileEl?.removeEventListener("pointerup", onPileUp)
       pileEl?.removeEventListener("pointercancel", onPileUp)
-      window.removeEventListener("scroll", kick)
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("wheel", onGateWheel)
       window.removeEventListener("resize", onResize)
       mq.removeEventListener("change", onMq)
     }

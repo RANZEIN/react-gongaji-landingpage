@@ -42,7 +42,7 @@ export function GatewayBannerSection({
     <section
       ref={gateRef}
       className="gj-sec gj-gate gj-gate-stage"
-      style={{ height: `calc(${height} * 2.8)` }}
+      style={{ height: `calc(${height} * 2.4)` }}
       aria-label="Sorotan Ekosistem"
     >
       <div ref={gatePinRef} className="gj-pin gj-gate-pin" style={{ height }}>

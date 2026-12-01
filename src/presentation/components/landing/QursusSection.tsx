@@ -84,10 +84,10 @@ export function QursusSection({
               {liked ? "Disukai" : "Suka"}
             </button>
             <div className="gj-by">
-              <img src={asset("mentors/ilham.webp")} alt="" width={28} height={28} />
+              <img src={asset("mentors/mentor-center.webp")} alt="" width={28} height={28} />
               <span>
-                <b>Fajar Nugraha · Pemula 2</b>
-                <small>“Kelasnya kecil, salah langsung dibenerin.”</small>
+                <b>Pengajar Qursus · Kelas Live</b>
+                <small>“Kelas kecil 5–8 peserta, bacaan dibimbing langsung sampai lancar.”</small>
               </span>
             </div>
           </div>

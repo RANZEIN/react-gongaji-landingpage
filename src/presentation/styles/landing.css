@@ -724,7 +724,7 @@
   height: clamp(290px, 50svh, 490px);
   border-radius: 16px;
   overflow: hidden;
-  background: #3a3286;
+  background: #141414;
   opacity: 0;
   transform: translate3d(0, 40px, 0);
   transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);

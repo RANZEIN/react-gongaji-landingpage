@@ -244,7 +244,7 @@ export function useLandingEngine() {
         if (t < 2.6) again = true
       }
 
-      // Gateway horizontal video showcase (snaps cleanly per video slide, never half-scrolled)
+      // Gateway horizontal video showcase (pure native scroll progression, snaps per full slide)
       const gt = refs.gate.current
       const gpn = refs.gatePin.current
       const gtr = refs.gateTrack.current
@@ -252,7 +252,7 @@ export function useLandingEngine() {
         const gh = gpn.clientHeight
         const gr = gt.getBoundingClientRect()
         const gp = stageProgress(gr.top, gt.offsetHeight, gh)
-        const nextIdx = gp < 0.33 ? 0 : gp < 0.67 ? 1 : 2
+        const nextIdx = gp < 0.34 ? 0 : gp < 0.68 ? 1 : 2
         gtr.style.transform = `translate3d(${(-nextIdx * 100).toFixed(0)}%,0,0)`
         if (nextIdx !== lastGateSlide) {
           lastGateSlide = nextIdx
@@ -292,7 +292,7 @@ export function useLandingEngine() {
         }
         const words = pn2.querySelectorAll(".gj-sw")
         words.forEach((el, i) => {
-          ;(el as HTMLElement).style.opacity = inkAt(reduced ? 1 : q, i, words.length).toFixed(3)
+          ; (el as HTMLElement).style.opacity = inkAt(reduced ? 1 : q, i, words.length).toFixed(3)
         })
         const wt = refs.whether.current
         if (wt) {
@@ -403,150 +403,6 @@ export function useLandingEngine() {
       if (!raf) raf = requestAnimationFrame(frame)
     }
     kick()
-
-    // Step-snapping inside the pinned Gateway showcase (shared by desktop wheel and touch swipe)
-    let gateLockUntil = 0
-    let gateScrollSettleTimer = 0
-    const getGateState = () => {
-      const gt = refs.gate.current
-      const gpn = refs.gatePin.current
-      if (!gt || !gpn) return null
-      const gr = gt.getBoundingClientRect()
-      const gh = gpn.clientHeight
-      const gp = stageProgress(gr.top, gt.offsetHeight, gh)
-      const curIdx = gp < 0.33 ? 0 : gp < 0.67 ? 1 : 2
-      return {
-        gt,
-        gh,
-        gp,
-        curIdx,
-        isPinned: gr.top <= 4 && gr.bottom >= gh - 4,
-        isStrictlyInside: gr.top < -4 && gr.bottom > gh + 4,
-      }
-    }
-
-    const stepGateSlide = (dir: 1 | -1, e?: Event, allowExit = true): boolean => {
-      const state = getGateState()
-      if (!state || !state.isPinned) return false
-      const now = performance.now()
-      const targetIdx = state.curIdx + dir
-      if (targetIdx < 0 || targetIdx > 2) {
-        if (now < gateLockUntil) {
-          e?.preventDefault()
-          return true
-        }
-        if (allowExit) return false
-        e?.preventDefault()
-        return true
-      }
-      e?.preventDefault()
-      if (now < gateLockUntil) return true
-      gateLockUntil = now + 920
-      scrollToGateSlide(targetIdx)
-      return true
-    }
-
-    let wheelAccum = 0
-    let wheelLastAt = 0
-    const onGateWheel = (e: WheelEvent) => {
-      const state = getGateState()
-      if (!state || !state.isPinned || e.deltaY === 0) {
-        wheelAccum = 0
-        return
-      }
-      const now = performance.now()
-      if (now < gateLockUntil) {
-        e.preventDefault()
-        wheelAccum = 0
-        return
-      }
-      const dir = e.deltaY > 0 ? 1 : -1
-      if ((dir < 0 && state.curIdx === 0) || (dir > 0 && state.curIdx === 2)) {
-        wheelAccum = 0
-        return
-      }
-      // Hold pinned position while accumulating enough wheel travel to avoid accidental micro-scroll jumps
-      e.preventDefault()
-      if (now - wheelLastAt > 160 || (wheelAccum !== 0 && Math.sign(e.deltaY) !== Math.sign(wheelAccum))) {
-        wheelAccum = 0
-      }
-      wheelLastAt = now
-      wheelAccum += e.deltaY
-      if (Math.abs(wheelAccum) < 65) return
-      wheelAccum = 0
-      stepGateSlide(dir, e, true)
-    }
-
-    let touchActive = false
-    let touchInBanner = false
-    let touchHandled = false
-    let touchStartX = 0
-    let touchStartY = 0
-
-    const onGateTouchStart = (e: TouchEvent) => {
-      if (e.touches.length !== 1) {
-        touchActive = false
-        return
-      }
-      const targetEl = e.target as Element | null
-      if (targetEl?.closest("button, a")) {
-        touchActive = false
-        return
-      }
-      const t0Touch = e.touches[0]
-      touchActive = true
-      touchHandled = false
-      touchInBanner = Boolean(targetEl?.closest(".gj-banner"))
-      touchStartX = t0Touch.clientX
-      touchStartY = t0Touch.clientY
-    }
-
-    const onGateTouchMove = (e: TouchEvent) => {
-      if (!touchActive || e.touches.length !== 1) return
-      const cur = e.touches[0]
-      const dx = cur.clientX - touchStartX
-      const dy = cur.clientY - touchStartY
-      const absX = Math.abs(dx)
-      const absY = Math.abs(dy)
-
-      if (touchInBanner && absX > absY && absX >= 44) {
-        if (!touchHandled) {
-          stepGateSlide(dx < 0 ? 1 : -1, e, false)
-          touchHandled = true
-        } else {
-          e.preventDefault()
-        }
-        return
-      }
-
-      if (absY >= absX && absY >= 48) {
-        if (!touchHandled) {
-          if (stepGateSlide(dy < 0 ? 1 : -1, e, true)) touchHandled = true
-        } else {
-          const state = getGateState()
-          if (state?.isPinned && performance.now() < gateLockUntil) e.preventDefault()
-        }
-      }
-    }
-
-    const onGateTouchEnd = () => {
-      touchActive = false
-      touchHandled = false
-      touchInBanner = false
-    }
-
-    const onGateScrollSettle = () => {
-      window.clearTimeout(gateScrollSettleTimer)
-      gateScrollSettleTimer = window.setTimeout(() => {
-        if (performance.now() < gateLockUntil) return
-        const state = getGateState()
-        if (!state || !state.isStrictlyInside) return
-        const targetP = GATE_SLIDE_PROGRESS[state.curIdx]
-        if (Math.abs(state.gp - targetP) > 0.04) {
-          scrollToGateSlide(state.curIdx)
-        }
-      }, 180)
-    }
 
     const onPileDown = (e: PointerEvent) => {
       const box = refs.pile.current
@@ -682,16 +538,7 @@ export function useLandingEngine() {
       }
       kick()
     }
-    const onScroll = () => {
-      kick()
-      onGateScrollSettle()
-    }
-    window.addEventListener("scroll", onScroll, { passive: true })
-    window.addEventListener("wheel", onGateWheel, { passive: false })
-    window.addEventListener("touchstart", onGateTouchStart, { passive: true })
-    window.addEventListener("touchmove", onGateTouchMove, { passive: false })
-    window.addEventListener("touchend", onGateTouchEnd, { passive: true })
-    window.addEventListener("touchcancel", onGateTouchEnd, { passive: true })
+    window.addEventListener("scroll", kick, { passive: true })
     window.addEventListener("resize", onResize)
     mq.addEventListener("change", onMq)
     const heroIn = window.setTimeout(() => refs.heroText.current?.classList.add("gj-in"), reduced ? 0 : 150)
@@ -699,18 +546,12 @@ export function useLandingEngine() {
     return () => {
       cancelAnimationFrame(raf)
       window.clearTimeout(heroIn)
-      window.clearTimeout(gateScrollSettleTimer)
       io.disconnect()
       pileEl?.removeEventListener("pointerdown", onPileDown)
       pileEl?.removeEventListener("pointermove", onPileMove)
       pileEl?.removeEventListener("pointerup", onPileUp)
       pileEl?.removeEventListener("pointercancel", onPileUp)
-      window.removeEventListener("scroll", onScroll)
-      window.removeEventListener("wheel", onGateWheel)
-      window.removeEventListener("touchstart", onGateTouchStart)
-      window.removeEventListener("touchmove", onGateTouchMove)
-      window.removeEventListener("touchend", onGateTouchEnd)
-      window.removeEventListener("touchcancel", onGateTouchEnd)
+      window.removeEventListener("scroll", kick)
       window.removeEventListener("resize", onResize)
       mq.removeEventListener("change", onMq)
     }

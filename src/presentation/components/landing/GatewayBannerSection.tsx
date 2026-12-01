@@ -34,7 +34,7 @@ export function GatewayBannerSection({
     videoRefs.current.forEach((vid) => {
       if (!vid) return
       vid.muted = true
-      vid.play().catch(() => {})
+      vid.play().catch(() => { })
     })
   }, [watchVideo])
 
@@ -42,7 +42,7 @@ export function GatewayBannerSection({
     <section
       ref={gateRef}
       className="gj-sec gj-gate gj-gate-stage"
-      style={{ height: `calc(${height} * 2.4)` }}
+      style={{ height: `calc(${height} * 3.2)` }}
       aria-label="Sorotan Ekosistem"
     >
       <div ref={gatePinRef} className="gj-pin gj-gate-pin" style={{ height }}>

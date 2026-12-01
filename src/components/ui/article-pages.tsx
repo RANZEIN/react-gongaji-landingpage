@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState, type MouseEvent } from "react"
 import { DownloadDropdown } from "@/components/ui/download-dropdown"
+import { StackedEmptyState } from "@/components/ui/empty-state"
 import {
   cleanArticleExcerpt,
   DEFAULT_ARTICLES,
@@ -557,15 +558,20 @@ export function ArticlesDirectoryPage({
                 ))}
               </div>
             ) : visibleItems.length === 0 ? (
-              <div className="gj-empty-box">
-                <h2 className="gj-h4">Belum ada artikel yang cocok</h2>
-                <p className="gj-small">Coba ubah kata kunci pencarian atau pilih kategori lain.</p>
-                {hasActiveFilter ? (
-                  <button type="button" className="gj-btn" onClick={resetFilters}>
-                    Reset Semua Filter
-                  </button>
-                ) : null}
-              </div>
+              <StackedEmptyState
+                icon="layers"
+                badge="Pencarian Kosong"
+                title="Belum ada artikel yang cocok"
+                description="Coba ubah kata kunci pencarian atau pilih kategori lain."
+                stackTag="0 Hasil"
+                action={
+                  hasActiveFilter ? (
+                    <button type="button" className="gj-btn" onClick={resetFilters}>
+                      Reset Semua Filter
+                    </button>
+                  ) : undefined
+                }
+              />
             ) : (
               <>
                 <div className="gj-result-bar">
@@ -772,27 +778,32 @@ export function ArticleReaderPage({
               <div className="gj-sk-line w75" />
             </div>
           ) : error || !article ? (
-            <div className="gj-empty-box">
-              <h2 className="gj-h4">Gagal Membuka Artikel</h2>
-              <p className="gj-small">{error || "Artikel tidak ditemukan."}</p>
-              <div className="gj-empty-actions">
-                <button type="button" className="gj-btn" onClick={() => setReloadTick((t) => t + 1)}>
-                  Coba Lagi
-                </button>
-                <a
-                  href="/artikel"
-                  className="gj-ghost"
-                  onClick={(e) => {
-                    if (isPlainLeftClick(e)) {
-                      e.preventDefault()
-                      onNavigate("/artikel")
-                    }
-                  }}
-                >
-                  Lihat Semua Artikel
-                </a>
-              </div>
-            </div>
+            <StackedEmptyState
+              icon="layers"
+              badge="Artikel Tidak Tersedia"
+              title="Gagal Membuka Artikel"
+              description={error || "Artikel tidak ditemukan."}
+              stackTag="404"
+              action={
+                <div className="gj-empty-actions">
+                  <button type="button" className="gj-btn" onClick={() => setReloadTick((t) => t + 1)}>
+                    Coba Lagi
+                  </button>
+                  <a
+                    href="/artikel"
+                    className="gj-ghost"
+                    onClick={(e) => {
+                      if (isPlainLeftClick(e)) {
+                        e.preventDefault()
+                        onNavigate("/artikel")
+                      }
+                    }}
+                  >
+                    Lihat Semua Artikel
+                  </a>
+                </div>
+              }
+            />
           ) : (
             <article className="gj-reader-shell">
               <header className="gj-reader-head">
@@ -1020,8 +1031,7 @@ const SUBPAGE_CSS = `
 .gj-page-nums button.is-on{background:var(--blue);border-color:var(--blue);color:#fff}
 
 .gj-notice{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-bottom:20px;font-size:12.5px}
-.gj-empty-box{text-align:center;padding:56px 20px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:12px}
-.gj-empty-actions{display:flex;gap:16px;align-items:center;margin-top:6px}
+.gj-empty-actions{display:flex;gap:16px;align-items:center}
 
 /* Article Detail Reader */
 .gj-reader-topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}

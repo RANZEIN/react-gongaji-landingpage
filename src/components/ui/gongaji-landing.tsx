@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
 import { DownloadDropdown } from "@/components/ui/download-dropdown"
-import { EmptyMediaStack, StackedEmptyState } from "@/components/ui/empty-state"
+import { StackedEmptyState } from "@/components/ui/empty-state"
 import {
   BAND_BOT_ASSETS,
   BAND_TOP_ASSETS,
@@ -1107,24 +1107,20 @@ export default function GongajiLanding({
                 ) : null,
               )
             ) : (
-              <div className="gj-dq-stage" role="status">
-                <div className="gj-dq-gridbg" aria-hidden="true" />
-                <div className="gj-dq-copy">
-                  <span className="gj-dq-pill">
-                    <i aria-hidden="true" />
-                    Video Segera Hadir
-                  </span>
-                  <h3>Video Profil DonasiQu Belum Tersedia</h3>
-                  <p>
-                    Dokumentasi penyaluran mushaf, guru ngaji, &amp; program wakaf bersama Qubba Foundation sedang dipersiapkan.
-                  </p>
-                  <a className="gj-dq-btn" href="#donasiqu">
-                    Status DonasiQu →
-                  </a>
-                </div>
-                <div className="gj-dq-stage-media" aria-hidden="true">
-                  <EmptyMediaStack icon="video" tone="dark" tagText="Segera Hadir" />
-                </div>
+              <div className="gj-dq-banner-wrap">
+                <StackedEmptyState
+                  tone="dark"
+                  icon="video"
+                  badge="Video Segera Hadir"
+                  title="Video Profil DonasiQu Belum Tersedia"
+                  description="Dokumentasi penyaluran mushaf, guru ngaji, & program wakaf bersama Qubba Foundation sedang dipersiapkan."
+                  stackTag="Segera Hadir"
+                  action={
+                    <a className="gj-dq-btn" href="#donasiqu">
+                      Status DonasiQu →
+                    </a>
+                  }
+                />
               </div>
             )}
             <div className="gj-banner-scrim" aria-hidden="true" />
@@ -2201,26 +2197,19 @@ const CSS =
   ".gj-banner img,.gj-banner-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transform:scale(1.04);transition:opacity .8s ease,transform 1.4s " + EASE + "}" +
   ".gj-banner img.on,.gj-banner-vid{opacity:1;transform:none}" +
   ".gj-banner-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,.12) 0%,rgba(17,17,17,.08) 45%,rgba(17,17,17,.65) 100%);pointer-events:none}" +
-  ".gj-switch{position:absolute;left:24px;top:24px;display:flex;flex-direction:column;gap:6px;z-index:2}" +
+  ".gj-switch{position:absolute;left:24px;top:24px;display:flex;flex-direction:column;gap:6px;z-index:4}" +
   ".gj-switch i{width:34px;height:34px;border-radius:10px;background:#fff}" +
   ".gj-switch i+i{background:#5145b9}" +
-  ".gj-slide-meta{position:absolute;left:24px;bottom:64px;z-index:2;color:#fff;display:flex;flex-direction:column;gap:2px}" +
+  ".gj-slide-meta{position:absolute;left:24px;bottom:64px;z-index:4;color:#fff;display:flex;flex-direction:column;gap:2px}" +
   ".gj-slide-meta b{font-size:15px;font-weight:600;letter-spacing:-.01em}" +
   ".gj-slide-meta small{font-size:12px;color:rgba(255,255,255,.8)}" +
-  ".gj-more{position:absolute;right:22px;top:16px;color:#fff;opacity:.8;z-index:2}" +
-  ".gj-watch{position:absolute;left:24px;bottom:22px;z-index:2;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 16px;border-radius:999px;background:#fff;color:#141414;font-size:12.5px;font-weight:500}" +
+  ".gj-more{position:absolute;right:22px;top:16px;color:#fff;opacity:.8;z-index:4}" +
+  ".gj-watch{position:absolute;left:24px;bottom:22px;z-index:4;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 16px;border-radius:999px;background:#fff;color:#141414;font-size:12.5px;font-weight:500}" +
   ".gj-watch.is-empty{background:rgba(255,255,255,.14);color:rgba(255,255,255,.86);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);cursor:default}" +
-  ".gj-dq-stage{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:28px;padding:44px 76px 94px 86px;background:radial-gradient(circle at 82% 24%,rgba(81,69,185,.28),transparent 48%),#0e1118;color:#fff}" +
-  ".gj-dq-gridbg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:radial-gradient(circle at 68% 45%,#000,transparent 74%);mask-image:radial-gradient(circle at 68% 45%,#000,transparent 74%);pointer-events:none}" +
-  ".gj-dq-copy{display:flex;flex-direction:column;align-items:flex-start;gap:10px;position:relative;z-index:2;max-width:440px}" +
-  ".gj-dq-pill{display:inline-flex;align-items:center;gap:7px;height:24px;padding:0 11px;border-radius:999px;background:rgba(245,184,46,.14);border:1px solid rgba(245,184,46,.34);color:#ffe570;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}" +
-  ".gj-dq-pill i{width:6px;height:6px;border-radius:50%;background:#ffe570}" +
-  ".gj-dq-copy h3{font-size:clamp(22px,2.5vw,34px);line-height:1.08;letter-spacing:-.03em;font-weight:600}" +
-  ".gj-dq-copy p{font-size:clamp(12px,1.05vw,14px);line-height:1.5;color:rgba(255,255,255,.78)}" +
-  ".gj-dq-btn{margin-top:4px;display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:#f8be24;color:#141414;font-size:12px;font-weight:600;transition:transform .25s " + EASE + "}" +
+  ".gj-dq-banner-wrap{position:absolute;inset:0;z-index:2}" +
+  ".gj-dq-btn{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:#f8be24;color:#141414;font-size:12px;font-weight:600;transition:transform .25s " + EASE + "}" +
   ".gj-dq-btn:hover{transform:translate3d(0,-2px,0)}" +
-  ".gj-dq-stage-media{position:relative;z-index:2;justify-self:end;padding-right:16px}" +
-  ".gj-arrows{position:absolute;right:22px;bottom:20px;z-index:2;display:flex;gap:6px}" +
+  ".gj-arrows{position:absolute;right:22px;bottom:20px;z-index:4;display:flex;gap:6px}" +
   ".gj-arrows button{width:36px;height:36px;border-radius:50%;background:#fff;color:#141414;display:grid;place-items:center;transition:transform .3s " + EASE + "}" +
   // trusted
   ".gj-trust{padding:clamp(80px,13vh,130px) 0 clamp(40px,7vh,70px)}" +
@@ -2578,11 +2567,8 @@ const CSS =
   ".gj-hoop-hud{top:4px;padding:4px 10px;font-size:10.5px}.gj-hoop-hud small{display:none}" +
   ".gj-trust-head{flex-direction:column;align-items:flex-start}" +
   ".gj-slide-meta{display:none}" +
-  ".gj-banner:has(.gj-dq-stage){height:auto;min-height:330px}" +
-  ".gj-dq-stage{position:relative;grid-template-columns:1fr;gap:14px;padding:22px 20px 68px 66px}" +
-  ".gj-dq-stage-media{display:none}" +
-  ".gj-dq-copy h3{font-size:20px}" +
-  ".gj-dq-copy p{font-size:12px}" +
+  ".gj-banner:has(.gj-dq-banner-wrap){height:auto;min-height:360px}" +
+  ".gj-dq-banner-wrap{position:relative}" +
   "}" +
   // reduced motion: no time-based motion; scroll-linked stages follow the scrollbar only
   "@media (prefers-reduced-motion:reduce){" +

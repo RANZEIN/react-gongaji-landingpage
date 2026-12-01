@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, type MutableRefObject, type RefObject } from "react"
+import { useEffect, useRef, useState, type MutableRefObject, type RefObject } from "react"
 import { QURSUS_FEATURED_MENTOR, WALL_ASSETS } from "@/infrastructure/content/landingContent"
 import { ICON, Svg } from "@/presentation/components/ui/Icon"
 
@@ -24,6 +24,14 @@ export function QursusSection({
   wallRefs,
 }: QursusSectionProps) {
   const [liked, setLiked] = useState(false)
+  const videoRef = useRef<HTMLVideoElement | null>(null)
+
+  useEffect(() => {
+    const vid = videoRef.current
+    if (!vid) return
+    vid.muted = true
+    vid.play().catch(() => {})
+  }, [])
 
   return (
     <section
@@ -65,11 +73,16 @@ export function QursusSection({
         )}
 
         <div ref={bannerRef} className="gj-orange">
-          <img
-            src={asset("mentors/mentor-center.webp")}
-            alt="Pengajar Qursus tersenyum saat membimbing kelas daring"
-            width={1600}
-            height={900}
+          <video
+            ref={videoRef}
+            src={asset(QURSUS_FEATURED_MENTOR.video)}
+            poster={asset(QURSUS_FEATURED_MENTOR.avatar)}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            aria-label="Cuplikan video pengajar Qursus saat membimbing kelas mengaji daring"
           />
           <div className="gj-orange-scrim" aria-hidden="true" />
           <div className="gj-orange-ui">

@@ -6,7 +6,6 @@ const TRUST_ICONS = [
   ICON.download,
   ICON.user,
   ICON.spark,
-  ICON.heart,
   ICON.grid,
   ICON.book,
   ICON.globe,

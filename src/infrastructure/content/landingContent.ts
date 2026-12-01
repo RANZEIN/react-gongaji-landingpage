@@ -36,14 +36,14 @@ export const DOWNLOAD_OPTIONS: readonly DownloadPlatformOption[] = [
   {
     id: "play-store",
     name: "Google Play",
-    meta: "Android · Rating 4,8★",
+    meta: "Android · Rating 4.8★",
     href: GONGAJI_LINKS.playStore,
     kind: "play",
   },
   {
     id: "app-store",
     name: "App Store",
-    meta: "iPhone & iPad · Rating 4,9★",
+    meta: "iPhone & iPad · Rating 4.8★",
     href: GONGAJI_LINKS.appStore,
     kind: "apple",
   },
@@ -119,7 +119,7 @@ export const DECK1_ASSETS = [
   {
     kind: "app" as const,
     badge: "Gongaji App",
-    rating: "4,9 ★",
+    rating: "4.8 ★",
     path: "app/app-home.webp",
   },
 ] as const
@@ -305,8 +305,7 @@ export const WALL_ASSETS: readonly WallPortraitAsset[] = [
 export const TRUST_ITEMS = [
   "50rb+ Download",
   "10rb+ Pengguna Aktif",
-  "4,8★ Google Play",
-  "4,9★ App Store",
+  "4.8★ Rating Pengguna",
   "25+ Fitur Ibadah",
   "300+ Buku Qu-Lib",
   "Qubba Foundation",

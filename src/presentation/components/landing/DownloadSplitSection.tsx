@@ -26,7 +26,7 @@ export function DownloadSplitSection({ asset }: DownloadSplitSectionProps) {
               <br />
               <span>Gongaji App</span>
             </h3>
-            <p className="gj-small">Tersedia gratis di Google Play (4,8★) dan App Store (4,9★). Mulai kebiasaan tilawahmu hari ini.</p>
+            <p className="gj-small">Tersedia gratis di Google Play dan App Store (4.8★). Mulai kebiasaan tilawahmu hari ini.</p>
             <div className="gj-store-row">
               <a
                 className="gj-store-badge"

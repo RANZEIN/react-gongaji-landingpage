@@ -64,7 +64,7 @@ export function PhilosophySection({
             <Svg d={ICON.grid} size={14} />
             <Svg d={ICON.heart} size={14} />
           </div>
-          <span className="gj-tag gj-ink gj-t6">4,8★ &amp; 4,9★</span>
+          <span className="gj-tag gj-ink gj-t6">Rating 4.8★</span>
           <span className="gj-tag gj-blue gj-t7">25+ fitur ibadah</span>
         </div>
 
@@ -123,7 +123,7 @@ export function PhilosophySection({
                     <br />
                     App
                   </b>
-                  <small>4,8★ &amp; 4,9★ · Gratis</small>
+                  <small>4.8★ · Gratis</small>
                   <p>Mushaf, target khatam, 11 qari, Qu-Lib 300+ buku &amp; jadwal shalat.</p>
                 </div>
               )

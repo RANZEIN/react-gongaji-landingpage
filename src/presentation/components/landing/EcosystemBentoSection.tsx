@@ -30,7 +30,7 @@ export function EcosystemBentoSection({ asset }: EcosystemBentoSectionProps) {
                 src={asset("app/screen-gongaji.webp")}
                 alt="Tampilan aplikasi Go Ngaji dengan jadwal shalat, Quran Booster, dan 25+ fitur ibadah"
                 badge="25+ Fitur Gratis"
-                meta="4,8★ & 4,9★"
+                meta="4.8★"
               />
               <span className="gj-label">
                 <Svg d={ICON.download} size={10} stroke={2} /> Go Ngaji App · Tilawah &amp; Ibadah

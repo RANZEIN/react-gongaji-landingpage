@@ -307,7 +307,7 @@ export const QURSUS_FEATURED_MENTOR = {
   name: "Ust. Ahmad Fauzan, Lc.",
   badge: "Pengajar Bersertifikat",
   highlights: ["Tahsin & Tajwid", "Makhorijul Huruf", "7+ Thn Mengajar"],
-  summary: "Membimbing 1.200+ peserta dari pemula hingga bacaan tartil dan percaya diri.",
+  summary: "Membimbing 1.200+ peserta dari pemula hingga mahir.",
 } as const
 
 export const TRUST_ITEMS = [

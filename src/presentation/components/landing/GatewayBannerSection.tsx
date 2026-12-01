@@ -1,0 +1,175 @@
+"use client"
+
+import { useEffect, useRef, useState, type RefObject } from "react"
+import { GATEWAY_SLIDES } from "@/infrastructure/content/landingContent"
+import { StackedEmptyState } from "@/presentation/components/ui/EmptyState"
+import { ICON, Svg } from "@/presentation/components/ui/Icon"
+import { RevealWords } from "@/presentation/components/ui/RevealWords"
+
+export interface GatewayBannerSectionProps {
+  height: string
+  asset: (rel: string) => string
+  gateRef: RefObject<HTMLElement>
+  gatePinRef: RefObject<HTMLDivElement>
+  gateTrackRef: RefObject<HTMLDivElement>
+  slide: number
+  onSelectSlide: (index: number) => void
+}
+
+export function GatewayBannerSection({
+  height,
+  asset,
+  gateRef,
+  gatePinRef,
+  gateTrackRef,
+  slide,
+  onSelectSlide,
+}: GatewayBannerSectionProps) {
+  const [watchVideo, setWatchVideo] = useState(true)
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([])
+  const activeSlide = GATEWAY_SLIDES[slide] ?? GATEWAY_SLIDES[0]
+
+  useEffect(() => {
+    if (!watchVideo) return
+    videoRefs.current.forEach((vid) => {
+      if (!vid) return
+      vid.muted = true
+      vid.play().catch(() => {})
+    })
+  }, [watchVideo])
+
+  return (
+    <section
+      ref={gateRef}
+      className="gj-sec gj-gate gj-gate-stage"
+      style={{ height: `calc(${height} * 2.8)` }}
+      aria-label="Sorotan Ekosistem"
+    >
+      <div ref={gatePinRef} className="gj-pin gj-gate-pin" style={{ height }}>
+        <div className="gj-wrap gj-gate-inner">
+          <div data-rv className="gj-gate-head">
+            <p className="gj-eyebrow">
+              <RevealWords parts={["SEKILAS EKOSISTEM GONGAJI"]} />
+            </p>
+            <h2 className="gj-h2">
+              <RevealWords parts={["Dari aplikasi ibadah,", "\n", "ke kelas & aksi peduli."]} at={3} />
+            </h2>
+            <span className="gj-tag gj-ink gj-pop gj-t5">50rb+ Download</span>
+          </div>
+
+          <div className="gj-banner" data-rv>
+            <div ref={gateTrackRef} className="gj-gate-track">
+              {GATEWAY_SLIDES.map((item, i) => (
+                <div key={item.badge} className="gj-gate-slide">
+                  {watchVideo && item.video ? (
+                    <video
+                      ref={(el) => {
+                        videoRefs.current[i] = el
+                      }}
+                      src={asset(item.video)}
+                      poster={item.path ? asset(item.path) : undefined}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="auto"
+                      className="gj-banner-vid"
+                      style={{ objectPosition: i === 0 ? "50% 50%" : "50% 25%" }}
+                    />
+                  ) : item.path ? (
+                    <img
+                      src={asset(item.path)}
+                      alt={i === slide ? item.alt : ""}
+                      className="on"
+                      width={1400}
+                      height={560}
+                      draggable={false}
+                    />
+                  ) : (
+                    <div className="gj-dq-banner-wrap">
+                      <StackedEmptyState
+                        tone="dark"
+                        icon="video"
+                        badge="Video Segera Hadir"
+                        title="Video Profil DonasiQu Belum Tersedia"
+                        description="Dokumentasi penyaluran mushaf, guru ngaji, & program wakaf bersama Qubba Foundation sedang dipersiapkan."
+                        stackTag="Segera Hadir"
+                        action={
+                          <a className="gj-dq-btn" href="#donasiqu">
+                            Status DonasiQu →
+                          </a>
+                        }
+                      />
+                    </div>
+                  )}
+                  <div className="gj-banner-scrim" aria-hidden="true" />
+                  <span className="gj-slide-meta">
+                    <b>{item.badge}</b>
+                    <small>{item.caption}</small>
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <span className="gj-switch" aria-hidden="true">
+              <i />
+              <i />
+            </span>
+            <span className="gj-more" aria-hidden="true">
+              <Svg d={ICON.dots} size={18} stroke={3} />
+            </span>
+
+            {activeSlide.video ? (
+              <button
+                type="button"
+                className="gj-watch"
+                onClick={() => setWatchVideo((v) => !v)}
+                aria-pressed={watchVideo}
+              >
+                <Svg d={watchVideo ? ICON.pause : ICON.play} size={9} fill="currentColor" stroke={0} />
+                {watchVideo ? "Tutup Video" : "Tonton Video"}
+              </button>
+            ) : (
+              <span className="gj-watch is-empty" aria-disabled="true">
+                Video Belum Tersedia
+              </span>
+            )}
+
+            <div className="gj-gate-controls">
+              <div className="gj-gate-dots" role="tablist" aria-label="Pilih sorotan">
+                {GATEWAY_SLIDES.map((item, i) => (
+                  <button
+                    key={item.badge}
+                    type="button"
+                    role="tab"
+                    aria-selected={i === slide}
+                    aria-label={item.badge}
+                    className={i === slide ? "on" : ""}
+                    onClick={() => onSelectSlide(i)}
+                  />
+                ))}
+              </div>
+              <div className="gj-arrows">
+                <button
+                  type="button"
+                  aria-label="Sorotan sebelumnya"
+                  onClick={() => onSelectSlide((slide + GATEWAY_SLIDES.length - 1) % GATEWAY_SLIDES.length)}
+                >
+                  <Svg d={ICON.left} size={12} stroke={2} />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Sorotan berikutnya"
+                  onClick={() => onSelectSlide((slide + 1) % GATEWAY_SLIDES.length)}
+                >
+                  <Svg d={ICON.right} size={12} stroke={2} />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+

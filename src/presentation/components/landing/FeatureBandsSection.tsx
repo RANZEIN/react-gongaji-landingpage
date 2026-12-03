@@ -20,7 +20,7 @@ export function FeatureBandsSection({ asset, bandsRef, bandARef, bandBRef }: Fea
             className="gj-av gj-av-icon"
             style={{ ["--y" as string]: ((i * 37) % 5) * 12 - 24 + "px", backgroundColor: item.bg } as CSSProperties}
           >
-            <img src={asset(item.path)} alt="" width={88} height={88} loading="lazy" decoding="async" />
+            <img src={asset(item.path)} alt="" width={88} height={88} decoding="async" />
           </span>
         ))}
       </div>
@@ -45,7 +45,7 @@ export function FeatureBandsSection({ asset, bandsRef, bandARef, bandBRef }: Fea
             className={"gj-av" + (item.kind === "icon" ? " gj-av-icon" : " gj-av-portrait")}
             style={{ ["--y" as string]: ((i * 53) % 5) * 12 - 24 + "px", backgroundColor: item.bg } as CSSProperties}
           >
-            <img src={asset(item.path)} alt="" width={88} height={88} loading="lazy" decoding="async" />
+            <img src={asset(item.path)} alt="" width={88} height={88} decoding="async" />
           </span>
         ))}
       </div>

@@ -2240,7 +2240,7 @@
   overflow: hidden;
   background: #3a3286;
   z-index: 2;
-  contain: layout style paint;
+  contain: strict;
   will-change: transform;
   box-shadow: 0 40px 70px -40px rgba(34, 26, 95, 0.65);
 }
@@ -3293,13 +3293,20 @@
   }
 }
 
-/* Skip off-screen layout/paint work for static sections below Stage 3 */
-.gj-donasiqu,
-.gj-artikel,
-.gj-duo,
+/* Pre-promote below-fold reveal blocks before entry; auto-release once .gj-in completes */
+.gj-gate-viewport:not(.gj-in),
+.gj-bcard:not(.gj-in),
+.gj-dqs-hero:not(.gj-in),
+.gj-dqs-list:not(.gj-in),
+.gj-art-grid:not(.gj-in),
+.gj-meet:not(.gj-in),
+.gj-arch:not(.gj-in) {
+  will-change: transform, opacity;
+}
+
 .gj-foot {
   content-visibility: auto;
-  contain-intrinsic-size: auto 700px;
+  contain-intrinsic-size: auto 420px;
 }
 
 @media (prefers-reduced-motion: reduce) {

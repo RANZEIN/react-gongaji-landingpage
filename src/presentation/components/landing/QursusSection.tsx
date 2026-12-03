@@ -45,7 +45,7 @@ export function QursusSection({
           vid.pause()
         }
       },
-      { rootMargin: "260px 0px", threshold: 0 },
+      { rootMargin: "0px", threshold: 0 },
     )
     io.observe(container)
     return () => io.disconnect()

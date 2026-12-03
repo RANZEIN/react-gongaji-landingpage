@@ -26,7 +26,7 @@ export function GatewayBannerSection({
   onSelectSlide,
 }: GatewayBannerSectionProps) {
   const [slide, setSlide] = useState(0)
-  const [inView, setInView] = useState(true)
+  const [inView, setInView] = useState(false)
   const [isMobileView, setIsMobileView] = useState(false)
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([])
 
@@ -46,7 +46,7 @@ export function GatewayBannerSection({
     if (!el || typeof IntersectionObserver === "undefined") return
     const io = new IntersectionObserver(
       ([entry]) => setInView(entry.isIntersecting),
-      { rootMargin: "240px 0px", threshold: 0 },
+      { rootMargin: "0px", threshold: 0 },
     )
     io.observe(el)
     return () => io.disconnect()

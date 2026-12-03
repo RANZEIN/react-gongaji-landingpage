@@ -86,7 +86,7 @@ export function InteractiveHoopSection({
               {item.kind === "mark" ? (
                 <GongajiMarkIcon size={34} />
               ) : (
-                <img src={asset(item.path)} alt={item.label} width={42} height={42} loading="lazy" decoding="async" draggable={false} />
+                <img src={asset(item.path)} alt={item.label} width={42} height={42} decoding="async" draggable={false} />
               )}
             </span>
           ))}

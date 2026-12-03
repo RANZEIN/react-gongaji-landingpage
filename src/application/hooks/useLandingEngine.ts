@@ -56,7 +56,7 @@ export type LandingRefs = {
   balls: React.MutableRefObject<(HTMLSpanElement | null)[]>
 }
 
-const GATE_SLIDE_PROGRESS = [0.16, 0.5, 0.84] as const
+const GATE_SLIDE_PROGRESS = [0.06, 0.5, 0.94] as const
 
 export function useLandingEngine() {
   const refs: LandingRefs = {
@@ -187,11 +187,13 @@ export function useLandingEngine() {
     const wordSpans = Array.from(refs.pin2.current?.querySelectorAll(".gj-sw") ?? []) as HTMLElement[]
     let heroFoot: HTMLElement | null = null
     let limeHalfWidth = 1
+    let gateMaxShift = 0
     let stage2FolderW = 0
     let stage3WallTw = 0
     let stage3WallTh = 0
     let forceSync = true
     let prevP1 = -1
+    let prevGateP = -1
     let prevP2 = -1
     let prevP3 = -1
     let prevBandPr = -1
@@ -242,6 +244,12 @@ export function useLandingEngine() {
 
       const tr = refs.limeTrack.current
       if (tr) limeHalfWidth = tr.scrollWidth / 2 || 1
+
+      const gtr = refs.gateTrack.current
+      const gvp = gtr?.parentElement
+      if (gtr && gvp) {
+        gateMaxShift = Math.max(0, gtr.scrollWidth - gvp.clientWidth)
+      }
       forceSync = true
     }
 
@@ -347,12 +355,14 @@ export function useLandingEngine() {
         if (introActive) again = true
       }
 
-      // Gateway horizontal video showcase (pure native scroll progression, snaps per full slide)
+      // Gateway horizontal video row (scroll down glides continuously across all 3 cards)
       if (gt && gpn && gtr && rg) {
         const gp = rg.bottom < 0 ? 1 : rg.top > vh ? 0 : stageProgress(rg.top, ohg, hg)
-        const nextIdx = gp < 0.34 ? 0 : gp < 0.68 ? 1 : 2
-        if (nextIdx !== lastGateSlide || forceSync) {
-          gtr.style.transform = `translate3d(${(-nextIdx * 100).toFixed(0)}%,0,0)`
+        if (Math.abs(gp - prevGateP) > 0.0005 || forceSync) {
+          prevGateP = gp
+          const tRow = seg(gp, 0.06, 0.94)
+          gtr.style.transform = `translate3d(${(-tRow * gateMaxShift).toFixed(1)}px,0,0)`
+          const nextIdx = clamp(Math.round(tRow * 2), 0, 2)
           if (nextIdx !== lastGateSlide) {
             lastGateSlide = nextIdx
             setGateSlide(nextIdx)

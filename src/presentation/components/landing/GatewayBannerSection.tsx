@@ -31,7 +31,7 @@ export function GatewayBannerSection({
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([])
 
   useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)")
+    const mq = window.matchMedia("(max-width: 1024px)")
     setIsMobileView(mq.matches)
     const onChange = () => setIsMobileView(mq.matches)
     mq.addEventListener("change", onChange)
@@ -55,7 +55,7 @@ export function GatewayBannerSection({
   useEffect(() => {
     videoRefs.current.forEach((vid, i) => {
       if (!vid) return
-      const shouldPlay = inView && (isMobileView ? i === slide : Math.abs(i - slide) <= 1)
+      const shouldPlay = inView && i === slide
       if (shouldPlay) {
         vid.muted = true
         vid.play().catch(() => { })
@@ -63,7 +63,7 @@ export function GatewayBannerSection({
         vid.pause()
       }
     })
-  }, [inView, slide, isMobileView])
+  }, [inView, slide])
 
   return (
     <section

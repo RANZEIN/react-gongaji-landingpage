@@ -1046,7 +1046,6 @@
 
 .gj-sw {
   opacity: 0.18;
-  transition: opacity 0.15s linear;
 }
 
 .gj-mintw {
@@ -3280,19 +3279,21 @@
   }
 
   .gj-card,
-  .gj-iphone,
   .gj-orange,
   .gj-gate-slide,
   .gj-phone,
   .gj-ball {
-    box-shadow: 0 10px 22px -12px rgba(15, 16, 26, 0.22);
+    box-shadow: 0 6px 14px rgba(15, 16, 26, 0.14);
+  }
+
+  .gj-iphone,
+  .gj-s1-phone,
+  .gj-s2-phonebox {
+    box-shadow: none;
   }
 }
 
-/* Skip off-screen layout/paint work for static below-the-fold sections */
-.gj-trust,
-.gj-story,
-.gj-price,
+/* Skip off-screen layout/paint work for static sections below Stage 3 */
 .gj-donasiqu,
 .gj-artikel,
 .gj-duo,

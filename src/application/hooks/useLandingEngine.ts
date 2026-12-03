@@ -183,22 +183,41 @@ export function useLandingEngine() {
       })
     }
 
-    const setPose = (el: HTMLElement | null, p: Pose, bw: number, bh: number, mobile: boolean) => {
+    const deckOp1 = new Array(DECK).fill(-1)
+    const deckOp2 = new Array(DECK2).fill(-1)
+    const setPose = (
+      el: HTMLElement | null,
+      cache: number[],
+      idx: number,
+      p: Pose,
+      bw: number,
+      bh: number,
+      simple2d: boolean,
+    ) => {
       if (!el) return
-      el.style.transform = mobile
-        ? `translate3d(${(p.x - bw / 2).toFixed(1)}px,${(p.y - bh / 2).toFixed(1)}px,0) rotate(${p.r.toFixed(2)}deg) scale(${p.s.toFixed(4)})`
-        : `translate3d(${(p.x - bw / 2).toFixed(1)}px,${(p.y - bh / 2).toFixed(1)}px,0) perspective(1400px) rotateY(${p.ry.toFixed(2)}deg) rotate(${p.r.toFixed(2)}deg) scale(${p.s.toFixed(4)})`
-      el.style.opacity = p.o.toFixed(3)
+      const vis = p.o > 0.002
+      if (vis) {
+        el.style.transform = simple2d
+          ? `translate3d(${(p.x - bw / 2).toFixed(1)}px,${(p.y - bh / 2).toFixed(1)}px,0) rotate(${p.r.toFixed(2)}deg) scale(${p.s.toFixed(4)})`
+          : `translate3d(${(p.x - bw / 2).toFixed(1)}px,${(p.y - bh / 2).toFixed(1)}px,0) perspective(1400px) rotateY(${p.ry.toFixed(2)}deg) rotate(${p.r.toFixed(2)}deg) scale(${p.s.toFixed(4)})`
+      }
+      const op = Number(p.o.toFixed(3))
+      if (cache[idx] !== op) {
+        const wasVis = cache[idx] > 0.002
+        cache[idx] = op
+        el.style.opacity = op.toFixed(3)
+        if (vis !== wasVis) el.style.visibility = vis ? "visible" : "hidden"
+      }
     }
 
     const flag = (el: HTMLElement | null, cls: string, on: boolean) => el && el.classList.toggle(cls, on)
 
-    let wordSpans: HTMLElement[] = Array.from(refs.pin2.current?.querySelectorAll(".gj-sw") ?? [])
-    let wordOpacityCache: number[] = new Array(wordSpans.length).fill(-1)
+    const wordSpans: HTMLElement[] = Array.from(refs.pin2.current?.querySelectorAll(".gj-sw") ?? [])
+    const wordOpacityCache: number[] = new Array(wordSpans.length).fill(-1)
     let heroFoot: HTMLElement | null = null
     let layoutW = root.clientWidth
-    let lastRootH = root.scrollHeight
     let isMobile = layoutW < 768
+    let simple2d = layoutW < 1024
     let vh = window.innerHeight
     let rootTopAtZero = 0
     let s1Top = 0
@@ -237,8 +256,8 @@ export function useLandingEngine() {
       const sy = window.scrollY
       vh = window.innerHeight
       layoutW = root.clientWidth
-      lastRootH = root.scrollHeight
       isMobile = layoutW < 768
+      simple2d = layoutW < 1024
       const w = layoutW
 
       rootTopAtZero = root.getBoundingClientRect().top + sy
@@ -419,7 +438,7 @@ export function useLandingEngine() {
             } else if (i < DECK - 1) {
               pose.o = seg(t, 0.95, 1.15)
             }
-            setPose(refs.deck.current[i], pose, 260, 282, isMobile)
+            setPose(refs.deck.current[i], deckOp1, i, pose, 260, 282, simple2d)
           }
           const ht = refs.heroText.current
           if (ht) {
@@ -481,7 +500,7 @@ export function useLandingEngine() {
             const order = Math.max(0, FOLDER_SLOT[j])
             const fj = easeInOut(seg(p, 0.6 + order * 0.015, 0.78 + order * 0.015))
             if (fj > 0 && j !== 1) pose = mixPose(pose, folderPose(j, w, h2), fj)
-            setPose(refs.deck2.current[j], pose, 230, j === 1 ? 280 : 230, isMobile)
+            setPose(refs.deck2.current[j], deckOp2, j, pose, 230, j === 1 ? 280 : 230, simple2d)
           }
           if (q !== prevQ || forceSync) {
             for (let i = 0; i < wordSpans.length; i++) {
@@ -720,7 +739,6 @@ export function useLandingEngine() {
     )
     root.querySelectorAll("[data-rv]").forEach((el) => io.observe(el))
 
-    let resizeRaf = 0
     const onResize = () => {
       syncLayoutMetrics()
       if (refs.pile.current && sim.started) {
@@ -730,19 +748,9 @@ export function useLandingEngine() {
       }
       kick()
     }
-    const ro =
-      typeof ResizeObserver !== "undefined"
-        ? new ResizeObserver(() => {
-          if (resizeRaf) return
-          resizeRaf = requestAnimationFrame(() => {
-            resizeRaf = 0
-            const nextW = root.clientWidth
-            const nextH = root.scrollHeight
-            if (nextW !== layoutW || Math.abs(nextH - lastRootH) > 4) onResize()
-          })
-        })
-        : null
-    ro?.observe(root)
+    const fontPromise = document.fonts?.ready
+    fontPromise?.then(() => syncLayoutMetrics())
+    const settledSync = window.setTimeout(() => syncLayoutMetrics(), 750)
     window.addEventListener("scroll", kick, { passive: true })
     window.addEventListener("resize", onResize)
     mq.addEventListener("change", onMq)
@@ -750,9 +758,8 @@ export function useLandingEngine() {
 
     return () => {
       cancelAnimationFrame(raf)
-      cancelAnimationFrame(resizeRaf)
       window.clearTimeout(heroIn)
-      ro?.disconnect()
+      window.clearTimeout(settledSync)
       io.disconnect()
       pileEl?.removeEventListener("pointerdown", onPileDown)
       pileEl?.removeEventListener("pointermove", onPileMove)

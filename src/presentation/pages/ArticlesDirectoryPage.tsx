@@ -73,7 +73,7 @@ export function ArticlesDirectoryPage({
                 <h1 className="gj-h2">
                   Artikel Pilihan &amp;
                   <br />
-                  Panduan Qur’an
+                  Panduan Al-Qur’an
                 </h1>
                 <p className="gj-small gj-sub-desc">
                   Bacaan terkurasi seputar Al-Qur’an, fikih, akidah, Ramadan, dan keluarga Muslim langsung dari redaksi Gongaji.
@@ -183,14 +183,14 @@ export function ArticlesDirectoryPage({
             ) : visibleItems.length === 0 ? (
               <StackedEmptyState
                 icon="layers"
-                badge="Pencarian Kosong"
-                title="Belum ada artikel yang cocok"
-                description="Coba ubah kata kunci pencarian atau pilih kategori lain."
-                stackTag="0 Hasil"
+                badge="Tidak Ditemukan"
+                title="Artikel Tidak Ditemukan"
+                description="Coba kata kunci lain atau pilih kategori berbeda untuk menemukan bacaan yang sesuai."
+                stackTag="Artikel"
                 action={
                   hasActiveFilter ? (
                     <button type="button" className="gj-btn" onClick={resetFilters}>
-                      Reset Semua Filter
+                      Tampilkan Semua Artikel
                     </button>
                   ) : undefined
                 }
@@ -204,7 +204,7 @@ export function ArticlesDirectoryPage({
                   </span>
                   {hasActiveFilter ? (
                     <button type="button" className="gj-ghost" onClick={resetFilters}>
-                      Reset Filter
+                      Atur Ulang
                     </button>
                   ) : null}
                 </div>

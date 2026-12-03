@@ -92,10 +92,10 @@ export function ArticleReaderPage({ uuid, dark, onToggleDark, onNavigate }: Arti
           ) : error || !article ? (
             <StackedEmptyState
               icon="layers"
-              badge="Artikel Tidak Tersedia"
-              title="Gagal Membuka Artikel"
-              description={error || "Artikel tidak ditemukan."}
-              stackTag="404"
+              badge="Tidak Tersedia"
+              title="Artikel Belum Dapat Dimuat"
+              description={error || "Halaman artikel ini mungkin sudah dipindahkan atau tautannya tidak lagi aktif."}
+              stackTag="Artikel"
               action={
                 <div className="gj-empty-actions">
                   <button type="button" className="gj-btn" onClick={reload}>

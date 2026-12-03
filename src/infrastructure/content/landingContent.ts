@@ -64,7 +64,7 @@ export const DECK1_ASSETS = [
     kind: "cutout" as const,
     theme: "sky" as const,
     badge: "Qursus",
-    sub: "Belajar Ngaji dari Pemula - Mahir",
+    sub: "Belajar Ngaji Pemula 1 – Mahir 2",
     inkPill: false,
     darkText: false,
     float: false,
@@ -75,7 +75,7 @@ export const DECK1_ASSETS = [
     theme: "mint" as const,
     badge: "QR CONTENT",
     title: "QR Content",
-    sub: "Scan Video & Materi Ngaji",
+    sub: "Pindai Video & Materi Ngaji",
     icon: "icons/qr.webp",
   },
   {
@@ -93,7 +93,7 @@ export const DECK1_ASSETS = [
     theme: "dark" as const,
     badge: "VR MANASIK",
     title: "VR Haji Umrah",
-    sub: "Simulasi Tawaf & Sa'i 3D",
+    sub: "Simulasi Tawaf & Sa’i 3D",
     icon: "icons/vr.webp",
   },
   {
@@ -101,7 +101,7 @@ export const DECK1_ASSETS = [
     badge: "QU-LIB",
     title: "Qu-Lib",
     sub: "300+ buku & referensi Islami",
-    chips: ["Tafsir & Sirah", "Quran Library"],
+    chips: ["Tafsir & Sirah", "Gratis di Aplikasi"],
     icon: "icons/sirah.webp",
   },
   {
@@ -334,7 +334,7 @@ export const DOODLES = [
 
 export const GONGAJI_BALL_ICONS: readonly BallIconItem[] = [
   { kind: "mark", label: "Gongaji App" },
-  { kind: "img", path: "icons/tafsir.webp", label: "Tafsir Al-Qur'an" },
+  { kind: "img", path: "icons/tafsir.webp", label: "Tafsir Al-Qur’an" },
   { kind: "img", path: "icons/dzikir.webp", label: "Dzikir Harian" },
   { kind: "img", path: "icons/jadwal-sholat.webp", label: "Jadwal Shalat" },
   { kind: "img", path: "icons/arah-kiblat.webp", label: "Arah Kiblat" },

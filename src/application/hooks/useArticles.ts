@@ -75,7 +75,7 @@ export function useArticleDirectory(initialCategory = "Semua") {
       })
       .catch((err: unknown) => {
         if (err instanceof DOMException && err.name === "AbortError") return
-        setError("Sebagian artikel gagal dimuat dari server.")
+        setError("Sebagian artikel terbaru belum berhasil dimuat. Anda tetap dapat membaca artikel pilihan di bawah.")
         setLoading(false)
       })
     return () => ctrl.abort()
@@ -171,7 +171,7 @@ export function useArticleDetail(uuid: string) {
       })
       .catch((err: unknown) => {
         if (err instanceof DOMException && err.name === "AbortError") return
-        setError("Artikel tidak dapat dimuat. Silakan coba lagi atau pilih artikel lainnya.")
+        setError("Maaf, artikel ini sedang tidak dapat dimuat. Silakan muat ulang atau pilih bacaan lainnya.")
         setLoading(false)
       })
 

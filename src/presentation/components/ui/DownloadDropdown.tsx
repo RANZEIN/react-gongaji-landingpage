@@ -143,7 +143,7 @@ export function DownloadDropdown({
           className={`gj-dl-menu is-${align} is-${placement}`}
           onKeyDown={onMenuKeyDown}
         >
-          <div className="gj-dl-head">Pilih Platform</div>
+          <div className="gj-dl-head">Unduh di Platform</div>
           {DOWNLOAD_OPTIONS.map((opt, idx) => (
             <a
               key={opt.id}

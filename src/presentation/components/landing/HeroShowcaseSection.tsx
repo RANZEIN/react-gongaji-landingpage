@@ -28,8 +28,8 @@ export function HeroShowcaseSection({
     <section
       ref={s1Ref}
       id="top"
-      className="gj-stage"
-      style={{ height: `calc(${height} * 3.4)` }}
+      className="gj-stage gj-stage-s1"
+      style={{ ["--gj-vh" as string]: height } as CSSProperties}
       aria-label="Pembuka Gongaji"
     >
       <div ref={pin1Ref} className="gj-pin" style={{ height }}>

@@ -40,6 +40,7 @@ export function ArticleCard({
           width={400}
           height={250}
           loading="lazy"
+          decoding="async"
           onError={(e) => {
             if (!e.currentTarget.dataset.fb) {
               e.currentTarget.dataset.fb = "1"

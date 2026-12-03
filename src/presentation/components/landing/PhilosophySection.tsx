@@ -27,7 +27,12 @@ export function PhilosophySection({
   deck2Refs,
 }: PhilosophySectionProps) {
   return (
-    <section ref={s2Ref} className="gj-stage" style={{ height: `calc(${height} * 3.8)` }} aria-label="Filosofi Gongaji">
+    <section
+      ref={s2Ref}
+      className="gj-stage gj-stage-s2"
+      style={{ ["--gj-vh" as string]: height } as CSSProperties}
+      aria-label="Filosofi Gongaji"
+    >
       <div ref={pin2Ref} className="gj-pin" style={{ height }}>
         <div ref={whetherRef} className="gj-whether">
           <p className="gj-ink-text">

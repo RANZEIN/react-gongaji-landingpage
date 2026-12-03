@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState, type RefObject } from "react"
+import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react"
 import { GATEWAY_SLIDES } from "@/infrastructure/content/landingContent"
 import { StackedEmptyState } from "@/presentation/components/ui/EmptyState"
 import { ICON, Svg } from "@/presentation/components/ui/Icon"
@@ -69,7 +69,7 @@ export function GatewayBannerSection({
     <section
       ref={gateRef}
       className="gj-sec gj-gate gj-gate-stage"
-      style={{ height: `calc(${height} * 2.8)` }}
+      style={{ ["--gj-vh" as string]: height } as CSSProperties}
       aria-label="Sorotan Ekosistem"
     >
       <div ref={gatePinRef} className="gj-pin gj-gate-pin" style={{ height }}>
@@ -106,7 +106,6 @@ export function GatewayBannerSection({
                           : item.video,
                       )}
                       poster={item.path ? asset(item.path) : undefined}
-                      autoPlay={i === 0}
                       loop
                       muted
                       playsInline

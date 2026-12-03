@@ -55,7 +55,7 @@ export function PhoneMockup({ src, alt, tone = "gongaji", badge, meta }: PhoneMo
       ) : null}
 
       <IPhoneFrame className="gj-bphone-device" croppedBottom>
-        <img src={src} alt={alt} width={471} height={1024} loading="lazy" draggable={false} />
+        <img src={src} alt={alt} width={471} height={1024} loading="lazy" decoding="async" draggable={false} />
       </IPhoneFrame>
     </div>
   )

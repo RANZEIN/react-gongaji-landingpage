@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState, type MutableRefObject, type RefObject } from "react"
+import { useEffect, useRef, useState, type CSSProperties, type MutableRefObject, type RefObject } from "react"
 import { QURSUS_FEATURED_MENTOR, WALL_ASSETS } from "@/infrastructure/content/landingContent"
 import { ICON, Svg } from "@/presentation/components/ui/Icon"
 
@@ -55,8 +55,8 @@ export function QursusSection({
     <section
       ref={s3Ref}
       id="qursus"
-      className="gj-stage"
-      style={{ height: `calc(${height} * 3)` }}
+      className="gj-stage gj-stage-s3"
+      style={{ ["--gj-vh" as string]: height } as CSSProperties}
       aria-label="Qursus by Gongaji"
     >
       <div ref={pin3Ref} className="gj-pin" style={{ height }}>
@@ -95,7 +95,6 @@ export function QursusSection({
             ref={videoRef}
             src={asset(QURSUS_FEATURED_MENTOR.video)}
             poster={asset(QURSUS_FEATURED_MENTOR.avatar)}
-            autoPlay
             loop
             muted
             playsInline

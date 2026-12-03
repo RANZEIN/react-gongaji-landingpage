@@ -101,7 +101,7 @@ export const DECK1_ASSETS = [
     badge: "QU-LIB",
     title: "Qu-Lib",
     sub: "300+ buku & referensi Islami",
-    chips: ["Tafsir & Sirah", "Gratis di App"],
+    chips: ["Tafsir & Sirah", "Quran Library"],
     icon: "icons/sirah.webp",
   },
   {

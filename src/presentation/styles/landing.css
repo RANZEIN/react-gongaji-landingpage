@@ -2250,7 +2250,6 @@
   border-radius: 12px;
   overflow: hidden;
   opacity: 0;
-  will-change: transform;
 }
 
 .gj-wall img {
@@ -2764,7 +2763,6 @@
   display: grid;
   place-items: center;
   transform: translate3d(-100px, -200px, 0);
-  will-change: transform;
   box-shadow: 0 6px 12px -8px rgba(0, 0, 0, 0.4);
   cursor: grab;
   touch-action: none;
@@ -3250,6 +3248,33 @@
 
   .gj-dq-banner-wrap .gj-es-topics {
     display: none;
+  }
+
+  /* Keep every mobile animation smooth without multi-pass GPU blur/drop-shadow overhead */
+  .gj-w {
+    filter: none;
+    transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
+  }
+
+  .gj-in .gj-w {
+    filter: none;
+  }
+
+  .gj-s1-sunburst img,
+  .gj-s1-rose img,
+  .gj-s1-sky img,
+  .gj-s1-bigico,
+  .gj-ball svg {
+    filter: none;
+  }
+
+  .gj-s1-pill,
+  .gj-bphone-pill,
+  .gj-bphone-meta,
+  .gj-gate-dots,
+  .gj-watch.is-empty {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 }
 

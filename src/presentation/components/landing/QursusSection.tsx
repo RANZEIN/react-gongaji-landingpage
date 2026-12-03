@@ -28,10 +28,28 @@ export function QursusSection({
 
   useEffect(() => {
     const vid = videoRef.current
+    const container = s3Ref.current
     if (!vid) return
     vid.muted = true
-    vid.play().catch(() => { })
-  }, [])
+
+    if (!container || typeof IntersectionObserver === "undefined") {
+      vid.play().catch(() => { })
+      return
+    }
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          vid.play().catch(() => { })
+        } else {
+          vid.pause()
+        }
+      },
+      { rootMargin: "260px 0px", threshold: 0 },
+    )
+    io.observe(container)
+    return () => io.disconnect()
+  }, [s3Ref])
 
   return (
     <section

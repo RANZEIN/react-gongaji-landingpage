@@ -26,18 +26,34 @@ export function GatewayBannerSection({
   onSelectSlide,
 }: GatewayBannerSectionProps) {
   const [watchVideo, setWatchVideo] = useState(true)
+  const [inView, setInView] = useState(true)
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([])
   const activeSlide = GATEWAY_SLIDES[slide] ?? GATEWAY_SLIDES[0]
   const isEmptySlide = !activeSlide.video && !activeSlide.path
 
+  // Only decode the active slide video while the banner is near the viewport
   useEffect(() => {
-    if (!watchVideo) return
-    videoRefs.current.forEach((vid) => {
+    const el = gateRef.current
+    if (!el || typeof IntersectionObserver === "undefined") return
+    const io = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: "240px 0px", threshold: 0 },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [gateRef])
+
+  useEffect(() => {
+    videoRefs.current.forEach((vid, i) => {
       if (!vid) return
-      vid.muted = true
-      vid.play().catch(() => { })
+      if (watchVideo && inView && i === slide) {
+        vid.muted = true
+        vid.play().catch(() => { })
+      } else {
+        vid.pause()
+      }
     })
-  }, [watchVideo])
+  }, [watchVideo, inView, slide])
 
   return (
     <section

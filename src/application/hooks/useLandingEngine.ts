@@ -184,204 +184,298 @@ export function useLandingEngine() {
 
     const flag = (el: HTMLElement | null, cls: string, on: boolean) => el && el.classList.toggle(cls, on)
 
+    const wordSpans = Array.from(refs.pin2.current?.querySelectorAll(".gj-sw") ?? []) as HTMLElement[]
+    let heroFoot: HTMLElement | null = null
+    let limeHalfWidth = 1
+    let stage2FolderW = 0
+    let stage3WallTw = 0
+    let stage3WallTh = 0
+    let forceSync = true
+    let prevP1 = -1
+    let prevP2 = -1
+    let prevP3 = -1
+    let prevBandPr = -1
+    let prevSolid = false
+
+    // Pre-measure and write layout-sizing attributes only on mount/resize so scroll frames stay transform/opacity only
+    const syncLayoutMetrics = () => {
+      const w = root.clientWidth
+      const ht = refs.heroText.current
+      const pn1 = refs.pin1.current
+      if (ht && pn1) {
+        heroFoot = ht.querySelector(".gj-hero-foot") as HTMLElement | null
+        if (heroFoot) {
+          const h1 = pn1.clientHeight
+          const f = fanPose(0, DECK, w, h1)
+          heroFoot.style.top = (fanPose(3, DECK, w, h1).y + 141 * f.s + 26 - ht.offsetTop).toFixed(1) + "px"
+        }
+      }
+
+      const fd = refs.folder.current
+      const pn2 = refs.pin2.current
+      if (fd && pn2) {
+        const f = folderBox(w, pn2.clientHeight)
+        stage2FolderW = f.w
+        fd.style.left = f.x.toFixed(1) + "px"
+        fd.style.top = f.y.toFixed(1) + "px"
+        fd.style.width = f.w.toFixed(1) + "px"
+        fd.style.height = (f.head + 2 * f.cell + f.gap + f.pad).toFixed(1) + "px"
+      }
+
+      const pn3 = refs.pin3.current
+      if (pn3) {
+        const h3 = pn3.clientHeight
+        const u3 = unitWH(w, h3)
+        stage3WallTw = w < 768 ? w * 0.27 : 195 * u3
+        stage3WallTh = stage3WallTw * (210 / 195)
+        refs.wall.current.forEach((el, k) => {
+          if (!el) return
+          const wp = wallPose(k, w, h3)
+          if (wp.hidden) {
+            el.style.opacity = "0"
+            return
+          }
+          el.style.width = stage3WallTw.toFixed(1) + "px"
+          el.style.height = stage3WallTh.toFixed(1) + "px"
+        })
+      }
+
+      const tr = refs.limeTrack.current
+      if (tr) limeHalfWidth = tr.scrollWidth / 2 || 1
+      forceSync = true
+    }
+
+    syncLayoutMetrics()
+
     const frame = (now: number) => {
       raf = 0
       const dt = Math.min(0.05, (now - lastT) / 1000)
       lastT = now
       const t = reduced ? 99 : (now - t0) / 1000
-      const w = root.clientWidth
+      const vh = window.innerHeight
+      const scrollY = window.scrollY
       let again = false
-      flag(refs.navRef.current, "gj-solid", root.getBoundingClientRect().top < -40)
 
-      // Stage 1: hero fan -> stack -> ecosystem staircase
+      // 1. Batch all DOM geometry reads up front to avoid forced synchronous reflows
+      const w = root.clientWidth
+      const rootTop = root.getBoundingClientRect().top
+
       const st1 = refs.s1.current
       const pn1 = refs.pin1.current
-      if (st1 && pn1) {
-        const h = pn1.clientHeight
-        const r = st1.getBoundingClientRect()
-        const p = stageProgress(r.top, st1.offsetHeight, h)
-        const fanIn = easeInOut(seg(t, 1.35, 2.35))
-        const k1 = easeInOut(seg(p, 0.06, 0.28))
-        const fanAmt = fanIn * (1 - k1)
-        const cy = lerp(h * (w < 768 ? 0.6 : 0.65), h * 0.8, easeInOut(seg(p, 0.1, 0.34)))
-        const m2 = easeInOut(seg(p, 0.34, 0.46))
-        const s0 = stairPose(0, w, h)
-        const cx = lerp(w / 2, s0.x, m2)
-        const cyy = lerp(cy, s0.y, m2)
-        const rise = easeOut(seg(t, 0.35, 1.25))
-        for (let i = 0; i < DECK; i++) {
-          let pose = mixPose(stackPose(i, DECK, cx, cyy, w, h), fanPose(i, DECK, w, h), fanAmt)
-          const ti = easeInOut(seg(p, 0.44 + i * 0.02, 0.62 + i * 0.02))
-          if (ti > 0) pose = mixPose(pose, stairPose(i, w, h), ti)
-          if (i === DECK - 1 && t < 1.6) {
-            pose = {
-              ...pose,
-              y: lerp(h + 260, pose.y, rise),
-              r: lerp(-32, pose.r, easeInOut(seg(t, 0.6, 1.6))),
-              ry: lerp(0, pose.ry, rise),
-            }
-          } else if (i < DECK - 1) {
-            pose.o = seg(t, 0.95, 1.15)
-          }
-          setPose(refs.deck.current[i], pose, 260, 282)
-        }
-        const ht = refs.heroText.current
-        if (ht) {
-          const foot = ht.querySelector(".gj-hero-foot") as HTMLElement | null
-          if (foot) {
-            const f = fanPose(0, DECK, w, h)
-            foot.style.top = (fanPose(3, DECK, w, h).y + 141 * f.s + 26 - ht.offsetTop).toFixed(1) + "px"
-            foot.style.opacity = (1 - seg(p, 0.03, 0.12)).toFixed(3)
-          }
-          const a = easeInOut(seg(p, 0.04, 0.3))
-          ht.style.transform = `translate3d(0,${(-a * h * 0.42).toFixed(1)}px,0)`
-          ht.style.opacity = (1 - seg(p, 0.2, 0.34)).toFixed(3)
-          ht.style.visibility = p > 0.36 ? "hidden" : "visible"
-        }
-        flag(pn1, "gj-tags1", t > 2.3 && p < 0.2)
-        flag(pn1, "gj-tags2", p > 0.68)
-        flag(refs.showText.current, "gj-in", p > 0.4)
-        if (t < 2.6) again = true
-      }
+      const r1 = st1 ? st1.getBoundingClientRect() : null
+      const h1 = pn1 ? pn1.clientHeight : 0
+      const oh1 = st1 ? st1.offsetHeight : 0
 
-      // Gateway horizontal video showcase (pure native scroll progression, snaps per full slide)
       const gt = refs.gate.current
       const gpn = refs.gatePin.current
       const gtr = refs.gateTrack.current
-      if (gt && gpn && gtr) {
-        const gh = gpn.clientHeight
-        const gr = gt.getBoundingClientRect()
-        const gp = stageProgress(gr.top, gt.offsetHeight, gh)
+      const rg = gt ? gt.getBoundingClientRect() : null
+      const hg = gpn ? gpn.clientHeight : 0
+      const ohg = gt ? gt.offsetHeight : 0
+
+      const st2 = refs.s2.current
+      const pn2 = refs.pin2.current
+      const r2 = st2 ? st2.getBoundingClientRect() : null
+      const h2 = pn2 ? pn2.clientHeight : 0
+      const oh2 = st2 ? st2.offsetHeight : 0
+
+      const st3 = refs.s3.current
+      const pn3 = refs.pin3.current
+      const r3 = st3 ? st3.getBoundingClientRect() : null
+      const h3 = pn3 ? pn3.clientHeight : 0
+      const oh3 = st3 ? st3.offsetHeight : 0
+
+      const bd = refs.bands.current
+      const rb = bd ? bd.getBoundingClientRect() : null
+
+      const lm = refs.limeRef.current
+      const rl = lm ? lm.getBoundingClientRect() : null
+
+      // 2. Apply batched writes only for visible stages or settled boundaries
+      const solid = rootTop < -40
+      if (solid !== prevSolid || forceSync) {
+        prevSolid = solid
+        flag(refs.navRef.current, "gj-solid", solid)
+      }
+
+      // Stage 1: hero fan -> stack -> ecosystem staircase
+      if (st1 && pn1 && r1) {
+        const near1 = r1.bottom >= -140 && r1.top <= vh + 140
+        const p = r1.bottom < 0 ? 1 : r1.top > vh ? 0 : stageProgress(r1.top, oh1, h1)
+        const introActive = t < 2.6 && r1.bottom >= -140
+        if (near1 || introActive || Math.abs(p - prevP1) > 0.0005 || forceSync) {
+          prevP1 = p
+          const fanIn = easeInOut(seg(t, 1.35, 2.35))
+          const k1 = easeInOut(seg(p, 0.06, 0.28))
+          const fanAmt = fanIn * (1 - k1)
+          const cy = lerp(h1 * (w < 768 ? 0.6 : 0.65), h1 * 0.8, easeInOut(seg(p, 0.1, 0.34)))
+          const m2 = easeInOut(seg(p, 0.34, 0.46))
+          const s0 = stairPose(0, w, h1)
+          const cx = lerp(w / 2, s0.x, m2)
+          const cyy = lerp(cy, s0.y, m2)
+          const rise = easeOut(seg(t, 0.35, 1.25))
+          for (let i = 0; i < DECK; i++) {
+            let pose = mixPose(stackPose(i, DECK, cx, cyy, w, h1), fanPose(i, DECK, w, h1), fanAmt)
+            const ti = easeInOut(seg(p, 0.44 + i * 0.02, 0.62 + i * 0.02))
+            if (ti > 0) pose = mixPose(pose, stairPose(i, w, h1), ti)
+            if (i === DECK - 1 && t < 1.6) {
+              pose = {
+                ...pose,
+                y: lerp(h1 + 260, pose.y, rise),
+                r: lerp(-32, pose.r, easeInOut(seg(t, 0.6, 1.6))),
+                ry: lerp(0, pose.ry, rise),
+              }
+            } else if (i < DECK - 1) {
+              pose.o = seg(t, 0.95, 1.15)
+            }
+            setPose(refs.deck.current[i], pose, 260, 282)
+          }
+          const ht = refs.heroText.current
+          if (ht) {
+            if (heroFoot) {
+              heroFoot.style.opacity = (1 - seg(p, 0.03, 0.12)).toFixed(3)
+            }
+            const a = easeInOut(seg(p, 0.04, 0.3))
+            ht.style.transform = `translate3d(0,${(-a * h1 * 0.42).toFixed(1)}px,0)`
+            ht.style.opacity = (1 - seg(p, 0.2, 0.34)).toFixed(3)
+            ht.style.visibility = p > 0.36 ? "hidden" : "visible"
+          }
+          flag(pn1, "gj-tags1", t > 2.3 && p < 0.2)
+          flag(pn1, "gj-tags2", p > 0.68)
+          flag(refs.showText.current, "gj-in", p > 0.4)
+        }
+        if (introActive) again = true
+      }
+
+      // Gateway horizontal video showcase (pure native scroll progression, snaps per full slide)
+      if (gt && gpn && gtr && rg) {
+        const gp = rg.bottom < 0 ? 1 : rg.top > vh ? 0 : stageProgress(rg.top, ohg, hg)
         const nextIdx = gp < 0.34 ? 0 : gp < 0.68 ? 1 : 2
-        gtr.style.transform = `translate3d(${(-nextIdx * 100).toFixed(0)}%,0,0)`
-        if (nextIdx !== lastGateSlide) {
-          lastGateSlide = nextIdx
-          setGateSlide(nextIdx)
+        if (nextIdx !== lastGateSlide || forceSync) {
+          gtr.style.transform = `translate3d(${(-nextIdx * 100).toFixed(0)}%,0,0)`
+          if (nextIdx !== lastGateSlide) {
+            lastGateSlide = nextIdx
+            setGateSlide(nextIdx)
+          }
         }
       }
 
       // Stage 2: inked paragraph + riffling deck -> staircase -> folder
-      const st2 = refs.s2.current
-      const pn2 = refs.pin2.current
-      if (st2 && pn2) {
-        const h = pn2.clientHeight
-        const r = st2.getBoundingClientRect()
-        const p = stageProgress(r.top, st2.offsetHeight, h)
-        const q = seg(p, 0, 0.32)
-        const u = unitWH(w, h)
-        const cx = w < 768 ? w * 0.5 : w * 0.52
-        const cy = w < 768 ? h * 0.3 : h * 0.33
-        for (let j = 0; j < DECK2; j++) {
-          const d = j - (DECK2 - 1) / 2
-          const lift = Math.max(0, Math.sin(clamp(q * 6 - (DECK2 - 1 - j) * 0.7, 0, 1) * Math.PI))
-          let pose: Pose = {
-            x: cx + d * 7 * u + lift * 40 * u * (j % 2 ? 1 : -1),
-            y: cy - d * 3 * u - lift * 70 * u,
-            s: (w < 768 ? 0.62 : 1.05) * u,
-            r: d * 5 + Math.sin(q * 7 + j) * 5 + lift * 12,
-            ry: -6,
-            o: j === 1 ? 0 : 1,
+      if (st2 && pn2 && r2) {
+        const p = r2.bottom < 0 ? 1 : r2.top > vh ? 0 : stageProgress(r2.top, oh2, h2)
+        if (Math.abs(p - prevP2) > 0.0005 || forceSync) {
+          const prevQ = seg(prevP2 < 0 ? 0 : prevP2, 0, 0.32)
+          prevP2 = p
+          const q = seg(p, 0, 0.32)
+          const u = unitWH(w, h2)
+          const cx = w < 768 ? w * 0.5 : w * 0.52
+          const cy = w < 768 ? h2 * 0.3 : h2 * 0.33
+          for (let j = 0; j < DECK2; j++) {
+            const d = j - (DECK2 - 1) / 2
+            const lift = Math.max(0, Math.sin(clamp(q * 6 - (DECK2 - 1 - j) * 0.7, 0, 1) * Math.PI))
+            let pose: Pose = {
+              x: cx + d * 7 * u + lift * 40 * u * (j % 2 ? 1 : -1),
+              y: cy - d * 3 * u - lift * 70 * u,
+              s: (w < 768 ? 0.62 : 1.05) * u,
+              r: d * 5 + Math.sin(q * 7 + j) * 5 + lift * 12,
+              ry: -6,
+              o: j === 1 ? 0 : 1,
+            }
+            const tj = easeInOut(seg(p, 0.34 + j * 0.015, 0.52 + j * 0.015))
+            if (tj > 0) pose = mixPose(pose, stair2Pose(j, w, h2), tj)
+            if (j === 1) pose.o = seg(p, 0.36, 0.46) * (1 - seg(p, 0.58, 0.66))
+            const order = Math.max(0, FOLDER_SLOT[j])
+            const fj = easeInOut(seg(p, 0.6 + order * 0.015, 0.78 + order * 0.015))
+            if (fj > 0 && j !== 1) pose = mixPose(pose, folderPose(j, w, h2), fj)
+            setPose(refs.deck2.current[j], pose, 230, j === 1 ? 280 : 230)
           }
-          const tj = easeInOut(seg(p, 0.34 + j * 0.015, 0.52 + j * 0.015))
-          if (tj > 0) pose = mixPose(pose, stair2Pose(j, w, h), tj)
-          if (j === 1) pose.o = seg(p, 0.36, 0.46) * (1 - seg(p, 0.58, 0.66))
-          const order = Math.max(0, FOLDER_SLOT[j])
-          const fj = easeInOut(seg(p, 0.6 + order * 0.015, 0.78 + order * 0.015))
-          if (fj > 0 && j !== 1) pose = mixPose(pose, folderPose(j, w, h), fj)
-          setPose(refs.deck2.current[j], pose, 230, j === 1 ? 280 : 230)
+          if (q !== prevQ || forceSync) {
+            for (let i = 0; i < wordSpans.length; i++) {
+              wordSpans[i].style.opacity = inkAt(reduced ? 1 : q, i, wordSpans.length).toFixed(3)
+            }
+          }
+          const wt = refs.whether.current
+          if (wt) {
+            const a = seg(p, 0.3, 0.4)
+            wt.style.opacity = (1 - a).toFixed(3)
+            wt.style.transform = `translate3d(0,${(-a * 60).toFixed(1)}px,0)`
+            wt.style.visibility = p > 0.42 ? "hidden" : "visible"
+          }
+          const fd = refs.folder.current
+          if (fd && stage2FolderW > 0) {
+            const a = easeOut(seg(p, 0.6, 0.74))
+            fd.style.opacity = a.toFixed(3)
+            fd.style.transform = `translate3d(0,${((1 - a) * 40).toFixed(1)}px,0)`
+          }
+          flag(refs.vision.current, "gj-in", p > 0.66)
+          flag(pn2, "gj-doodled", p > 0.7)
         }
-        const words = pn2.querySelectorAll(".gj-sw")
-        words.forEach((el, i) => {
-          ; (el as HTMLElement).style.opacity = inkAt(reduced ? 1 : q, i, words.length).toFixed(3)
-        })
-        const wt = refs.whether.current
-        if (wt) {
-          const a = seg(p, 0.3, 0.4)
-          wt.style.opacity = (1 - a).toFixed(3)
-          wt.style.transform = `translate3d(0,${(-a * 60).toFixed(1)}px,0)`
-          wt.style.visibility = p > 0.42 ? "hidden" : "visible"
-        }
-        const fd = refs.folder.current
-        if (fd) {
-          const f = folderBox(w, h)
-          const a = easeOut(seg(p, 0.6, 0.74))
-          fd.style.left = f.x.toFixed(1) + "px"
-          fd.style.top = f.y.toFixed(1) + "px"
-          fd.style.width = f.w.toFixed(1) + "px"
-          fd.style.height = (f.head + 2 * f.cell + f.gap + f.pad).toFixed(1) + "px"
-          fd.style.opacity = a.toFixed(3)
-          fd.style.transform = `translate3d(0,${((1 - a) * 40).toFixed(1)}px,0)`
-        }
-        flag(refs.vision.current, "gj-in", p > 0.66)
-        flag(pn2, "gj-doodled", p > 0.7)
       }
 
       // Stage 3: banner shrinks into center of mentor & learner wall
-      const st3 = refs.s3.current
-      const pn3 = refs.pin3.current
-      if (st3 && pn3) {
-        const h = pn3.clientHeight
-        const r = st3.getBoundingClientRect()
-        const p = stageProgress(r.top, st3.offsetHeight, h)
-        const b = bannerRect(p, w, h)
-        const bn = refs.banner.current
-        if (bn) {
-          bn.style.left = b.x.toFixed(1) + "px"
-          bn.style.top = b.y.toFixed(1) + "px"
-          bn.style.width = b.w.toFixed(1) + "px"
-          bn.style.height = b.h.toFixed(1) + "px"
-          bn.style.borderRadius = b.rad.toFixed(1) + "px"
-        }
-        flag(pn3, "gj-card-on", p > 0.52)
-        const ar = refs.appRow.current
-        if (ar) {
-          ar.style.transform = `translate3d(-50%,${(-seg(p, 0, 0.4) * h * 0.4).toFixed(1)}px,0)`
-          ar.style.opacity = (1 - seg(p, 0.12, 0.32)).toFixed(3)
-        }
-        const u = unitWH(w, h)
-        const tw = w < 768 ? w * 0.27 : 195 * u
-        const th = tw * (210 / 195)
-        refs.wall.current.forEach((el, k) => {
-          if (!el) return
-          const wp = wallPose(k, w, h)
-          if (wp.hidden) {
-            el.style.opacity = "0"
-            return
+      if (st3 && pn3 && r3) {
+        const p = r3.bottom < 0 ? 1 : r3.top > vh ? 0 : stageProgress(r3.top, oh3, h3)
+        if (Math.abs(p - prevP3) > 0.0005 || forceSync) {
+          const prevBannerPhase = prevP3 < 0.52
+          prevP3 = p
+          const bn = refs.banner.current
+          if (bn && (p < 0.52 || prevBannerPhase || forceSync)) {
+            const b = bannerRect(p, w, h3)
+            bn.style.left = b.x.toFixed(1) + "px"
+            bn.style.top = b.y.toFixed(1) + "px"
+            bn.style.width = b.w.toFixed(1) + "px"
+            bn.style.height = b.h.toFixed(1) + "px"
+            bn.style.borderRadius = b.rad.toFixed(1) + "px"
           }
-          const a = easeOut(seg(p, 0.35 + (k % 5) * 0.03, 0.55 + (k % 5) * 0.03))
-          const dx = (wp.x - w / 2) * (1 - a) * 0.5
-          const dy = (wp.y - h * 0.53) * (1 - a) * 0.5
-          el.style.width = tw.toFixed(1) + "px"
-          el.style.height = th.toFixed(1) + "px"
-          el.style.transform = `translate3d(${(wp.x - tw / 2 + dx).toFixed(1)}px,${(wp.y - th / 2 + dy).toFixed(1)}px,0) scale(${(0.7 + 0.3 * a).toFixed(3)})`
-          el.style.opacity = a.toFixed(3)
-        })
+          flag(pn3, "gj-card-on", p > 0.52)
+          const ar = refs.appRow.current
+          if (ar) {
+            ar.style.transform = `translate3d(-50%,${(-seg(p, 0, 0.4) * h3 * 0.4).toFixed(1)}px,0)`
+            ar.style.opacity = (1 - seg(p, 0.12, 0.32)).toFixed(3)
+          }
+          const tw = stage3WallTw
+          const th = stage3WallTh
+          refs.wall.current.forEach((el, k) => {
+            if (!el) return
+            const wp = wallPose(k, w, h3)
+            if (wp.hidden) {
+              el.style.opacity = "0"
+              return
+            }
+            const a = easeOut(seg(p, 0.35 + (k % 5) * 0.03, 0.55 + (k % 5) * 0.03))
+            const dx = (wp.x - w / 2) * (1 - a) * 0.5
+            const dy = (wp.y - h3 * 0.53) * (1 - a) * 0.5
+            el.style.transform = `translate3d(${(wp.x - tw / 2 + dx).toFixed(1)}px,${(wp.y - th / 2 + dy).toFixed(1)}px,0) scale(${(0.7 + 0.3 * a).toFixed(3)})`
+            el.style.opacity = a.toFixed(3)
+          })
+        }
       }
 
       // Feature bands drift apart with scroll
-      const bd = refs.bands.current
-      if (bd) {
-        const r = bd.getBoundingClientRect()
-        const vh = window.innerHeight
-        const pr = clamp((vh - r.top) / (vh + r.height))
-        const u = unit(w)
-        if (refs.bandA.current) refs.bandA.current.style.transform = `translate3d(${(40 * u - pr * 420 * u).toFixed(1)}px,0,0)`
-        if (refs.bandB.current) refs.bandB.current.style.transform = `translate3d(${(-380 * u + pr * 420 * u).toFixed(1)}px,0,0)`
+      if (bd && rb) {
+        const pr = rb.bottom < 0 ? 1 : rb.top > vh ? 0 : clamp((vh - rb.top) / (vh + rb.height))
+        if (Math.abs(pr - prevBandPr) > 0.0005 || forceSync) {
+          prevBandPr = pr
+          const u = unit(w)
+          if (refs.bandA.current) refs.bandA.current.style.transform = `translate3d(${(40 * u - pr * 420 * u).toFixed(1)}px,0,0)`
+          if (refs.bandB.current) refs.bandB.current.style.transform = `translate3d(${(-380 * u + pr * 420 * u).toFixed(1)}px,0,0)`
+        }
       }
 
       // Lime marquee & hoop simulation
-      const lm = refs.limeRef.current
-      if (lm) {
-        const r = lm.getBoundingClientRect()
-        const vh = window.innerHeight
+      let shouldDrawPile = false
+      if (lm && rl) {
+        const limeNear = rl.bottom >= -80 && rl.top <= vh + 80
         const tr = refs.limeTrack.current
-        if (tr) {
-          const half = tr.scrollWidth / 2 || 1
-          const x = (((window.scrollY * 0.6 + (reduced ? 0 : t * 40)) % half) + half) % half
+        if (tr && (limeNear || forceSync)) {
+          const x = (((scrollY * 0.6 + (reduced ? 0 : t * 40)) % limeHalfWidth) + limeHalfWidth) % limeHalfWidth
           tr.style.transform = `translate3d(${(-x).toFixed(1)}px,0,0)`
-          if (!reduced && r.bottom > 0 && r.top < vh) again = true
+          if (!reduced && rl.bottom > 0 && rl.top < vh) again = true
         }
-        if (r.top < vh * 0.7 && r.bottom > 0) startPile()
+        if (rl.top < vh * 0.7 && rl.bottom > 0 && !sim.started) {
+          startPile()
+          shouldDrawPile = true
+        }
       }
       if (sim.on) {
         const sub = 4
@@ -391,11 +485,13 @@ export function useLandingEngine() {
           setHoopScore((s) => s + deltaScore)
           setSwishTick((ticks) => ticks + 1)
         }
+        shouldDrawPile = true
         if (settled(sim.bs) && sim.bs.every((b) => b.y > 0)) sim.on = false
         else again = true
       }
-      if (sim.started) drawPile()
+      if (sim.started && shouldDrawPile) drawPile()
 
+      forceSync = false
       if (again) raf = requestAnimationFrame(frame)
     }
 
@@ -531,6 +627,7 @@ export function useLandingEngine() {
     root.querySelectorAll("[data-rv]").forEach((el) => io.observe(el))
 
     const onResize = () => {
+      syncLayoutMetrics()
       if (refs.pile.current && sim.started) {
         sim.W = refs.pile.current.clientWidth
         sim.H = refs.pile.current.clientHeight

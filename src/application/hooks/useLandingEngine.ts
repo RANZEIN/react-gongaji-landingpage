@@ -8,17 +8,19 @@ import {
   easeInOut,
   easeOut,
   fanPose,
+  fanPoseInto,
   FOLDER_SLOT,
   folderBox,
-  folderPose,
+  folderPoseInto,
   inkAt,
   lerp,
-  mixPose,
+  mixPoseInto,
   seg,
-  stackPose,
+  stackPoseInto,
   stageProgress,
-  stair2Pose,
+  stair2PoseInto,
   stairPose,
+  stairPoseInto,
   unit,
   unitWH,
   wallPose,
@@ -185,9 +187,17 @@ export function useLandingEngine() {
 
     const deckOp1 = new Array(DECK).fill(-1)
     const deckOp2 = new Array(DECK2).fill(-1)
+    const deckT1 = new Array<string>(DECK).fill("")
+    const deckT2 = new Array<string>(DECK2).fill("")
+    const poseA: Pose = { x: 0, y: 0, s: 1, r: 0, ry: 0, o: 1 }
+    const poseB: Pose = { x: 0, y: 0, s: 1, r: 0, ry: 0, o: 1 }
+    const poseC: Pose = { x: 0, y: 0, s: 1, r: 0, ry: 0, o: 1 }
+    const poseCur: Pose = { x: 0, y: 0, s: 1, r: 0, ry: 0, o: 1 }
+
     const setPose = (
       el: HTMLElement | null,
-      cache: number[],
+      opCache: number[],
+      tCache: string[],
       idx: number,
       p: Pose,
       bw: number,
@@ -195,581 +205,694 @@ export function useLandingEngine() {
       simple2d: boolean,
     ) => {
       if (!el) return
-      const vis = p.o > 0.002
-      if (vis) {
-        el.style.transform = simple2d
-          ? `translate3d(${(p.x - bw / 2).toFixed(1)}px,${(p.y - bh / 2).toFixed(1)}px,0) rotate(${p.r.toFixed(2)}deg) scale(${p.s.toFixed(4)})`
-          : `translate3d(${(p.x - bw / 2).toFixed(1)}px,${(p.y - bh / 2).toFixed(1)}px,0) perspective(1400px) rotateY(${p.ry.toFixed(2)}deg) rotate(${p.r.toFixed(2)}deg) scale(${p.s.toFixed(4)})`
-      }
-      const op = Number(p.o.toFixed(3))
-      if (cache[idx] !== op) {
-        const wasVis = cache[idx] > 0.002
-        cache[idx] = op
-        el.style.opacity = op.toFixed(3)
-        if (vis !== wasVis) el.style.visibility = vis ? "visible" : "hidden"
-      }
-    }
-
-    const flag = (el: HTMLElement | null, cls: string, on: boolean) => el && el.classList.toggle(cls, on)
-
-    const wordSpans: HTMLElement[] = Array.from(refs.pin2.current?.querySelectorAll(".gj-sw") ?? [])
-    const wordOpacityCache: number[] = new Array(wordSpans.length).fill(-1)
-    let heroFoot: HTMLElement | null = null
-    let layoutW = root.clientWidth
-    let isMobile = layoutW < 768
-    let simple2d = layoutW < 1024
-    let vh = window.innerHeight
-    let rootTopAtZero = 0
-    let s1Top = 0
-    let oh1 = 0
-    let h1 = 0
-    let gateTop = 0
-    let ohg = 0
-    let hg = 0
-    let maxGateShift = 0
-    let s2Top = 0
-    let oh2 = 0
-    let h2 = 0
-    let s3Top = 0
-    let oh3 = 0
-    let h3 = 0
-    let bandsTop = 0
-    let bandsH = 0
-    let limeTop = 0
-    let limeH = 0
-    let limeHalfWidth = 1
-    let stage2FolderW = 0
-    let stage3WallTw = 0
-    let stage3WallTh = 0
-    let wallCache: { x: number; y: number; hidden: boolean }[] = []
-    let forceSync = true
-    let prevP1 = -1
-    let prevGateP = -1
-    let prevGateShift = -1
-    let prevP2 = -1
-    let prevP3 = -1
-    let prevBandPr = -1
-    let prevSolid = false
-
-    // Batch all DOM reads first, then all DOM writes so init/resize never cause interleaved forced reflows
-    const syncLayoutMetrics = () => {
-      const sy = window.scrollY
-      vh = window.innerHeight
-      layoutW = root.clientWidth
-      isMobile = layoutW < 768
-      simple2d = layoutW < 1024
-      const w = layoutW
-
-      rootTopAtZero = root.getBoundingClientRect().top + sy
-
-      const st1 = refs.s1.current
-      const pn1 = refs.pin1.current
-      const ht = refs.heroText.current
-      const htOffsetTop = ht ? ht.offsetTop : 0
-      heroFoot = ht ? (ht.querySelector(".gj-hero-foot") as HTMLElement | null) : null
-      if (st1 && pn1) {
-        s1Top = st1.getBoundingClientRect().top + sy
-        oh1 = st1.offsetHeight
-        h1 = pn1.clientHeight
-      }
-
-      const gt = refs.gate.current
-      const gpn = refs.gatePin.current
-      const gtr = refs.gateTrack.current
-      const gvp = gtr?.parentElement
-      if (gt && gpn) {
-        gateTop = gt.getBoundingClientRect().top + sy
-        ohg = gt.offsetHeight
-        hg = gpn.clientHeight
-        maxGateShift = gtr && gvp ? Math.max(0, gtr.scrollWidth - gvp.clientWidth) : 0
-      }
-
-      const fd = refs.folder.current
-      const st2 = refs.s2.current
-      const pn2 = refs.pin2.current
-      if (st2 && pn2) {
-        s2Top = st2.getBoundingClientRect().top + sy
-        oh2 = st2.offsetHeight
-        h2 = pn2.clientHeight
-      }
-
-      const st3 = refs.s3.current
-      const pn3 = refs.pin3.current
-      if (st3 && pn3) {
-        s3Top = st3.getBoundingClientRect().top + sy
-        oh3 = st3.offsetHeight
-        h3 = pn3.clientHeight
-      }
-
-      const bd = refs.bands.current
-      if (bd) {
-        const rb = bd.getBoundingClientRect()
-        bandsTop = rb.top + sy
-        bandsH = rb.height
-      }
-
-      const lm = refs.limeRef.current
-      if (lm) {
-        const rl = lm.getBoundingClientRect()
-        limeTop = rl.top + sy
-        limeH = rl.height
-      }
-
-      const tr = refs.limeTrack.current
-      if (tr) limeHalfWidth = tr.scrollWidth / 2 || 1
-
-      // Now perform all DOM writes in one pass
-      if (heroFoot && pn1) {
-        const f = fanPose(0, DECK, w, h1)
-        heroFoot.style.top = (fanPose(3, DECK, w, h1).y + 141 * f.s + 26 - htOffsetTop).toFixed(1) + "px"
-      }
-
-      if (fd && pn2) {
-        const f = folderBox(w, h2)
-        stage2FolderW = f.w
-        fd.style.left = f.x.toFixed(1) + "px"
-        fd.style.top = f.y.toFixed(1) + "px"
-        fd.style.width = f.w.toFixed(1) + "px"
-        fd.style.height = (f.head + 2 * f.cell + f.gap + f.pad).toFixed(1) + "px"
-      }
-
-      if (st3 && pn3) {
-        const bn = refs.banner.current
-        if (bn) {
-          bn.style.left = "0px"
-          bn.style.top = "0px"
+        const op = Number(p.o.toFixed(3))
+        if (op > 0.002) {
+          const nextT = simple2d
+            ? `translate3d(${(p.x - bw / 2).toFixed(1)}px,${(p.y - bh / 2).toFixed(1)}px,0) rotate(${p.r.toFixed(2)}deg) scale(${p.s.toFixed(4)})`
+            : `translate3d(${(p.x - bw / 2).toFixed(1)}px,${(p.y - bh / 2).toFixed(1)}px,0) perspective(1400px) rotateY(${p.ry.toFixed(2)}deg) rotate(${p.r.toFixed(2)}deg) scale(${p.s.toFixed(4)})`
+          if (tCache[idx] !== nextT) {
+            tCache[idx] = nextT
+            el.style.transform = nextT
+          }
         }
-        const u3 = unitWH(w, h3)
-        stage3WallTw = w < 768 ? w * 0.27 : 195 * u3
-        stage3WallTh = stage3WallTw * (210 / 195)
-        wallCache = refs.wall.current.map((el, k) => {
-          const wp = wallPose(k, w, h3)
-          if (el) {
-            if (wp.hidden) {
-              el.style.display = "none"
-              el.style.opacity = "0"
-            } else {
-              el.style.display = ""
-              el.style.width = stage3WallTw.toFixed(1) + "px"
-              el.style.height = stage3WallTh.toFixed(1) + "px"
-            }
+          if (opCache[idx] !== op) {
+            opCache[idx] = op
+            el.style.opacity = op.toFixed(3)
           }
-          return wp
-        })
-      }
+        }
 
-      forceSync = true
-    }
+        const flag = (el: HTMLElement | null, cls: string, on: boolean) => el && el.classList.toggle(cls, on)
 
-    syncLayoutMetrics()
+        const wordSpans: HTMLElement[] = Array.from(refs.pin2.current?.querySelectorAll(".gj-sw") ?? [])
+        const wordOpacityCache: number[] = new Array(wordSpans.length).fill(-1)
+        let heroFoot: HTMLElement | null = null
+        let layoutW = root.clientWidth
+        let isMobile = layoutW < 768
+        let simple2d = layoutW < 1024
+        let vh = window.innerHeight
+        let rootTopAtZero = 0
+        let s1Top = 0
+        let oh1 = 0
+        let h1 = 0
+        let gateTop = 0
+        let ohg = 0
+        let hg = 0
+        let maxGateShift = 0
+        let s2Top = 0
+        let oh2 = 0
+        let h2 = 0
+        let s3Top = 0
+        let oh3 = 0
+        let h3 = 0
+        let bandsTop = 0
+        let bandsH = 0
+        let limeTop = 0
+        let limeH = 0
+        let limeHalfWidth = 1
+        let stage2FolderW = 0
+        let stage3BannerFullW = 1
+        let stage3BannerFullH = 1
+        let stage3WallTw = 0
+        let stage3WallTh = 0
+        let wallCache: { x: number; y: number; hidden: boolean }[] = []
+        let prevStage1Active = false
+        let prevGateActive = false
+        let prevStage2Active = false
+        let prevStage3Active = false
+        let prevBandsActive = false
+        let prevLimeActive = false
+        let prevTags1 = false
+        let prevTags2 = false
+        let prevShowIn = false
+        let prevVisionIn = false
+        let prevDoodled = false
+        let prevCardOn = false
+        let prevHtDone = false
+        let prevWtDone = false
+        let forceSync = true
+        let prevP1 = -1
+        let prevGateP = -1
+        let prevGateShift = -1
+        let prevP2 = -1
+        let prevP3 = -1
+        let prevBandPr = -1
+        let prevSolid = false
 
-    const frame = (now: number) => {
-      raf = 0
-      const dt = Math.min(0.05, (now - lastT) / 1000)
-      lastT = now
-      const t = reduced ? 99 : (now - t0) / 1000
-      const scrollY = window.scrollY
-      const w = layoutW
-      let again = false
+        // Batch all DOM reads first, then all DOM writes so init/resize never cause interleaved forced reflows
+        const syncLayoutMetrics = () => {
+          const sy = window.scrollY
+          vh = window.innerHeight
+          layoutW = root.clientWidth
+          isMobile = layoutW < 768
+          simple2d = layoutW < 1024
+          const w = layoutW
 
-      // Compute relative viewport offsets purely from cached layout metrics (0 DOM layout reads!)
-      const rootTop = rootTopAtZero - scrollY
+          rootTopAtZero = root.getBoundingClientRect().top + sy
 
-      const st1 = refs.s1.current
-      const pn1 = refs.pin1.current
-      const r1Top = s1Top - scrollY
-      const r1Bottom = r1Top + oh1
-
-      const gt = refs.gate.current
-      const gpn = refs.gatePin.current
-      const gtr = refs.gateTrack.current
-      const rgTop = gateTop - scrollY
-      const rgBottom = rgTop + ohg
-
-      const st2 = refs.s2.current
-      const pn2 = refs.pin2.current
-      const r2Top = s2Top - scrollY
-      const r2Bottom = r2Top + oh2
-
-      const st3 = refs.s3.current
-      const pn3 = refs.pin3.current
-      const r3Top = s3Top - scrollY
-      const r3Bottom = r3Top + oh3
-
-      const bd = refs.bands.current
-      const rbTop = bandsTop - scrollY
-      const rbBottom = rbTop + bandsH
-
-      const lm = refs.limeRef.current
-      const rlTop = limeTop - scrollY
-      const rlBottom = rlTop + limeH
-
-      // Apply batched writes only for visible stages or settled boundaries
-      const solid = rootTop < -40
-      if (solid !== prevSolid || forceSync) {
-        prevSolid = solid
-        flag(refs.navRef.current, "gj-solid", solid)
-      }
-
-      // Stage 1: hero fan -> stack -> ecosystem staircase
-      if (st1 && pn1 && oh1 > 0) {
-        const near1 = r1Bottom >= -140 && r1Top <= vh + 140
-        const p = r1Bottom < 0 ? 1 : r1Top > vh ? 0 : stageProgress(r1Top, oh1, h1)
-        const introActive = t < 2.6 && r1Bottom >= -140
-        if (near1 || introActive || Math.abs(p - prevP1) > 0.0005 || forceSync) {
-          prevP1 = p
-          const fanIn = easeInOut(seg(t, 1.35, 2.35))
-          const k1 = easeInOut(seg(p, 0.06, 0.28))
-          const fanAmt = fanIn * (1 - k1)
-          const cy = lerp(h1 * (w < 768 ? 0.6 : 0.65), h1 * 0.8, easeInOut(seg(p, 0.1, 0.34)))
-          const m2 = easeInOut(seg(p, 0.34, 0.46))
-          const s0 = stairPose(0, w, h1)
-          const cx = lerp(w / 2, s0.x, m2)
-          const cyy = lerp(cy, s0.y, m2)
-          const rise = easeOut(seg(t, 0.35, 1.25))
-          for (let i = 0; i < DECK; i++) {
-            let pose = mixPose(stackPose(i, DECK, cx, cyy, w, h1), fanPose(i, DECK, w, h1), fanAmt)
-            const ti = easeInOut(seg(p, 0.44 + i * 0.02, 0.62 + i * 0.02))
-            if (ti > 0) pose = mixPose(pose, stairPose(i, w, h1), ti)
-            if (i === DECK - 1 && t < 1.6) {
-              pose.y = lerp(h1 + 260, pose.y, rise)
-              pose.r = lerp(-32, pose.r, easeInOut(seg(t, 0.6, 1.6)))
-              pose.ry = lerp(0, pose.ry, rise)
-            } else if (i < DECK - 1) {
-              pose.o = seg(t, 0.95, 1.15)
-            }
-            setPose(refs.deck.current[i], deckOp1, i, pose, 260, 282, simple2d)
-          }
+          const st1 = refs.s1.current
+          const pn1 = refs.pin1.current
           const ht = refs.heroText.current
-          if (ht) {
-            if (heroFoot) {
-              heroFoot.style.opacity = (1 - seg(p, 0.03, 0.12)).toFixed(3)
-            }
-            const a = easeInOut(seg(p, 0.04, 0.3))
-            ht.style.transform = `translate3d(0,${(-a * h1 * 0.42).toFixed(1)}px,0)`
-            ht.style.opacity = (1 - seg(p, 0.2, 0.34)).toFixed(3)
-            ht.style.visibility = p > 0.36 ? "hidden" : "visible"
+          const htOffsetTop = ht ? ht.offsetTop : 0
+          heroFoot = ht ? (ht.querySelector(".gj-hero-foot") as HTMLElement | null) : null
+          if (st1 && pn1) {
+            s1Top = st1.getBoundingClientRect().top + sy
+            oh1 = st1.offsetHeight
+            h1 = pn1.clientHeight
           }
-          flag(pn1, "gj-tags1", t > 2.3 && p < 0.2)
-          flag(pn1, "gj-tags2", p > 0.68)
-          flag(refs.showText.current, "gj-in", p > 0.4)
-        }
-        if (introActive) again = true
-      }
 
-      // Gateway horizontal video row (scroll down glides continuously across all 3 cards)
-      if (gt && gpn && gtr && ohg > 0) {
-        const gp = rgBottom < 0 ? 1 : rgTop > vh ? 0 : stageProgress(rgTop, ohg, hg)
-        if (Math.abs(gp - prevGateP) > 0.0005 || maxGateShift !== prevGateShift || forceSync) {
-          prevGateP = gp
-          prevGateShift = maxGateShift
-          const tRow = seg(gp, 0.04, 0.96)
-          gtr.style.transform = `translate3d(${(-tRow * maxGateShift).toFixed(1)}px,0,0)`
-          const nextIdx = tRow < 0.34 ? 0 : tRow < 0.72 ? 1 : 2
-          if (nextIdx !== lastGateSlide) {
-            lastGateSlide = nextIdx
-            gateSlideListenersRef.current.forEach((cb) => cb(nextIdx))
+          const gt = refs.gate.current
+          const gpn = refs.gatePin.current
+          const gtr = refs.gateTrack.current
+          const gvp = gtr?.parentElement
+          if (gt && gpn) {
+            gateTop = gt.getBoundingClientRect().top + sy
+            ohg = gt.offsetHeight
+            hg = gpn.clientHeight
+            maxGateShift = gtr && gvp ? Math.max(0, gtr.scrollWidth - gvp.clientWidth) : 0
           }
-        }
-      }
 
-      // Stage 2: inked paragraph + riffling deck -> staircase -> folder
-      if (st2 && pn2 && oh2 > 0) {
-        const p = r2Bottom < 0 ? 1 : r2Top > vh ? 0 : stageProgress(r2Top, oh2, h2)
-        if (Math.abs(p - prevP2) > 0.0005 || forceSync) {
-          const prevQ = seg(prevP2 < 0 ? 0 : prevP2, 0, 0.32)
-          prevP2 = p
-          const q = seg(p, 0, 0.32)
-          const u = unitWH(w, h2)
-          const cx = w < 768 ? w * 0.5 : w * 0.52
-          const cy = w < 768 ? h2 * 0.3 : h2 * 0.33
-          for (let j = 0; j < DECK2; j++) {
-            const d = j - (DECK2 - 1) / 2
-            const lift = Math.max(0, Math.sin(clamp(q * 6 - (DECK2 - 1 - j) * 0.7, 0, 1) * Math.PI))
-            let pose: Pose = {
-              x: cx + d * 7 * u + lift * 40 * u * (j % 2 ? 1 : -1),
-              y: cy - d * 3 * u - lift * 70 * u,
-              s: (w < 768 ? 0.62 : 1.05) * u,
-              r: d * 5 + Math.sin(q * 7 + j) * 5 + lift * 12,
-              ry: -6,
-              o: j === 1 ? 0 : 1,
-            }
-            const tj = easeInOut(seg(p, 0.34 + j * 0.015, 0.52 + j * 0.015))
-            if (tj > 0) pose = mixPose(pose, stair2Pose(j, w, h2), tj)
-            if (j === 1) pose.o = seg(p, 0.36, 0.46) * (1 - seg(p, 0.58, 0.66))
-            const order = Math.max(0, FOLDER_SLOT[j])
-            const fj = easeInOut(seg(p, 0.6 + order * 0.015, 0.78 + order * 0.015))
-            if (fj > 0 && j !== 1) pose = mixPose(pose, folderPose(j, w, h2), fj)
-            setPose(refs.deck2.current[j], deckOp2, j, pose, 230, j === 1 ? 280 : 230, simple2d)
+          const fd = refs.folder.current
+          const st2 = refs.s2.current
+          const pn2 = refs.pin2.current
+          if (st2 && pn2) {
+            s2Top = st2.getBoundingClientRect().top + sy
+            oh2 = st2.offsetHeight
+            h2 = pn2.clientHeight
           }
-          if (q !== prevQ || forceSync) {
-            for (let i = 0; i < wordSpans.length; i++) {
-              const op = inkAt(reduced ? 1 : q, i, wordSpans.length)
-              if (Math.abs(op - wordOpacityCache[i]) > 0.008 || forceSync) {
-                wordOpacityCache[i] = op
-                wordSpans[i].style.opacity = op.toFixed(3)
+
+          const st3 = refs.s3.current
+          const pn3 = refs.pin3.current
+          if (st3 && pn3) {
+            s3Top = st3.getBoundingClientRect().top + sy
+            oh3 = st3.offsetHeight
+            h3 = pn3.clientHeight
+          }
+
+          const bd = refs.bands.current
+          if (bd) {
+            const rb = bd.getBoundingClientRect()
+            bandsTop = rb.top + sy
+            bandsH = rb.height
+          }
+
+          const lm = refs.limeRef.current
+          if (lm) {
+            const rl = lm.getBoundingClientRect()
+            limeTop = rl.top + sy
+            limeH = rl.height
+          }
+
+          const tr = refs.limeTrack.current
+          if (tr) limeHalfWidth = tr.scrollWidth / 2 || 1
+
+          // Now perform all DOM writes in one pass
+          if (heroFoot && pn1) {
+            const f = fanPose(0, DECK, w, h1)
+            heroFoot.style.top = (fanPose(3, DECK, w, h1).y + 141 * f.s + 26 - htOffsetTop).toFixed(1) + "px"
+          }
+
+          if (fd && pn2) {
+            const f = folderBox(w, h2)
+            stage2FolderW = f.w
+            fd.style.left = f.x.toFixed(1) + "px"
+            fd.style.top = f.y.toFixed(1) + "px"
+            fd.style.width = f.w.toFixed(1) + "px"
+            fd.style.height = (f.head + 2 * f.cell + f.gap + f.pad).toFixed(1) + "px"
+          }
+
+          if (st3 && pn3) {
+            const initB = bannerRect(0, w, h3)
+            const finalB = bannerRect(1, w, h3)
+            stage3BannerFullW = Math.max(1, initB.w)
+            stage3BannerFullH = Math.max(1, initB.h)
+            const bn = refs.banner.current
+            if (bn) {
+              bn.style.left = "0px"
+              bn.style.top = "0px"
+              bn.style.width = stage3BannerFullW.toFixed(1) + "px"
+              bn.style.height = stage3BannerFullH.toFixed(1) + "px"
+              const ui = bn.querySelector(".gj-orange-ui") as HTMLElement | null
+              if (ui) {
+                const padX = Math.max(0, (stage3BannerFullW - finalB.w) / 2)
+                const padY = Math.max(0, (stage3BannerFullH - finalB.h) / 2)
+                ui.style.left = padX.toFixed(1) + "px"
+                ui.style.right = padX.toFixed(1) + "px"
+                ui.style.top = padY.toFixed(1) + "px"
+                ui.style.bottom = padY.toFixed(1) + "px"
               }
             }
+            const u3 = unitWH(w, h3)
+            stage3WallTw = w < 768 ? w * 0.27 : 195 * u3
+            stage3WallTh = stage3WallTw * (210 / 195)
+            wallCache = refs.wall.current.map((el, k) => {
+              const wp = wallPose(k, w, h3)
+              if (el) {
+                if (wp.hidden) {
+                  el.style.display = "none"
+                  el.style.opacity = "0"
+                } else {
+                  el.style.display = ""
+                  el.style.width = stage3WallTw.toFixed(1) + "px"
+                  el.style.height = stage3WallTh.toFixed(1) + "px"
+                }
+              }
+              return wp
+            })
           }
-          const wt = refs.whether.current
-          if (wt) {
-            const a = seg(p, 0.3, 0.4)
-            wt.style.opacity = (1 - a).toFixed(3)
-            wt.style.transform = `translate3d(0,${(-a * 60).toFixed(1)}px,0)`
-            wt.style.visibility = p > 0.42 ? "hidden" : "visible"
-          }
-          const fd = refs.folder.current
-          if (fd && stage2FolderW > 0) {
-            const a = easeOut(seg(p, 0.6, 0.74))
-            fd.style.opacity = a.toFixed(3)
-            fd.style.transform = `translate3d(0,${((1 - a) * 40).toFixed(1)}px,0)`
-          }
-          flag(refs.vision.current, "gj-in", p > 0.66)
-          flag(pn2, "gj-doodled", p > 0.7)
+
+          forceSync = true
         }
+
+        syncLayoutMetrics()
+
+        const frame = (now: number) => {
+          raf = 0
+          const dt = Math.min(0.05, (now - lastT) / 1000)
+          lastT = now
+          const t = reduced ? 99 : (now - t0) / 1000
+          const scrollY = window.scrollY
+          const w = layoutW
+          let again = false
+
+          // Compute relative viewport offsets purely from cached layout metrics (0 DOM layout reads!)
+          const rootTop = rootTopAtZero - scrollY
+
+          const st1 = refs.s1.current
+          const pn1 = refs.pin1.current
+          const r1Top = s1Top - scrollY
+          const r1Bottom = r1Top + oh1
+
+          const gt = refs.gate.current
+          const gpn = refs.gatePin.current
+          const gtr = refs.gateTrack.current
+          const rgTop = gateTop - scrollY
+          const rgBottom = rgTop + ohg
+
+          const st2 = refs.s2.current
+          const pn2 = refs.pin2.current
+          const r2Top = s2Top - scrollY
+          const r2Bottom = r2Top + oh2
+
+          const st3 = refs.s3.current
+          const pn3 = refs.pin3.current
+          const r3Top = s3Top - scrollY
+          const r3Bottom = r3Top + oh3
+
+          const bd = refs.bands.current
+          const rbTop = bandsTop - scrollY
+          const rbBottom = rbTop + bandsH
+
+          const lm = refs.limeRef.current
+          const rlTop = limeTop - scrollY
+          const rlBottom = rlTop + limeH
+
+          // Apply batched writes only for visible stages or settled boundaries
+          const solid = rootTop < -40
+          if (solid !== prevSolid || forceSync) {
+            prevSolid = solid
+            flag(refs.navRef.current, "gj-solid", solid)
+          }
+
+          // Stage 1: hero fan -> stack -> ecosystem staircase
+          if (st1 && pn1 && oh1 > 0) {
+            const near1 = r1Bottom >= -180 && r1Top <= vh + 180
+            if (near1 !== prevStage1Active) {
+              prevStage1Active = near1
+              flag(pn1, "is-stage-active", near1)
+            }
+            const p = r1Bottom < 0 ? 1 : r1Top > vh ? 0 : stageProgress(r1Top, oh1, h1)
+            const introActive = t < 2.6 && r1Bottom >= -140
+            if (near1 || introActive || Math.abs(p - prevP1) > 0.0005 || forceSync) {
+              prevP1 = p
+              const fanIn = easeInOut(seg(t, 1.35, 2.35))
+              const k1 = easeInOut(seg(p, 0.06, 0.28))
+              const fanAmt = fanIn * (1 - k1)
+              const cy = lerp(h1 * (w < 768 ? 0.6 : 0.65), h1 * 0.8, easeInOut(seg(p, 0.1, 0.34)))
+              const m2 = easeInOut(seg(p, 0.34, 0.46))
+              const s0 = stairPose(0, w, h1)
+              const cx = lerp(w / 2, s0.x, m2)
+              const cyy = lerp(cy, s0.y, m2)
+              const rise = easeOut(seg(t, 0.35, 1.25))
+              for (let i = 0; i < DECK; i++) {
+                stackPoseInto(poseA, i, DECK, cx, cyy, w, h1)
+                fanPoseInto(poseB, i, DECK, w, h1)
+                mixPoseInto(poseCur, poseA, poseB, fanAmt)
+                const ti = easeInOut(seg(p, 0.44 + i * 0.02, 0.62 + i * 0.02))
+                if (ti > 0) {
+                  stairPoseInto(poseC, i, w, h1)
+                  mixPoseInto(poseCur, poseCur, poseC, ti)
+                }
+                if (i === DECK - 1 && t < 1.6) {
+                  poseCur.y = lerp(h1 + 260, poseCur.y, rise)
+                  poseCur.r = lerp(-32, poseCur.r, easeInOut(seg(t, 0.6, 1.6)))
+                  poseCur.ry = lerp(0, poseCur.ry, rise)
+                } else if (i < DECK - 1) {
+                  poseCur.o = seg(t, 0.95, 1.15)
+                }
+                setPose(refs.deck.current[i], deckOp1, deckT1, i, poseCur, 260, 282, simple2d)
+              }
+              const ht = refs.heroText.current
+                const htDone = p > 0.36
+                if (ht && (!htDone || !prevHtDone || forceSync)) {
+                  prevHtDone = htDone
+                  if (heroFoot) {
+                    heroFoot.style.opacity = htDone ? "0" : (1 - seg(p, 0.03, 0.12)).toFixed(3)
+                  }
+                  if (htDone) {
+                    ht.style.opacity = "0"
+                    ht.style.pointerEvents = "none"
+                  } else {
+                    const a = easeInOut(seg(p, 0.04, 0.3))
+                    ht.style.transform = `translate3d(0,${(-a * h1 * 0.42).toFixed(1)}px,0)`
+                    ht.style.opacity = (1 - seg(p, 0.2, 0.34)).toFixed(3)
+                    ht.style.pointerEvents = ""
+                  }
+                }
+                const tags1 = t > 2.3 && p < 0.2
+                if (tags1 !== prevTags1 || forceSync) {
+                  prevTags1 = tags1
+                  flag(pn1, "gj-tags1", tags1)
+                }
+                const tags2 = p > 0.68
+                if (tags2 !== prevTags2 || forceSync) {
+                  prevTags2 = tags2
+                  flag(pn1, "gj-tags2", tags2)
+                }
+                const showIn = p > 0.4
+                if (showIn !== prevShowIn || forceSync) {
+                  prevShowIn = showIn
+                  flag(refs.showText.current, "gj-in", showIn)
+                }
+              }
+              if (introActive) again = true
+            }
+
+            // Gateway horizontal video row (scroll down glides continuously across all 3 cards)
+            if (gt && gpn && gtr && ohg > 0) {
+              const nearGate = rgBottom >= -180 && rgTop <= vh + 180
+              if (nearGate !== prevGateActive) {
+                prevGateActive = nearGate
+                flag(gpn, "is-stage-active", nearGate)
+              }
+              const gp = rgBottom < 0 ? 1 : rgTop > vh ? 0 : stageProgress(rgTop, ohg, hg)
+              if (Math.abs(gp - prevGateP) > 0.0005 || maxGateShift !== prevGateShift || forceSync) {
+                prevGateP = gp
+                prevGateShift = maxGateShift
+                const tRow = seg(gp, 0.04, 0.96)
+                gtr.style.transform = `translate3d(${(-tRow * maxGateShift).toFixed(1)}px,0,0)`
+                const nextIdx = tRow < 0.34 ? 0 : tRow < 0.72 ? 1 : 2
+                if (nextIdx !== lastGateSlide) {
+                  lastGateSlide = nextIdx
+                  gateSlideListenersRef.current.forEach((cb) => cb(nextIdx))
+                }
+              }
+            }
+
+            // Stage 2: inked paragraph + riffling deck -> staircase -> folder
+            if (st2 && pn2 && oh2 > 0) {
+              const near2 = r2Bottom >= -180 && r2Top <= vh + 180
+              if (near2 !== prevStage2Active) {
+                prevStage2Active = near2
+                flag(pn2, "is-stage-active", near2)
+              }
+              const p = r2Bottom < 0 ? 1 : r2Top > vh ? 0 : stageProgress(r2Top, oh2, h2)
+              if (Math.abs(p - prevP2) > 0.0005 || forceSync) {
+                const prevQ = seg(prevP2 < 0 ? 0 : prevP2, 0, 0.32)
+                prevP2 = p
+                const q = seg(p, 0, 0.32)
+                const u = unitWH(w, h2)
+                const cx = w < 768 ? w * 0.5 : w * 0.52
+                const cy = w < 768 ? h2 * 0.3 : h2 * 0.33
+                for (let j = 0; j < DECK2; j++) {
+                  const d = j - (DECK2 - 1) / 2
+                  const lift = Math.max(0, Math.sin(clamp(q * 6 - (DECK2 - 1 - j) * 0.7, 0, 1) * Math.PI))
+                    poseCur.x = cx + d * 7 * u + lift * 40 * u * (j % 2 ? 1 : -1)
+            poseCur.y = cy - d * 3 * u - lift * 70 * u
+            poseCur.s = (w < 768 ? 0.62 : 1.05) * u
+            poseCur.r = d * 5 + Math.sin(q * 7 + j) * 5 + lift * 12
+            poseCur.ry = -6
+            poseCur.o = j === 1 ? 0 : 1
+            const tj = easeInOut(seg(p, 0.34 + j * 0.015, 0.52 + j * 0.015))
+            if(tj > 0) {
+    stair2PoseInto(poseB, j, w, h2)
+    mixPoseInto(poseCur, poseCur, poseB, tj)
+  }
+  if (j === 1) poseCur.o = seg(p, 0.36, 0.46) * (1 - seg(p, 0.58, 0.66))
+  const order = Math.max(0, FOLDER_SLOT[j])
+  const fj = easeInOut(seg(p, 0.6 + order * 0.015, 0.78 + order * 0.015))
+  if (fj > 0 && j !== 1) {
+    folderPoseInto(poseC, j, w, h2)
+    mixPoseInto(poseCur, poseCur, poseC, fj)
+  }
+  setPose(refs.deck2.current[j], deckOp2, deckT2, j, poseCur, 230, j === 1 ? 280 : 230, simple2d)
+}
+if (q !== prevQ || forceSync) {
+  for (let i = 0; i < wordSpans.length; i++) {
+    const op = inkAt(reduced ? 1 : q, i, wordSpans.length)
+    if (Math.abs(op - wordOpacityCache[i]) > 0.008 || forceSync) {
+      wordOpacityCache[i] = op
+      wordSpans[i].style.opacity = op.toFixed(3)
+    }
+  }
+}
+const wt = refs.whether.current
+  const wtDone = p > 0.42
+  if (wt && (!wtDone || !prevWtDone || forceSync)) {
+    prevWtDone = wtDone
+    if (wtDone) {
+      wt.style.opacity = "0"
+      wt.style.pointerEvents = "none"
+    } else {
+      const a = seg(p, 0.3, 0.4)
+      wt.style.opacity = (1 - a).toFixed(3)
+      wt.style.transform = `translate3d(0,${(-a * 60).toFixed(1)}px,0)`
+      wt.style.pointerEvents = ""
+    }
+  }
+  const fd = refs.folder.current
+  if (fd && stage2FolderW > 0) {
+    const a = easeOut(seg(p, 0.6, 0.74))
+    fd.style.opacity = a.toFixed(3)
+    fd.style.transform = `translate3d(0,${((1 - a) * 40).toFixed(1)}px,0)`
+  }
+  const visionIn = p > 0.66
+  if (visionIn !== prevVisionIn || forceSync) {
+    prevVisionIn = visionIn
+    flag(refs.vision.current, "gj-in", visionIn)
+  }
+  const doodled = p > 0.7
+  if (doodled !== prevDoodled || forceSync) {
+    prevDoodled = doodled
+    flag(pn2, "gj-doodled", doodled)
+  }
+}
       }
 
-      // Stage 3: banner shrinks into center of mentor & learner wall
-      if (st3 && pn3 && oh3 > 0) {
-        const p = r3Bottom < 0 ? 1 : r3Top > vh ? 0 : stageProgress(r3Top, oh3, h3)
-        if (Math.abs(p - prevP3) > 0.0005 || forceSync) {
-          const prevBannerPhase = prevP3 < 0.52
-          prevP3 = p
-          const bn = refs.banner.current
-          if (bn && (p < 0.52 || prevBannerPhase || forceSync)) {
-            const b = bannerRect(p, w, h3)
-            bn.style.transform = `translate3d(${b.x.toFixed(1)}px,${b.y.toFixed(1)}px,0)`
-            bn.style.width = b.w.toFixed(1) + "px"
-            bn.style.height = b.h.toFixed(1) + "px"
-            bn.style.borderRadius = b.rad.toFixed(1) + "px"
-          }
-          flag(pn3, "gj-card-on", p > 0.52)
-          const ar = refs.appRow.current
-          if (ar) {
-            ar.style.transform = `translate3d(-50%,${(-seg(p, 0, 0.4) * h3 * 0.4).toFixed(1)}px,0)`
-            ar.style.opacity = (1 - seg(p, 0.12, 0.32)).toFixed(3)
-          }
-          const tw = stage3WallTw
-          const th = stage3WallTh
-          refs.wall.current.forEach((el, k) => {
-            if (!el) return
-            const wp = wallCache[k]
-            if (!wp || wp.hidden) return
-            const a = easeOut(seg(p, 0.35 + (k % 5) * 0.03, 0.55 + (k % 5) * 0.03))
-            const dx = (wp.x - w / 2) * (1 - a) * 0.5
-            const dy = (wp.y - h3 * 0.53) * (1 - a) * 0.5
-            el.style.transform = `translate3d(${(wp.x - tw / 2 + dx).toFixed(1)}px,${(wp.y - th / 2 + dy).toFixed(1)}px,0) scale(${(0.7 + 0.3 * a).toFixed(3)})`
-            el.style.opacity = a.toFixed(3)
-          })
-        }
-      }
+// Stage 3: banner shrinks into center of mentor & learner wall via pure GPU transform + clip-path
+if (st3 && pn3 && oh3 > 0) {
+  const near3 = r3Bottom >= -180 && r3Top <= vh + 180
+  if (near3 !== prevStage3Active) {
+    prevStage3Active = near3
+    flag(pn3, "is-stage-active", near3)
+  }
+  const p = r3Bottom < 0 ? 1 : r3Top > vh ? 0 : stageProgress(r3Top, oh3, h3)
+  if (Math.abs(p - prevP3) > 0.0005 || forceSync) {
+    const prevBannerPhase = prevP3 < 0.52
+    prevP3 = p
+    const bn = refs.banner.current
+    if (bn && (p < 0.52 || prevBannerPhase || forceSync)) {
+      const b = bannerRect(p, w, h3)
+      const cx = b.x + b.w / 2
+      const cy = b.y + b.h / 2
+      const padX = Math.max(0, (stage3BannerFullW - b.w) / 2)
+      const padY = Math.max(0, (stage3BannerFullH - b.h) / 2)
+      const clipVal = `inset(${padY.toFixed(1)}px ${padX.toFixed(1)}px ${padY.toFixed(1)}px ${padX.toFixed(1)}px round ${b.rad.toFixed(1)}px)`
+      bn.style.transform = `translate3d(${(cx - stage3BannerFullW / 2).toFixed(1)}px,${(cy - stage3BannerFullH / 2).toFixed(1)}px,0)`
+      bn.style.clipPath = clipVal
+        ; (bn.style as CSSStyleDeclaration & { webkitClipPath?: string }).webkitClipPath = clipVal
+    }
+    const cardOn = p > 0.52
+    if (cardOn !== prevCardOn || forceSync) {
+      prevCardOn = cardOn
+      flag(pn3, "gj-card-on", cardOn)
+    }
+    const ar = refs.appRow.current
+    if (ar) {
+      ar.style.transform = `translate3d(-50%,${(-seg(p, 0, 0.4) * h3 * 0.4).toFixed(1)}px,0)`
+      ar.style.opacity = (1 - seg(p, 0.12, 0.32)).toFixed(3)
+    }
+    const tw = stage3WallTw
+    const th = stage3WallTh
+    refs.wall.current.forEach((el, k) => {
+      if (!el) return
+      const wp = wallCache[k]
+      if (!wp || wp.hidden) return
+      const a = easeOut(seg(p, 0.35 + (k % 5) * 0.03, 0.55 + (k % 5) * 0.03))
+      const dx = (wp.x - w / 2) * (1 - a) * 0.5
+      const dy = (wp.y - h3 * 0.53) * (1 - a) * 0.5
+      el.style.transform = `translate3d(${(wp.x - tw / 2 + dx).toFixed(1)}px,${(wp.y - th / 2 + dy).toFixed(1)}px,0) scale(${(0.7 + 0.3 * a).toFixed(3)})`
+      el.style.opacity = a.toFixed(3)
+    })
+  }
+}
 
-      // Feature bands drift apart with scroll
-      if (bd && bandsH > 0) {
-        const pr = rbBottom < 0 ? 1 : rbTop > vh ? 0 : clamp((vh - rbTop) / (vh + bandsH))
-        if (Math.abs(pr - prevBandPr) > 0.0005 || forceSync) {
-          prevBandPr = pr
-          const u = unit(w)
-          if (refs.bandA.current) refs.bandA.current.style.transform = `translate3d(${(40 * u - pr * 420 * u).toFixed(1)}px,0,0)`
-          if (refs.bandB.current) refs.bandB.current.style.transform = `translate3d(${(-380 * u + pr * 420 * u).toFixed(1)}px,0,0)`
-        }
-      }
+// Feature bands drift apart with scroll
+if (bd && bandsH > 0) {
+  const nearBands = rbBottom >= -180 && rbTop <= vh + 180
+  if (nearBands !== prevBandsActive) {
+    prevBandsActive = nearBands
+    flag(bd, "is-stage-active", nearBands)
+  }
+  const pr = rbBottom < 0 ? 1 : rbTop > vh ? 0 : clamp((vh - rbTop) / (vh + bandsH))
+  if (Math.abs(pr - prevBandPr) > 0.0005 || forceSync) {
+    prevBandPr = pr
+    const u = unit(w)
+    if (refs.bandA.current) refs.bandA.current.style.transform = `translate3d(${(40 * u - pr * 420 * u).toFixed(1)}px,0,0)`
+    if (refs.bandB.current) refs.bandB.current.style.transform = `translate3d(${(-380 * u + pr * 420 * u).toFixed(1)}px,0,0)`
+  }
+}
 
-      // Lime marquee & hoop simulation
-      let shouldDrawPile = false
-      if (lm && limeH > 0) {
-        const limeNear = rlBottom >= -80 && rlTop <= vh + 80
-        const tr = refs.limeTrack.current
-        if (tr && (limeNear || forceSync)) {
-          const x = (((scrollY * 0.6 + (reduced ? 0 : t * 40)) % limeHalfWidth) + limeHalfWidth) % limeHalfWidth
-          tr.style.transform = `translate3d(${(-x).toFixed(1)}px,0,0)`
-          if (!reduced && rlBottom > 0 && rlTop < vh) again = true
-        }
-        if (rlTop < vh * 0.7 && rlBottom > 0 && !sim.started) {
-          startPile()
-          shouldDrawPile = true
-        }
-      }
-      if (sim.on) {
-        const sub = isMobile ? 2 : 4
-        let deltaScore = 0
-        for (let k = 0; k < sub; k++) deltaScore += stepBalls(sim.bs, sim.W, sim.H, dt / sub)
-        if (deltaScore > 0) {
-          setHoopScore((s) => s + deltaScore)
-          setSwishTick((ticks) => ticks + 1)
-        }
-        shouldDrawPile = true
-        if (settled(sim.bs) && sim.bs.every((b) => b.y > 0)) sim.on = false
-        else again = true
-      }
-      if (sim.started && shouldDrawPile) drawPile()
+// Lime marquee & hoop simulation
+let shouldDrawPile = false
+if (lm && limeH > 0) {
+  const limeNear = rlBottom >= -80 && rlTop <= vh + 80
+  if (limeNear !== prevLimeActive) {
+    prevLimeActive = limeNear
+    flag(lm, "is-stage-active", limeNear)
+  }
+  const tr = refs.limeTrack.current
+  if (tr && (limeNear || forceSync)) {
+    const x = (((scrollY * 0.6 + (reduced ? 0 : t * 40)) % limeHalfWidth) + limeHalfWidth) % limeHalfWidth
+    tr.style.transform = `translate3d(${(-x).toFixed(1)}px,0,0)`
+    if (!reduced && rlBottom > 0 && rlTop < vh) again = true
+  }
+  if (rlTop < vh * 0.7 && rlBottom > 0 && !sim.started) {
+    startPile()
+    shouldDrawPile = true
+  }
+}
+if (sim.on) {
+  const sub = isMobile ? 2 : 4
+  let deltaScore = 0
+  for (let k = 0; k < sub; k++) deltaScore += stepBalls(sim.bs, sim.W, sim.H, dt / sub)
+  if (deltaScore > 0) {
+    setHoopScore((s) => s + deltaScore)
+    setSwishTick((ticks) => ticks + 1)
+  }
+  shouldDrawPile = true
+  if (settled(sim.bs) && sim.bs.every((b) => b.y > 0)) sim.on = false
+  else again = true
+}
+if (sim.started && shouldDrawPile) drawPile()
 
-      forceSync = false
-      if (again) raf = requestAnimationFrame(frame)
+forceSync = false
+if (again) raf = requestAnimationFrame(frame)
     }
 
-    const kick = () => {
-      if (!raf) raf = requestAnimationFrame(frame)
+const kick = () => {
+  if (!raf) raf = requestAnimationFrame(frame)
+}
+kick()
+
+const onPileDown = (e: PointerEvent) => {
+  const box = refs.pile.current
+  if (!box || !sim.started) return
+  const rb = box.getBoundingClientRect()
+  const mx = e.clientX - rb.left
+  const my = e.clientY - rb.top
+  let pick = -1
+  let best = Infinity
+  sim.bs.forEach((b, i) => {
+    const d = Math.hypot(b.x - mx, b.y - my)
+    if (d <= b.r * 1.35 && d < best) {
+      best = d
+      pick = i
     }
+  })
+  if (pick < 0) return
+  const b = sim.bs[pick]
+  b.grab = true
+  b.vx = 0
+  b.vy = 0
+  sim.dragIdx = pick
+  sim.pointerId = e.pointerId
+  sim.startX = mx
+  sim.startY = my
+  sim.lastX = mx
+  sim.lastY = my
+  sim.lastTime = performance.now()
+  refs.balls.current[pick]?.classList.add("is-grab")
+  try {
+    box.setPointerCapture(e.pointerId)
+  } catch {
+    // ignore unsupported pointer capture
+  }
+  sim.on = true
+  kick()
+}
+
+const onPileMove = (e: PointerEvent) => {
+  const box = refs.pile.current
+  if (!box || !sim.started) return
+  const rb = box.getBoundingClientRect()
+  const mx = e.clientX - rb.left
+  const my = e.clientY - rb.top
+
+  if (sim.dragIdx >= 0 && e.pointerId === sim.pointerId) {
+    const b = sim.bs[sim.dragIdx]
+    if (!b) return
+    const now = performance.now()
+    const ddt = Math.max(0.008, (now - sim.lastTime) / 1000)
+    const ivx = clamp((mx - sim.lastX) / ddt, -1800, 1800)
+    const ivy = clamp((my - sim.lastY) / ddt, -1800, 1800)
+    b.vx = lerp(b.vx, ivx, 0.65)
+    b.vy = lerp(b.vy, ivy, 0.65)
+    b.x = clamp(mx, b.r, sim.W - b.r)
+    b.y = clamp(my, -90, sim.H - b.r)
+    sim.lastX = mx
+    sim.lastY = my
+    sim.lastTime = now
+    sim.on = true
     kick()
+    return
+  }
 
-    const onPileDown = (e: PointerEvent) => {
-      const box = refs.pile.current
-      if (!box || !sim.started) return
+  if (reduced || e.pointerType === "touch") return
+  let hit = false
+  for (const b of sim.bs) {
+    const dx = b.x - mx
+    const dy = b.y - my
+    const d = Math.hypot(dx, dy)
+    if (d < b.r * 2.2) {
+      b.vx += (dx / (d || 1)) * 520
+      b.vy -= 520 + Math.random() * 300
+      hit = true
+    }
+  }
+  if (hit) {
+    sim.on = true
+    kick()
+  }
+}
+
+const onPileUp = (e: PointerEvent) => {
+  if (sim.dragIdx < 0 || e.pointerId !== sim.pointerId) return
+  const box = refs.pile.current
+  const b = sim.bs[sim.dragIdx]
+  refs.balls.current[sim.dragIdx]?.classList.remove("is-grab")
+  if (b) {
+    b.grab = false
+    if (box) {
       const rb = box.getBoundingClientRect()
       const mx = e.clientX - rb.left
       const my = e.clientY - rb.top
-      let pick = -1
-      let best = Infinity
-      sim.bs.forEach((b, i) => {
-        const d = Math.hypot(b.x - mx, b.y - my)
-        if (d <= b.r * 1.35 && d < best) {
-          best = d
-          pick = i
-        }
-      })
-      if (pick < 0) return
-      const b = sim.bs[pick]
-      b.grab = true
-      b.vx = 0
-      b.vy = 0
-      sim.dragIdx = pick
-      sim.pointerId = e.pointerId
-      sim.startX = mx
-      sim.startY = my
-      sim.lastX = mx
-      sim.lastY = my
-      sim.lastTime = performance.now()
-      refs.balls.current[pick]?.classList.add("is-grab")
-      try {
-        box.setPointerCapture(e.pointerId)
-      } catch {
-        // ignore unsupported pointer capture
-      }
-      sim.on = true
-      kick()
-    }
-
-    const onPileMove = (e: PointerEvent) => {
-      const box = refs.pile.current
-      if (!box || !sim.started) return
-      const rb = box.getBoundingClientRect()
-      const mx = e.clientX - rb.left
-      const my = e.clientY - rb.top
-
-      if (sim.dragIdx >= 0 && e.pointerId === sim.pointerId) {
-        const b = sim.bs[sim.dragIdx]
-        if (!b) return
-        const now = performance.now()
-        const ddt = Math.max(0.008, (now - sim.lastTime) / 1000)
-        const ivx = clamp((mx - sim.lastX) / ddt, -1800, 1800)
-        const ivy = clamp((my - sim.lastY) / ddt, -1800, 1800)
-        b.vx = lerp(b.vx, ivx, 0.65)
-        b.vy = lerp(b.vy, ivy, 0.65)
-        b.x = clamp(mx, b.r, sim.W - b.r)
-        b.y = clamp(my, -90, sim.H - b.r)
-        sim.lastX = mx
-        sim.lastY = my
-        sim.lastTime = now
-        sim.on = true
-        kick()
-        return
-      }
-
-      if (reduced || e.pointerType === "touch") return
-      let hit = false
-      for (const b of sim.bs) {
-        const dx = b.x - mx
-        const dy = b.y - my
-        const d = Math.hypot(dx, dy)
-        if (d < b.r * 2.2) {
-          b.vx += (dx / (d || 1)) * 520
-          b.vy -= 520 + Math.random() * 300
-          hit = true
-        }
-      }
-      if (hit) {
-        sim.on = true
-        kick()
+      const moved = Math.hypot(mx - sim.startX, my - sim.startY)
+      if (moved < 10) {
+        const hoop = getHoopGeometry(sim.W, sim.H)
+        const targetX = hoop.rimLeft + hoop.rimW * 0.52
+        const apexY = Math.min(b.y - 40, hoop.rimY - (sim.W < 500 ? 64 : 88))
+        const g = 2600
+        const tUp = Math.sqrt((2 * Math.max(20, b.y - apexY)) / g)
+        const tDown = Math.sqrt((2 * Math.max(20, hoop.rimY - apexY)) / g)
+        const flight = tUp + tDown
+        b.vx = clamp((targetX - b.x) / flight, -1400, 1400)
+        b.vy = clamp(-g * tUp, -1700, -480)
       }
     }
+  }
+  sim.dragIdx = -1
+  sim.pointerId = -1
+  sim.on = true
+  kick()
+}
 
-    const onPileUp = (e: PointerEvent) => {
-      if (sim.dragIdx < 0 || e.pointerId !== sim.pointerId) return
-      const box = refs.pile.current
-      const b = sim.bs[sim.dragIdx]
-      refs.balls.current[sim.dragIdx]?.classList.remove("is-grab")
-      if (b) {
-        b.grab = false
-        if (box) {
-          const rb = box.getBoundingClientRect()
-          const mx = e.clientX - rb.left
-          const my = e.clientY - rb.top
-          const moved = Math.hypot(mx - sim.startX, my - sim.startY)
-          if (moved < 10) {
-            const hoop = getHoopGeometry(sim.W, sim.H)
-            const targetX = hoop.rimLeft + hoop.rimW * 0.52
-            const apexY = Math.min(b.y - 40, hoop.rimY - (sim.W < 500 ? 64 : 88))
-            const g = 2600
-            const tUp = Math.sqrt((2 * Math.max(20, b.y - apexY)) / g)
-            const tDown = Math.sqrt((2 * Math.max(20, hoop.rimY - apexY)) / g)
-            const flight = tUp + tDown
-            b.vx = clamp((targetX - b.x) / flight, -1400, 1400)
-            b.vy = clamp(-g * tUp, -1700, -480)
-          }
-        }
-      }
-      sim.dragIdx = -1
-      sim.pointerId = -1
-      sim.on = true
-      kick()
-    }
+const pileEl = refs.pile.current
+pileEl?.addEventListener("pointerdown", onPileDown)
+pileEl?.addEventListener("pointermove", onPileMove)
+pileEl?.addEventListener("pointerup", onPileUp)
+pileEl?.addEventListener("pointercancel", onPileUp)
 
-    const pileEl = refs.pile.current
-    pileEl?.addEventListener("pointerdown", onPileDown)
-    pileEl?.addEventListener("pointermove", onPileMove)
-    pileEl?.addEventListener("pointerup", onPileUp)
-    pileEl?.addEventListener("pointercancel", onPileUp)
+const io = new IntersectionObserver(
+  (es) => {
+    for (const e of es) if (e.isIntersecting) (e.target as HTMLElement).classList.add("gj-in")
+  },
+  { rootMargin: "0px 0px 80px 0px", threshold: 0.01 },
+)
+root.querySelectorAll("[data-rv]").forEach((el) => io.observe(el))
 
-    const io = new IntersectionObserver(
-      (es) => {
-        for (const e of es) if (e.isIntersecting) (e.target as HTMLElement).classList.add("gj-in")
-      },
-      { rootMargin: "0px 0px 80px 0px", threshold: 0.01 },
-    )
-    root.querySelectorAll("[data-rv]").forEach((el) => io.observe(el))
+const onResize = () => {
+  // Ignore iOS Safari toolbar collapse/expand height-only resizes while scrolling
+  if (root.clientWidth === layoutW) return
+  syncLayoutMetrics()
+  if (refs.pile.current && sim.started) {
+    sim.W = refs.pile.current.clientWidth
+    sim.H = refs.pile.current.clientHeight
+    sim.on = true
+  }
+  kick()
+}
+const fontPromise = document.fonts?.ready
+fontPromise?.then(() => syncLayoutMetrics())
+const settledSync = window.setTimeout(() => syncLayoutMetrics(), 750)
+window.addEventListener("scroll", kick, { passive: true })
+window.addEventListener("resize", onResize)
+mq.addEventListener("change", onMq)
+const heroIn = window.setTimeout(() => refs.heroText.current?.classList.add("gj-in"), reduced ? 0 : 150)
 
-    const onResize = () => {
-      syncLayoutMetrics()
-      if (refs.pile.current && sim.started) {
-        sim.W = refs.pile.current.clientWidth
-        sim.H = refs.pile.current.clientHeight
-        sim.on = true
-      }
-      kick()
-    }
-    const fontPromise = document.fonts?.ready
-    fontPromise?.then(() => syncLayoutMetrics())
-    const settledSync = window.setTimeout(() => syncLayoutMetrics(), 750)
-    window.addEventListener("scroll", kick, { passive: true })
-    window.addEventListener("resize", onResize)
-    mq.addEventListener("change", onMq)
-    const heroIn = window.setTimeout(() => refs.heroText.current?.classList.add("gj-in"), reduced ? 0 : 150)
-
-    return () => {
-      cancelAnimationFrame(raf)
-      window.clearTimeout(heroIn)
-      window.clearTimeout(settledSync)
-      io.disconnect()
-      pileEl?.removeEventListener("pointerdown", onPileDown)
-      pileEl?.removeEventListener("pointermove", onPileMove)
-      pileEl?.removeEventListener("pointerup", onPileUp)
-      pileEl?.removeEventListener("pointercancel", onPileUp)
-      window.removeEventListener("scroll", kick)
-      window.removeEventListener("resize", onResize)
-      mq.removeEventListener("change", onMq)
-    }
+return () => {
+  cancelAnimationFrame(raf)
+  window.clearTimeout(heroIn)
+  window.clearTimeout(settledSync)
+  io.disconnect()
+  pileEl?.removeEventListener("pointerdown", onPileDown)
+  pileEl?.removeEventListener("pointermove", onPileMove)
+  pileEl?.removeEventListener("pointerup", onPileUp)
+  pileEl?.removeEventListener("pointercancel", onPileUp)
+  window.removeEventListener("scroll", kick)
+  window.removeEventListener("resize", onResize)
+  mq.removeEventListener("change", onMq)
+}
   }, [])
 
-  return { refs, hoopScore, swishTick, subscribeGateSlide, scrollToGateSlide }
+return { refs, hoopScore, swishTick, subscribeGateSlide, scrollToGateSlide }
 }

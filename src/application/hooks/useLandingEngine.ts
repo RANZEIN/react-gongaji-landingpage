@@ -92,7 +92,14 @@ export function useLandingEngine() {
 
   const [hoopScore, setHoopScore] = useState(0)
   const [swishTick, setSwishTick] = useState(0)
-  const [gateSlide, setGateSlide] = useState(0)
+  const gateSlideListenersRef = useRef<Set<(index: number) => void>>(new Set())
+
+  const subscribeGateSlide = (cb: (index: number) => void) => {
+    gateSlideListenersRef.current.add(cb)
+    return () => {
+      gateSlideListenersRef.current.delete(cb)
+    }
+  }
 
   const scrollToGateSlide = (index: number) => {
     const gt = refs.gate.current
@@ -188,10 +195,32 @@ export function useLandingEngine() {
 
     const wordSpans = Array.from(refs.pin2.current?.querySelectorAll(".gj-sw") ?? []) as HTMLElement[]
     let heroFoot: HTMLElement | null = null
+    let layoutW = root.clientWidth
+    let isMobile = layoutW < 768
+    let vh = window.innerHeight
+    let rootTopAtZero = 0
+    let s1Top = 0
+    let oh1 = 0
+    let h1 = 0
+    let gateTop = 0
+    let ohg = 0
+    let hg = 0
+    let maxGateShift = 0
+    let s2Top = 0
+    let oh2 = 0
+    let h2 = 0
+    let s3Top = 0
+    let oh3 = 0
+    let h3 = 0
+    let bandsTop = 0
+    let bandsH = 0
+    let limeTop = 0
+    let limeH = 0
     let limeHalfWidth = 1
     let stage2FolderW = 0
     let stage3WallTw = 0
     let stage3WallTh = 0
+    let wallCache: { x: number; y: number; hidden: boolean }[] = []
     let forceSync = true
     let prevP1 = -1
     let prevGateP = -1
@@ -201,24 +230,53 @@ export function useLandingEngine() {
     let prevBandPr = -1
     let prevSolid = false
 
-    // Pre-measure and write layout-sizing attributes only on mount/resize so scroll frames stay transform/opacity only
+    // Measure document-space geometry only on mount/resize so scroll ticks never trigger forced reflows
     const syncLayoutMetrics = () => {
-      const w = root.clientWidth
-      const ht = refs.heroText.current
+      const sy = window.scrollY
+      vh = window.innerHeight
+      layoutW = root.clientWidth
+      isMobile = layoutW < 768
+      const w = layoutW
+      rootTopAtZero = root.getBoundingClientRect().top + sy
+
+      const st1 = refs.s1.current
       const pn1 = refs.pin1.current
+      if (st1 && pn1) {
+        s1Top = st1.getBoundingClientRect().top + sy
+        oh1 = st1.offsetHeight
+        h1 = pn1.clientHeight
+      }
+
+      const ht = refs.heroText.current
       if (ht && pn1) {
         heroFoot = ht.querySelector(".gj-hero-foot") as HTMLElement | null
         if (heroFoot) {
-          const h1 = pn1.clientHeight
           const f = fanPose(0, DECK, w, h1)
           heroFoot.style.top = (fanPose(3, DECK, w, h1).y + 141 * f.s + 26 - ht.offsetTop).toFixed(1) + "px"
         }
       }
 
+      const gt = refs.gate.current
+      const gpn = refs.gatePin.current
+      const gtr = refs.gateTrack.current
+      const gvp = gtr?.parentElement
+      if (gt && gpn) {
+        gateTop = gt.getBoundingClientRect().top + sy
+        ohg = gt.offsetHeight
+        hg = gpn.clientHeight
+        maxGateShift = gtr && gvp ? Math.max(0, gtr.scrollWidth - gvp.clientWidth) : 0
+      }
+
       const fd = refs.folder.current
+      const st2 = refs.s2.current
       const pn2 = refs.pin2.current
+      if (st2 && pn2) {
+        s2Top = st2.getBoundingClientRect().top + sy
+        oh2 = st2.offsetHeight
+        h2 = pn2.clientHeight
+      }
       if (fd && pn2) {
-        const f = folderBox(w, pn2.clientHeight)
+        const f = folderBox(w, h2)
         stage2FolderW = f.w
         fd.style.left = f.x.toFixed(1) + "px"
         fd.style.top = f.y.toFixed(1) + "px"
@@ -226,24 +284,48 @@ export function useLandingEngine() {
         fd.style.height = (f.head + 2 * f.cell + f.gap + f.pad).toFixed(1) + "px"
       }
 
+      const st3 = refs.s3.current
       const pn3 = refs.pin3.current
-      if (pn3) {
-        const h3 = pn3.clientHeight
+      if (st3 && pn3) {
+        s3Top = st3.getBoundingClientRect().top + sy
+        oh3 = st3.offsetHeight
+        h3 = pn3.clientHeight
+        const bn = refs.banner.current
+        if (bn) {
+          bn.style.left = "0px"
+          bn.style.top = "0px"
+        }
         const u3 = unitWH(w, h3)
         stage3WallTw = w < 768 ? w * 0.27 : 195 * u3
         stage3WallTh = stage3WallTw * (210 / 195)
-        refs.wall.current.forEach((el, k) => {
-          if (!el) return
+        wallCache = refs.wall.current.map((el, k) => {
           const wp = wallPose(k, w, h3)
-          if (wp.hidden) {
-            el.style.display = "none"
-            el.style.opacity = "0"
-            return
+          if (el) {
+            if (wp.hidden) {
+              el.style.display = "none"
+              el.style.opacity = "0"
+            } else {
+              el.style.display = ""
+              el.style.width = stage3WallTw.toFixed(1) + "px"
+              el.style.height = stage3WallTh.toFixed(1) + "px"
+            }
           }
-          el.style.display = ""
-          el.style.width = stage3WallTw.toFixed(1) + "px"
-          el.style.height = stage3WallTh.toFixed(1) + "px"
+          return wp
         })
+      }
+
+      const bd = refs.bands.current
+      if (bd) {
+        const rb = bd.getBoundingClientRect()
+        bandsTop = rb.top + sy
+        bandsH = rb.height
+      }
+
+      const lm = refs.limeRef.current
+      if (lm) {
+        const rl = lm.getBoundingClientRect()
+        limeTop = rl.top + sy
+        limeH = rl.height
       }
 
       const tr = refs.limeTrack.current
@@ -258,49 +340,43 @@ export function useLandingEngine() {
       const dt = Math.min(0.05, (now - lastT) / 1000)
       lastT = now
       const t = reduced ? 99 : (now - t0) / 1000
-      const vh = window.innerHeight
       const scrollY = window.scrollY
+      const w = layoutW
       let again = false
 
-      // 1. Batch all DOM geometry reads up front to avoid forced synchronous reflows
-      const w = root.clientWidth
-      const isMobile = w < 768
-      const rootTop = root.getBoundingClientRect().top
+      // Compute relative viewport offsets purely from cached layout metrics (0 DOM layout reads!)
+      const rootTop = rootTopAtZero - scrollY
 
       const st1 = refs.s1.current
       const pn1 = refs.pin1.current
-      const r1 = st1 ? st1.getBoundingClientRect() : null
-      const h1 = pn1 ? pn1.clientHeight : 0
-      const oh1 = st1 ? st1.offsetHeight : 0
+      const r1Top = s1Top - scrollY
+      const r1Bottom = r1Top + oh1
 
       const gt = refs.gate.current
       const gpn = refs.gatePin.current
       const gtr = refs.gateTrack.current
-      const gvp = gtr?.parentElement
-      const rg = gt ? gt.getBoundingClientRect() : null
-      const hg = gpn ? gpn.clientHeight : 0
-      const ohg = gt ? gt.offsetHeight : 0
-      const maxGateShift = gtr && gvp ? Math.max(0, gtr.scrollWidth - gvp.clientWidth) : 0
+      const rgTop = gateTop - scrollY
+      const rgBottom = rgTop + ohg
 
       const st2 = refs.s2.current
       const pn2 = refs.pin2.current
-      const r2 = st2 ? st2.getBoundingClientRect() : null
-      const h2 = pn2 ? pn2.clientHeight : 0
-      const oh2 = st2 ? st2.offsetHeight : 0
+      const r2Top = s2Top - scrollY
+      const r2Bottom = r2Top + oh2
 
       const st3 = refs.s3.current
       const pn3 = refs.pin3.current
-      const r3 = st3 ? st3.getBoundingClientRect() : null
-      const h3 = pn3 ? pn3.clientHeight : 0
-      const oh3 = st3 ? st3.offsetHeight : 0
+      const r3Top = s3Top - scrollY
+      const r3Bottom = r3Top + oh3
 
       const bd = refs.bands.current
-      const rb = bd ? bd.getBoundingClientRect() : null
+      const rbTop = bandsTop - scrollY
+      const rbBottom = rbTop + bandsH
 
       const lm = refs.limeRef.current
-      const rl = lm ? lm.getBoundingClientRect() : null
+      const rlTop = limeTop - scrollY
+      const rlBottom = rlTop + limeH
 
-      // 2. Apply batched writes only for visible stages or settled boundaries
+      // Apply batched writes only for visible stages or settled boundaries
       const solid = rootTop < -40
       if (solid !== prevSolid || forceSync) {
         prevSolid = solid
@@ -308,10 +384,10 @@ export function useLandingEngine() {
       }
 
       // Stage 1: hero fan -> stack -> ecosystem staircase
-      if (st1 && pn1 && r1) {
-        const near1 = r1.bottom >= -140 && r1.top <= vh + 140
-        const p = r1.bottom < 0 ? 1 : r1.top > vh ? 0 : stageProgress(r1.top, oh1, h1)
-        const introActive = t < 2.6 && r1.bottom >= -140
+      if (st1 && pn1 && oh1 > 0) {
+        const near1 = r1Bottom >= -140 && r1Top <= vh + 140
+        const p = r1Bottom < 0 ? 1 : r1Top > vh ? 0 : stageProgress(r1Top, oh1, h1)
+        const introActive = t < 2.6 && r1Bottom >= -140
         if (near1 || introActive || Math.abs(p - prevP1) > 0.0005 || forceSync) {
           prevP1 = p
           const fanIn = easeInOut(seg(t, 1.35, 2.35))
@@ -357,8 +433,8 @@ export function useLandingEngine() {
       }
 
       // Gateway horizontal video row (scroll down glides continuously across all 3 cards)
-      if (gt && gpn && gtr && rg) {
-        const gp = rg.bottom < 0 ? 1 : rg.top > vh ? 0 : stageProgress(rg.top, ohg, hg)
+      if (gt && gpn && gtr && ohg > 0) {
+        const gp = rgBottom < 0 ? 1 : rgTop > vh ? 0 : stageProgress(rgTop, ohg, hg)
         if (Math.abs(gp - prevGateP) > 0.0005 || maxGateShift !== prevGateShift || forceSync) {
           prevGateP = gp
           prevGateShift = maxGateShift
@@ -367,14 +443,14 @@ export function useLandingEngine() {
           const nextIdx = tRow < 0.34 ? 0 : tRow < 0.72 ? 1 : 2
           if (nextIdx !== lastGateSlide) {
             lastGateSlide = nextIdx
-            setGateSlide(nextIdx)
+            gateSlideListenersRef.current.forEach((cb) => cb(nextIdx))
           }
         }
       }
 
       // Stage 2: inked paragraph + riffling deck -> staircase -> folder
-      if (st2 && pn2 && r2) {
-        const p = r2.bottom < 0 ? 1 : r2.top > vh ? 0 : stageProgress(r2.top, oh2, h2)
+      if (st2 && pn2 && oh2 > 0) {
+        const p = r2Bottom < 0 ? 1 : r2Top > vh ? 0 : stageProgress(r2Top, oh2, h2)
         if (Math.abs(p - prevP2) > 0.0005 || forceSync) {
           const prevQ = seg(prevP2 < 0 ? 0 : prevP2, 0, 0.32)
           prevP2 = p
@@ -425,16 +501,15 @@ export function useLandingEngine() {
       }
 
       // Stage 3: banner shrinks into center of mentor & learner wall
-      if (st3 && pn3 && r3) {
-        const p = r3.bottom < 0 ? 1 : r3.top > vh ? 0 : stageProgress(r3.top, oh3, h3)
+      if (st3 && pn3 && oh3 > 0) {
+        const p = r3Bottom < 0 ? 1 : r3Top > vh ? 0 : stageProgress(r3Top, oh3, h3)
         if (Math.abs(p - prevP3) > 0.0005 || forceSync) {
           const prevBannerPhase = prevP3 < 0.52
           prevP3 = p
           const bn = refs.banner.current
           if (bn && (p < 0.52 || prevBannerPhase || forceSync)) {
             const b = bannerRect(p, w, h3)
-            bn.style.left = b.x.toFixed(1) + "px"
-            bn.style.top = b.y.toFixed(1) + "px"
+            bn.style.transform = `translate3d(${b.x.toFixed(1)}px,${b.y.toFixed(1)}px,0)`
             bn.style.width = b.w.toFixed(1) + "px"
             bn.style.height = b.h.toFixed(1) + "px"
             bn.style.borderRadius = b.rad.toFixed(1) + "px"
@@ -449,8 +524,8 @@ export function useLandingEngine() {
           const th = stage3WallTh
           refs.wall.current.forEach((el, k) => {
             if (!el) return
-            const wp = wallPose(k, w, h3)
-            if (wp.hidden) return
+            const wp = wallCache[k]
+            if (!wp || wp.hidden) return
             const a = easeOut(seg(p, 0.35 + (k % 5) * 0.03, 0.55 + (k % 5) * 0.03))
             const dx = (wp.x - w / 2) * (1 - a) * 0.5
             const dy = (wp.y - h3 * 0.53) * (1 - a) * 0.5
@@ -461,8 +536,8 @@ export function useLandingEngine() {
       }
 
       // Feature bands drift apart with scroll
-      if (bd && rb) {
-        const pr = rb.bottom < 0 ? 1 : rb.top > vh ? 0 : clamp((vh - rb.top) / (vh + rb.height))
+      if (bd && bandsH > 0) {
+        const pr = rbBottom < 0 ? 1 : rbTop > vh ? 0 : clamp((vh - rbTop) / (vh + bandsH))
         if (Math.abs(pr - prevBandPr) > 0.0005 || forceSync) {
           prevBandPr = pr
           const u = unit(w)
@@ -473,15 +548,15 @@ export function useLandingEngine() {
 
       // Lime marquee & hoop simulation
       let shouldDrawPile = false
-      if (lm && rl) {
-        const limeNear = rl.bottom >= -80 && rl.top <= vh + 80
+      if (lm && limeH > 0) {
+        const limeNear = rlBottom >= -80 && rlTop <= vh + 80
         const tr = refs.limeTrack.current
         if (tr && (limeNear || forceSync)) {
           const x = (((scrollY * 0.6 + (reduced ? 0 : t * 40)) % limeHalfWidth) + limeHalfWidth) % limeHalfWidth
           tr.style.transform = `translate3d(${(-x).toFixed(1)}px,0,0)`
-          if (!reduced && rl.bottom > 0 && rl.top < vh) again = true
+          if (!reduced && rlBottom > 0 && rlTop < vh) again = true
         }
-        if (rl.top < vh * 0.7 && rl.bottom > 0 && !sim.started) {
+        if (rlTop < vh * 0.7 && rlBottom > 0 && !sim.started) {
           startPile()
           shouldDrawPile = true
         }
@@ -644,6 +719,8 @@ export function useLandingEngine() {
       }
       kick()
     }
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => onResize()) : null
+    ro?.observe(root)
     window.addEventListener("scroll", kick, { passive: true })
     window.addEventListener("resize", onResize)
     mq.addEventListener("change", onMq)
@@ -652,6 +729,7 @@ export function useLandingEngine() {
     return () => {
       cancelAnimationFrame(raf)
       window.clearTimeout(heroIn)
+      ro?.disconnect()
       io.disconnect()
       pileEl?.removeEventListener("pointerdown", onPileDown)
       pileEl?.removeEventListener("pointermove", onPileMove)
@@ -663,5 +741,5 @@ export function useLandingEngine() {
     }
   }, [])
 
-  return { refs, hoopScore, swishTick, gateSlide, scrollToGateSlide }
+  return { refs, hoopScore, swishTick, subscribeGateSlide, scrollToGateSlide }
 }

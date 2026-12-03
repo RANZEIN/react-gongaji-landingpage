@@ -272,6 +272,7 @@
   overflow: hidden;
   background: var(--card);
   box-shadow: 0 30px 54px -26px rgba(18, 17, 24, 0.46), 0 0 0 1px rgba(18, 17, 24, 0.06);
+  contain: layout style paint;
   will-change: transform;
   backface-visibility: hidden;
   opacity: 0;
@@ -2245,6 +2246,8 @@
     overflow: hidden;
     background: #3a3286;
     z-index: 2;
+    contain: layout style paint;
+    will-change: transform;
     box-shadow: 0 40px 70px -40px rgba(34, 26, 95, 0.65);
   }
 
@@ -3223,14 +3226,18 @@
       display: none;
     }
 
-    /* Keep every mobile animation smooth without multi-pass GPU blur/drop-shadow overhead */
+    /* Keep every mobile animation smooth without multi-pass GPU blur/drop-shadow/layerize overhead */
     .gj-w {
+      display: inline;
       filter: none;
-      transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
+      transform: none;
+      transition: opacity 0.36s var(--ease);
+      transition-delay: calc(var(--i) * 20ms);
     }
 
     .gj-in .gj-w {
       filter: none;
+      transform: none;
     }
 
     .gj-s1-sunburst img,
@@ -3255,9 +3262,25 @@
     }
 
     .gj-hero,
-    .gj-band,
-    .gj-card {
+    .gj-band {
       will-change: auto;
+    }
+
+    .gj-card,
+    .gj-wall,
+    .gj-gate-slide,
+    .gj-bcard,
+    .gj-plan,
+    .gj-ball {
+      contain: layout style paint;
+    }
+
+    .gj-card,
+    .gj-orange,
+    .gj-gate-track,
+    .gj-mtrack,
+    .gj-ball {
+      will-change: transform;
     }
 
     .gj-card,

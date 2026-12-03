@@ -12,7 +12,7 @@ export interface GatewayBannerSectionProps {
   gateRef: RefObject<HTMLElement>
   gatePinRef: RefObject<HTMLDivElement>
   gateTrackRef: RefObject<HTMLDivElement>
-  slide: number
+  subscribeSlide: (cb: (index: number) => void) => () => void
   onSelectSlide: (index: number) => void
 }
 
@@ -22,11 +22,23 @@ export function GatewayBannerSection({
   gateRef,
   gatePinRef,
   gateTrackRef,
-  slide,
+  subscribeSlide,
   onSelectSlide,
 }: GatewayBannerSectionProps) {
+  const [slide, setSlide] = useState(0)
   const [inView, setInView] = useState(true)
+  const [isMobileView, setIsMobileView] = useState(false)
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([])
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)")
+    setIsMobileView(mq.matches)
+    const onChange = () => setIsMobileView(mq.matches)
+    mq.addEventListener("change", onChange)
+    return () => mq.removeEventListener("change", onChange)
+  }, [])
+
+  useEffect(() => subscribeSlide(setSlide), [subscribeSlide])
 
   // Play visible slide videos while the showcase row is near the viewport
   useEffect(() => {
@@ -41,10 +53,9 @@ export function GatewayBannerSection({
   }, [gateRef])
 
   useEffect(() => {
-    const isMobile = typeof window !== "undefined" && window.innerWidth < 768
     videoRefs.current.forEach((vid, i) => {
       if (!vid) return
-      const shouldPlay = inView && (isMobile ? i === slide : Math.abs(i - slide) <= 1)
+      const shouldPlay = inView && (isMobileView ? i === slide : Math.abs(i - slide) <= 1)
       if (shouldPlay) {
         vid.muted = true
         vid.play().catch(() => { })
@@ -52,7 +63,7 @@ export function GatewayBannerSection({
         vid.pause()
       }
     })
-  }, [inView, slide])
+  }, [inView, slide, isMobileView])
 
   return (
     <section
@@ -89,7 +100,11 @@ export function GatewayBannerSection({
                       ref={(el) => {
                         videoRefs.current[i] = el
                       }}
-                      src={asset(item.video)}
+                      src={asset(
+                        isMobileView && item.video === "media/gongaji-fitur-demo-v4.mp4"
+                          ? "media/gongaji-fitur-demo-mobile.mp4"
+                          : item.video,
+                      )}
                       poster={item.path ? asset(item.path) : undefined}
                       autoPlay={i === 0}
                       loop

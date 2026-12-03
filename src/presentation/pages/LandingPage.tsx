@@ -49,7 +49,7 @@ export function LandingPage({
 }: LandingPageProps) {
   const asset = buildAssetResolver(assetBase)
   const liveArticles = useHomeArticles(articles)
-  const { refs, hoopScore, swishTick, gateSlide, scrollToGateSlide } = useLandingEngine()
+  const { refs, hoopScore, swishTick, subscribeGateSlide, scrollToGateSlide } = useLandingEngine()
 
   const [innerDark, setInnerDark] = useState(false)
   const dark = controlledDark ?? innerDark
@@ -83,7 +83,7 @@ export function LandingPage({
         gateRef={refs.gate}
         gatePinRef={refs.gatePin}
         gateTrackRef={refs.gateTrack}
-        slide={gateSlide}
+        subscribeSlide={subscribeGateSlide}
         onSelectSlide={scrollToGateSlide}
       />
 

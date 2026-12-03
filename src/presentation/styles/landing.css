@@ -757,6 +757,10 @@
   background: linear-gradient(180deg, #0c0a24 0%, #0c0a24 55%, #0f0c2b 75%, #161237 100%);
 }
 
+.gj-gate-slide:last-child {
+  background: var(--card);
+}
+
 .gj-banner img,
 .gj-banner-vid {
   position: absolute;
@@ -865,21 +869,67 @@
   z-index: 2;
 }
 
-.gj-dq-btn {
-  display: inline-flex;
-  align-items: center;
-  height: 36px;
-  padding: 0 16px;
-  border-radius: 999px;
-  background: #f8be24;
-  color: #141414;
-  font-size: 12px;
-  font-weight: 600;
-  transition: transform 0.25s var(--ease);
+.gj-dq-banner-wrap .gj-es {
+  border: 0;
+  padding: 24px 24px 76px;
 }
 
-.gj-dq-btn:hover {
-  transform: translate3d(0, -2px, 0);
+.gj-dq-banner-wrap .gj-es-stack {
+  height: 114px;
+  margin-bottom: 10px;
+}
+
+.gj-banner.is-empty-slide {
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.gj-banner.is-empty-slide .gj-switch i:first-child {
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 8px -2px rgba(18, 17, 24, 0.12);
+}
+
+.gj-banner.is-empty-slide .gj-more {
+  color: var(--ink);
+  opacity: 0.55;
+}
+
+.gj-gate-slide:last-child .gj-slide-meta {
+  color: var(--ink);
+}
+
+.gj-gate-slide:last-child .gj-slide-meta small {
+  color: var(--mute);
+}
+
+.gj-banner.is-empty-slide .gj-watch.is-empty {
+  background: var(--bg);
+  color: var(--mute);
+  border: 1px solid var(--line);
+}
+
+.gj-banner.is-empty-slide .gj-gate-dots {
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.gj-banner.is-empty-slide .gj-gate-dots button {
+  background: rgba(18, 17, 24, 0.2);
+}
+
+.gj-dark .gj-banner.is-empty-slide .gj-gate-dots button {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.gj-banner.is-empty-slide .gj-gate-dots button.on {
+  background: var(--blue);
+}
+
+.gj-banner.is-empty-slide .gj-arrows button {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 12px -6px rgba(18, 17, 24, 0.18);
 }
 
 .gj-gate-controls {
@@ -3140,6 +3190,20 @@
 
   .gj-dq-banner-wrap {
     position: absolute;
+  }
+
+  .gj-dq-banner-wrap .gj-es {
+    padding: 20px 18px 66px;
+  }
+
+  .gj-dq-banner-wrap .gj-es-stack {
+    width: 176px;
+    height: 96px;
+    margin-bottom: 8px;
+  }
+
+  .gj-dq-banner-wrap .gj-es-topics {
+    display: none;
   }
 }
 

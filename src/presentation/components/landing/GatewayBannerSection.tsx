@@ -28,6 +28,7 @@ export function GatewayBannerSection({
   const [watchVideo, setWatchVideo] = useState(true)
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([])
   const activeSlide = GATEWAY_SLIDES[slide] ?? GATEWAY_SLIDES[0]
+  const isEmptySlide = !activeSlide.video && !activeSlide.path
 
   useEffect(() => {
     if (!watchVideo) return
@@ -57,58 +58,61 @@ export function GatewayBannerSection({
             <span className="gj-tag gj-ink gj-pop gj-t5">50rb+ Download</span>
           </div>
 
-          <div className="gj-banner" data-rv>
+          <div className={"gj-banner" + (isEmptySlide ? " is-empty-slide" : "")} data-rv>
             <div ref={gateTrackRef} className="gj-gate-track">
-              {GATEWAY_SLIDES.map((item, i) => (
-                <div key={item.badge} className="gj-gate-slide">
-                  {watchVideo && item.video ? (
-                    <video
-                      ref={(el) => {
-                        videoRefs.current[i] = el
-                      }}
-                      src={asset(item.video)}
-                      poster={item.path ? asset(item.path) : undefined}
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      preload="auto"
-                      className="gj-banner-vid"
-                      style={{ objectPosition: i === 0 ? "50% 50%" : "50% 25%" }}
-                    />
-                  ) : item.path ? (
-                    <img
-                      src={asset(item.path)}
-                      alt={i === slide ? item.alt : ""}
-                      className="on"
-                      width={1400}
-                      height={560}
-                      draggable={false}
-                    />
-                  ) : (
-                    <div className="gj-dq-banner-wrap">
-                      <StackedEmptyState
-                        tone="dark"
-                        icon="video"
-                        badge="Video Segera Hadir"
-                        title="Video Profil DonasiQu Belum Tersedia"
-                        description="Dokumentasi penyaluran mushaf, guru ngaji, & program wakaf bersama Qubba Foundation sedang dipersiapkan."
-                        stackTag="Segera Hadir"
-                        action={
-                          <a className="gj-dq-btn" href="#donasiqu">
-                            Status DonasiQu →
-                          </a>
-                        }
+              {GATEWAY_SLIDES.map((item, i) => {
+                const slideHasMedia = Boolean(item.video || item.path)
+                return (
+                  <div key={item.badge} className="gj-gate-slide">
+                    {watchVideo && item.video ? (
+                      <video
+                        ref={(el) => {
+                          videoRefs.current[i] = el
+                        }}
+                        src={asset(item.video)}
+                        poster={item.path ? asset(item.path) : undefined}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        preload="auto"
+                        className="gj-banner-vid"
+                        style={{ objectPosition: i === 0 ? "50% 50%" : "50% 25%" }}
                       />
-                    </div>
-                  )}
-                  <div className="gj-banner-scrim" aria-hidden="true" />
-                  <span className="gj-slide-meta">
-                    <b>{item.badge}</b>
-                    <small>{item.caption}</small>
-                  </span>
-                </div>
-              ))}
+                    ) : item.path ? (
+                      <img
+                        src={asset(item.path)}
+                        alt={i === slide ? item.alt : ""}
+                        className="on"
+                        width={1400}
+                        height={560}
+                        draggable={false}
+                      />
+                    ) : (
+                      <div className="gj-dq-banner-wrap">
+                        <StackedEmptyState
+                          icon="video"
+                          badge="Video Segera Hadir"
+                          title="Video Profil DonasiQu Belum Tersedia"
+                          description="Dokumentasi penyaluran mushaf, guru ngaji, & program wakaf bersama Qubba Foundation sedang dipersiapkan."
+                          topics={["Wakaf Mushaf", "Guru Ngaji", "Kemanusiaan"]}
+                          stackTag="Segera Hadir"
+                          action={
+                            <a className="gj-btn" href="#donasiqu">
+                              Status DonasiQu →
+                            </a>
+                          }
+                        />
+                      </div>
+                    )}
+                    {slideHasMedia ? <div className="gj-banner-scrim" aria-hidden="true" /> : null}
+                    <span className="gj-slide-meta">
+                      <b>{item.badge}</b>
+                      <small>{item.caption}</small>
+                    </span>
+                  </div>
+                )
+              })}
             </div>
 
             <span className="gj-switch" aria-hidden="true">

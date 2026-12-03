@@ -3298,102 +3298,92 @@
       box-shadow: 0 6px 14px rgba(15, 16, 26, 0.14);
     }
 
-    .gj-iphone,
-    .gj-s1-phone,
-    .gj-s2-phonebox {
-      box-shadow: none;
-    }
+  .gj-iphone,
+  .gj-s1-phone,
+  .gj-s2-phonebox {
+    box-shadow: none;
+  }
+}
+
+/* Promote GPU layers only for the stage currently near the viewport (saves @3x iOS CALayer VRAM) */
+.is-stage-active .gj-card,
+.is-stage-active .gj-gate-track,
+.is-stage-active .gj-orange,
+.is-stage-active.gj-bands .gj-band,
+.is-stage-active .gj-mtrack,
+.is-stage-active .gj-ball {
+  will-change: transform;
+}
+
+.gj-foot {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gj-gate-track {
+    transition: none !important;
   }
 
-  /* Pre-promote below-fold reveal blocks before entry; auto-release once .gj-in completes */
-  .gj-gate-viewport:not(.gj-in),
-  .gj-bcard:not(.gj-in),
-  .gj-dqs-hero:not(.gj-in),
-  .gj-dqs-list:not(.gj-in),
-  .gj-art-grid:not(.gj-in),
-  .gj-meet:not(.gj-in),
-  .gj-arch:not(.gj-in) {
-    will-change: transform, opacity;
+  .gj-w,
+  .gj-late,
+  .gj-fade,
+  .gj-tag,
+  .gj-doodle,
+  .gj-bcard,
+  .gj-dqs-hero,
+  .gj-dqs-list,
+  .gj-art-grid,
+  .gj-gate-viewport,
+  .gj-gate-slide,
+  .gj-plan,
+  .gj-meet,
+  .gj-arch,
+  .gj-plans,
+  .gj-show,
+  .gj-vision {
+    transition: none !important;
+  }
 
-    /* Promote GPU layers only for the stage currently near the viewport (saves @3x iOS CALayer VRAM) */
-    .is-stage-active .gj-card,
-    .is-stage-active .gj-gate-track,
-    .is-stage-active .gj-orange,
-    .is-stage-active.gj-bands .gj-band,
-    .is-stage-active .gj-mtrack,
-    .is-stage-active .gj-ball {
-      will-change: transform;
-    }
+  .gj-w,
+  .gj-late,
+  .gj-fade,
+  .gj-bcard,
+  .gj-dqs-hero,
+  .gj-dqs-list,
+  .gj-art-grid,
+  .gj-gate-viewport,
+  .gj-gate-slide,
+  .gj-meet,
+  .gj-arch,
+  .gj-plans {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
 
-    .gj-foot {
-      content-visibility: auto;
-      contain-intrinsic-size: auto 420px;
-    }
+  .gj-show:not(.gj-in),
+  .gj-vision:not(.gj-in) {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
 
-    @media (prefers-reduced-motion: reduce) {
-      .gj-gate-track {
-        transition: none !important;
-      }
+  .gj-logos-track {
+    animation: none;
+  }
+}
 
-      .gj-w,
-      .gj-late,
-      .gj-fade,
-      .gj-tag,
-      .gj-doodle,
-      .gj-bcard,
-      .gj-dqs-hero,
-      .gj-dqs-list,
-      .gj-art-grid,
-      .gj-gate-viewport,
-      .gj-gate-slide,
-      .gj-plan,
-      .gj-meet,
-      .gj-arch,
-      .gj-plans,
-      .gj-show,
-      .gj-vision {
-        transition: none !important;
-      }
+.gj-reduce .gj-w {
+  transition: none;
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
 
-      .gj-w,
-      .gj-late,
-      .gj-fade,
-      .gj-bcard,
-      .gj-dqs-hero,
-      .gj-dqs-list,
-      .gj-art-grid,
-      .gj-gate-viewport,
-      .gj-gate-slide,
-      .gj-meet,
-      .gj-arch,
-      .gj-plans {
-        opacity: 1;
-        filter: none;
-        transform: none;
-      }
-
-      .gj-show:not(.gj-in),
-      .gj-vision:not(.gj-in) {
-        opacity: 0 !important;
-        visibility: hidden !important;
-        pointer-events: none !important;
-      }
-
-      .gj-logos-track {
-        animation: none;
-      }
-    }
-
-    .gj-reduce .gj-w {
-      transition: none;
-      opacity: 1;
-      filter: none;
-      transform: none;
-    }
-
-    .gj-reduce .gj-show:not(.gj-in),
-    .gj-reduce .gj-vision:not(.gj-in) {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
+.gj-reduce .gj-show:not(.gj-in),
+.gj-reduce .gj-vision:not(.gj-in) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}

@@ -25,11 +25,10 @@ export function GatewayBannerSection({
   slide,
   onSelectSlide,
 }: GatewayBannerSectionProps) {
-  const [watchVideo, setWatchVideo] = useState(true)
   const [inView, setInView] = useState(true)
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([])
 
-  // Only decode the active slide video while the banner is near the viewport
+  // Play visible slide videos while the showcase row is near the viewport
   useEffect(() => {
     const el = gateRef.current
     if (!el || typeof IntersectionObserver === "undefined") return
@@ -44,14 +43,14 @@ export function GatewayBannerSection({
   useEffect(() => {
     videoRefs.current.forEach((vid, i) => {
       if (!vid) return
-      if (watchVideo && inView && i === slide) {
+      if (inView && Math.abs(i - slide) <= 1) {
         vid.muted = true
         vid.play().catch(() => { })
       } else {
         vid.pause()
       }
     })
-  }, [watchVideo, inView, slide])
+  }, [inView, slide])
 
   return (
     <section
@@ -83,18 +82,18 @@ export function GatewayBannerSection({
                   key={item.badge}
                   className={"gj-gate-slide" + (isActive ? " is-active" : "") + (!slideHasMedia ? " is-empty-slide" : "")}
                 >
-                  {watchVideo && item.video ? (
+                  {item.video ? (
                     <video
                       ref={(el) => {
                         videoRefs.current[i] = el
                       }}
                       src={asset(item.video)}
                       poster={item.path ? asset(item.path) : undefined}
-                      autoPlay={isActive}
+                      autoPlay={i === 0}
                       loop
                       muted
                       playsInline
-                      preload={i === 0 ? "auto" : "metadata"}
+                      preload="auto"
                       className="gj-banner-vid"
                       style={{ objectPosition: i === 0 ? "50% 50%" : "50% 25%" }}
                     />
@@ -132,21 +131,6 @@ export function GatewayBannerSection({
                       <b>{item.badge}</b>
                       <small>{item.caption}</small>
                     </span>
-                    {item.video ? (
-                      <button
-                        type="button"
-                        className="gj-watch"
-                        onClick={() => setWatchVideo((v) => !v)}
-                        aria-pressed={watchVideo}
-                      >
-                        <Svg d={watchVideo ? ICON.pause : ICON.play} size={9} fill="currentColor" stroke={0} />
-                        {watchVideo ? "Tutup Video" : "Tonton Video"}
-                      </button>
-                    ) : (
-                      <span className="gj-watch is-empty" aria-disabled="true">
-                        Cuplikan Disiapkan
-                      </span>
-                    )}
                   </div>
                 </article>
               )

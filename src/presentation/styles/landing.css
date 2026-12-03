@@ -820,28 +820,6 @@
   color: rgba(255, 255, 255, 0.82);
 }
 
-.gj-watch {
-  pointer-events: auto;
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 30px;
-  padding: 0 14px;
-  border-radius: 999px;
-  background: #fff;
-  color: #141414;
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.gj-watch.is-empty {
-  background: var(--bg);
-  color: var(--mute);
-  border: 1px solid var(--line);
-  cursor: default;
-}
-
 .gj-dq-banner-wrap {
   position: absolute;
   inset: 0;
@@ -850,7 +828,7 @@
 
 .gj-dq-banner-wrap .gj-es {
   border: 0;
-  padding: 20px 20px 66px;
+  padding: 20px 20px 58px;
 }
 
 .gj-dq-banner-wrap .gj-es-stack {
@@ -3175,7 +3153,7 @@
   }
 
   .gj-dq-banner-wrap .gj-es {
-    padding: 18px 16px 86px;
+    padding: 18px 16px 56px;
   }
 
   .gj-dq-banner-wrap .gj-es-stack {
@@ -3209,8 +3187,7 @@
   .gj-s1-pill,
   .gj-bphone-pill,
   .gj-bphone-meta,
-  .gj-gate-dots,
-  .gj-watch.is-empty {
+  .gj-gate-dots {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }

@@ -56,7 +56,7 @@ export type LandingRefs = {
   balls: React.MutableRefObject<(HTMLSpanElement | null)[]>
 }
 
-const GATE_SLIDE_PROGRESS = [0.06, 0.5, 0.94] as const
+const GATE_SLIDE_PROGRESS = [0.04, 0.5, 0.96] as const
 
 export function useLandingEngine() {
   const refs: LandingRefs = {
@@ -187,13 +187,13 @@ export function useLandingEngine() {
     const wordSpans = Array.from(refs.pin2.current?.querySelectorAll(".gj-sw") ?? []) as HTMLElement[]
     let heroFoot: HTMLElement | null = null
     let limeHalfWidth = 1
-    let gateMaxShift = 0
     let stage2FolderW = 0
     let stage3WallTw = 0
     let stage3WallTh = 0
     let forceSync = true
     let prevP1 = -1
     let prevGateP = -1
+    let prevGateShift = -1
     let prevP2 = -1
     let prevP3 = -1
     let prevBandPr = -1
@@ -244,12 +244,6 @@ export function useLandingEngine() {
 
       const tr = refs.limeTrack.current
       if (tr) limeHalfWidth = tr.scrollWidth / 2 || 1
-
-      const gtr = refs.gateTrack.current
-      const gvp = gtr?.parentElement
-      if (gtr && gvp) {
-        gateMaxShift = Math.max(0, gtr.scrollWidth - gvp.clientWidth)
-      }
       forceSync = true
     }
 
@@ -277,9 +271,11 @@ export function useLandingEngine() {
       const gt = refs.gate.current
       const gpn = refs.gatePin.current
       const gtr = refs.gateTrack.current
+      const gvp = gtr?.parentElement
       const rg = gt ? gt.getBoundingClientRect() : null
       const hg = gpn ? gpn.clientHeight : 0
       const ohg = gt ? gt.offsetHeight : 0
+      const maxGateShift = gtr && gvp ? Math.max(0, gtr.scrollWidth - gvp.clientWidth) : 0
 
       const st2 = refs.s2.current
       const pn2 = refs.pin2.current
@@ -358,11 +354,12 @@ export function useLandingEngine() {
       // Gateway horizontal video row (scroll down glides continuously across all 3 cards)
       if (gt && gpn && gtr && rg) {
         const gp = rg.bottom < 0 ? 1 : rg.top > vh ? 0 : stageProgress(rg.top, ohg, hg)
-        if (Math.abs(gp - prevGateP) > 0.0005 || forceSync) {
+        if (Math.abs(gp - prevGateP) > 0.0005 || maxGateShift !== prevGateShift || forceSync) {
           prevGateP = gp
-          const tRow = seg(gp, 0.06, 0.94)
-          gtr.style.transform = `translate3d(${(-tRow * gateMaxShift).toFixed(1)}px,0,0)`
-          const nextIdx = clamp(Math.round(tRow * 2), 0, 2)
+          prevGateShift = maxGateShift
+          const tRow = seg(gp, 0.04, 0.96)
+          gtr.style.transform = `translate3d(${(-tRow * maxGateShift).toFixed(1)}px,0,0)`
+          const nextIdx = tRow < 0.34 ? 0 : tRow < 0.72 ? 1 : 2
           if (nextIdx !== lastGateSlide) {
             lastGateSlide = nextIdx
             setGateSlide(nextIdx)

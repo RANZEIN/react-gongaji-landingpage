@@ -585,170 +585,17 @@
   color: var(--mute);
 }
 
-/* Download Platform Dropdown */
-.gj-root .gj-dl-wrap {
-  position: relative;
-  display: inline-flex;
-}
-
-.gj-root .gj-dl-wrap.is-open {
-  z-index: 50;
-}
-
-.gj-root .gj-hero:has(.gj-dl-wrap.is-open),
-.gj-root .gj-bcard:has(.gj-dl-wrap.is-open) {
-  z-index: 35;
-}
-
-.gj-root .gj-bcard .gj-dl-wrap {
+/* Direct Device-Aware Download Link */
+.gj-root .gj-bcard .gj-dl-chip {
   align-self: flex-start;
   margin-top: 6px;
 }
 
-.gj-root .gj-bcard .gj-dl-chip {
-  margin-top: 0;
-}
-
-.gj-root .gj-dqs-hero .gj-dl-wrap {
+.gj-root .gj-dqs-hero .gj-dl-link {
   margin-top: auto;
+  align-self: flex-start;
   position: relative;
   z-index: 3;
-}
-
-.gj-root .gj-dl-trigger {
-  gap: 7px;
-}
-
-.gj-root .gj-dl-chev {
-  transition: transform 0.22s var(--ease);
-}
-
-.gj-root .gj-dl-wrap.is-open .gj-dl-chev {
-  transform: rotate(180deg);
-}
-
-.gj-root .gj-dl-menu {
-  position: absolute;
-  z-index: 60;
-  width: min(244px, calc(100vw - 32px));
-  padding: 6px;
-  border-radius: 14px;
-  background: var(--card);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  box-shadow: 0 22px 48px -16px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(0, 0, 0, 0.04);
-  text-align: left;
-  animation: gj-dl-fade 0.16s var(--ease);
-}
-
-.gj-root .gj-dl-menu.is-bottom {
-  top: calc(100% + 10px);
-}
-
-.gj-root .gj-dl-menu.is-top {
-  bottom: calc(100% + 10px);
-}
-
-.gj-root .gj-dl-menu.is-start {
-  left: 0;
-}
-
-.gj-root .gj-dl-menu.is-end {
-  right: 0;
-}
-
-.gj-root .gj-dl-menu.is-center {
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.gj-root .gj-dl-head {
-  padding: 5px 10px 4px;
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--mute);
-}
-
-.gj-root .gj-dl-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 10px;
-  border-radius: 10px;
-  transition: background-color 0.18s ease;
-}
-
-.gj-root .gj-dl-item:hover,
-.gj-root .gj-dl-item:focus-visible {
-  background: var(--bg);
-}
-
-.gj-root .gj-dl-ico {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  flex: none;
-  display: grid;
-  place-items: center;
-}
-
-.gj-root .gj-dl-ico.is-play {
-  background: rgba(81, 69, 185, 0.12);
-  color: var(--blue);
-}
-
-.dark .gj-root .gj-dl-ico.is-play,
-.gj-root.gj-dark .gj-dl-ico.is-play {
-  background: rgba(171, 166, 222, 0.16);
-}
-
-.gj-root .gj-dl-ico.is-apple {
-  background: var(--bg);
-  border: 1px solid var(--line);
-  color: var(--ink);
-}
-
-.gj-root .gj-dl-meta {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  flex: 1;
-}
-
-.gj-root .gj-dl-meta b {
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.2;
-  color: var(--ink);
-}
-
-.gj-root .gj-dl-meta small {
-  font-size: 11px;
-  line-height: 1.25;
-  color: var(--mute);
-  margin-top: 2px;
-}
-
-.gj-root .gj-dl-ext {
-  color: var(--mute);
-  flex: none;
-  transition: transform 0.2s ease, color 0.2s ease;
-}
-
-.gj-root .gj-dl-item:hover .gj-dl-ext {
-  color: var(--blue);
-  transform: translate(1.5px, -1.5px);
-}
-
-@keyframes gj-dl-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
 }
 
 /* Reusable Layered Empty State UI */
@@ -1130,8 +977,7 @@
   }
 
   .gj-duo-pill,
-  .gj-art-cat,
-  .gj-root .gj-dl-menu {
+  .gj-art-cat {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -1156,10 +1002,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gj-root .gj-dl-menu,
-  .gj-root .gj-dl-chev,
-  .gj-root .gj-dl-item,
-  .gj-root .gj-dl-ext,
   .gj-root .gj-es-layer {
     animation: none !important;
     transition: none !important;

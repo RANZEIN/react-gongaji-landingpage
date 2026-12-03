@@ -34,3 +34,38 @@ export const buildAssetResolver = (assetBase = "/assets/") => {
   return (rel: string) => base + rel
 }
 
+export interface DeviceStoreTarget {
+  platform: "ios" | "android" | "other"
+  storeName: "App Store" | "Google Play"
+  href: string
+}
+
+/** Detect user device OS so download CTA redirects straight to App Store or Google Play. */
+export function detectDeviceStore(): DeviceStoreTarget {
+  if (typeof navigator === "undefined") {
+    return { platform: "other", storeName: "Google Play", href: GONGAJI_LINKS.playStore }
+  }
+
+  const ua = navigator.userAgent || ""
+  const navPlatform =
+    (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform ||
+    navigator.platform ||
+    ""
+  const maxTouchPoints = navigator.maxTouchPoints || 0
+
+  if (/android/i.test(ua) || /android/i.test(navPlatform)) {
+    return { platform: "android", storeName: "Google Play", href: GONGAJI_LINKS.playStore }
+  }
+
+  const isAppleDevice =
+    /iphone|ipad|ipod|macintosh|mac os x/i.test(ua) ||
+    /iphone|ipad|ipod|ios|mac/i.test(navPlatform) ||
+    (/mac/i.test(navPlatform) && maxTouchPoints > 1)
+
+  if (isAppleDevice) {
+    return { platform: "ios", storeName: "App Store", href: GONGAJI_LINKS.appStore }
+  }
+
+  return { platform: "other", storeName: "Google Play", href: GONGAJI_LINKS.playStore }
+}
+

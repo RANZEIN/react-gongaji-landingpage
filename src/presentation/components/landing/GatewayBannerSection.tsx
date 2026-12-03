@@ -58,7 +58,7 @@ export function GatewayBannerSection({
             <span className="gj-tag gj-ink gj-pop gj-t5">50rb+ Download</span>
           </div>
 
-          <div className={"gj-banner" + (isEmptySlide ? " is-empty-slide" : "")} data-rv>
+          <div className="gj-banner" data-rv data-empty={isEmptySlide ? "true" : undefined}>
             <div ref={gateTrackRef} className="gj-gate-track">
               {GATEWAY_SLIDES.map((item, i) => {
                 const slideHasMedia = Boolean(item.video || item.path)

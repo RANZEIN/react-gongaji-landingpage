@@ -21,7 +21,7 @@ export function TrustMarqueeSection() {
               <RevealWords parts={["Perjalanan baik", ["yang terus bertumbuh.", "gj-grey"]]} />
             </h2>
             <p className="gj-small gj-late">
-              50 ribu+ download · 10 ribu+ pengguna aktif bulanan · Ribuan aktivitas tilawah setiap hari (Data internal Gongaji App, September 2026).
+              50rb+ unduhan · 10rb+ pengguna aktif bulanan · Ribuan tilawah harian (Gongaji App, Sept 2026).
             </p>
           </div>
           <div className="gj-mini-arrows" aria-hidden="true">

@@ -39,7 +39,7 @@ export function HeroShowcaseSection({
           </h1>
           <div className="gj-hero-foot">
             <p className="gj-fade" style={{ ["--d" as string]: "1.9s" } as CSSProperties}>
-              Gongaji adalah ekosistem digital Muslim: aplikasi tilawah harian Gongaji App, kelas belajar mengaji Qursus, dan platform kebaikan DonasiQu.
+              Satu ekosistem Muslim untuk menjaga tilawah harian di Gongaji App, belajar mengaji terbimbing di Qursus, dan berbagi kebaikan lewat DonasiQu.
             </p>
             <div className="gj-btns gj-fade" style={{ ["--d" as string]: "2.05s" } as CSSProperties}>
               <DownloadDropdown variant="pill" label="Unduh Gongaji App" align="center" />
@@ -57,11 +57,11 @@ export function HeroShowcaseSection({
             <RevealWords parts={["APA ITU GONGAJI · EKOSISTEM DIGITAL"]} />
           </p>
           <h2 className="gj-h2 gj-big">
-            <RevealWords parts={["Berawal dari app,", "\n", ["tumbuh jadi", "gj-red"], "\n", "ekosistem Qur'an."]} at={4} />
+            <RevealWords parts={["Berawal dari aplikasi,", "\n", ["tumbuh jadi", "gj-red"], "\n", "ekosistem Al-Qur’an."]} at={4} />
           </h2>
           <p className="gj-body gj-wrapp">
             <RevealWords
-              parts={["Berawal dari Gongaji App sebagai sahabat tilawah harian, kini bertumbuh bersama Qursus untuk belajar mengaji dan DonasiQu untuk berbagi kebaikan."]}
+              parts={["Dari sahabat tilawah harian di Gongaji App, kini hadir Qursus untuk belajar mengaji bersama pengajar dan DonasiQu untuk menyalurkan kebaikan."]}
               at={12}
             />
           </p>

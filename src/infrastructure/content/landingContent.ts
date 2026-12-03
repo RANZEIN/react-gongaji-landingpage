@@ -128,23 +128,23 @@ export const GATEWAY_SLIDES: readonly GatewaySlide[] = [
   {
     path: "mentors/qursus-mentor.webp",
     video: "media/gongaji-fitur-demo-v4.mp4",
-    alt: "Gongaji App — teman membangun kebiasaan bersama Al-Qur'an",
+    alt: "Gongaji App — sahabat tilawah dan ibadah harian bersama Al-Qur’an",
     badge: "01 · Gongaji App",
-    caption: "Tilawah harian, murottal, & 25+ fitur ibadah",
+    caption: "Tilawah harian, murottal, dan 25+ fitur ibadah",
   },
   {
     path: "mentors/qursus-mentor.webp",
     video: "media/video-qursus.mp4",
-    alt: "Qursus by Gongaji — belajar mengaji online bersama pengajar",
+    alt: "Qursus by Gongaji — kelas mengaji live terbimbing pengajar",
     badge: "02 · Qursus",
-    caption: "Kelas grup kecil 5–8 orang, Pemula hingga Mahir",
+    caption: "Kelas live 5–8 peserta, Pemula 1 hingga Mahir 2",
   },
   {
     path: null,
     video: null,
-    alt: "DonasiQu by Gongaji — segera hadir",
+    alt: "DonasiQu by Gongaji — segera hadir bersama Qubba Foundation",
     badge: "03 · DonasiQu",
-    caption: "Segera hadir · Sedekah & wakaf bersama Qubba Foundation",
+    caption: "Kanal sedekah & wakaf bersama Qubba Foundation",
   },
 ]
 
@@ -312,12 +312,12 @@ export const QURSUS_FEATURED_MENTOR = {
 } as const
 
 export const TRUST_ITEMS = [
-  "50rb+ Download",
+  "50rb+ Unduhan",
   "10rb+ Pengguna Aktif",
-  "4.8★ Rating Pengguna",
+  "Rating 4.8★",
   "25+ Fitur Ibadah",
   "300+ Buku Qu-Lib",
-  "Qubba Foundation",
+  "Mitra Qubba Foundation",
 ] as const
 
 export const DOODLES = [

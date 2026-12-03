@@ -35,7 +35,7 @@ export function GatewayBannerSection({
     videoRefs.current.forEach((vid) => {
       if (!vid) return
       vid.muted = true
-      vid.play().catch(() => {})
+      vid.play().catch(() => { })
     })
   }, [watchVideo])
 
@@ -55,7 +55,7 @@ export function GatewayBannerSection({
             <h2 className="gj-h2">
               <RevealWords parts={["Dari aplikasi ibadah,", "\n", "ke kelas & aksi peduli."]} at={3} />
             </h2>
-            <span className="gj-tag gj-ink gj-pop gj-t5">50rb+ Download</span>
+            <span className="gj-tag gj-ink gj-pop gj-t5">50rb+ Unduhan</span>
           </div>
 
           <div className="gj-banner" data-rv data-empty={isEmptySlide ? "true" : undefined}>
@@ -92,14 +92,14 @@ export function GatewayBannerSection({
                       <div className="gj-dq-banner-wrap">
                         <StackedEmptyState
                           icon="video"
-                          badge="Video Segera Hadir"
-                          title="Video Profil DonasiQu Belum Tersedia"
-                          description="Dokumentasi penyaluran mushaf, guru ngaji, & program wakaf bersama Qubba Foundation sedang dipersiapkan."
+                          badge="Dalam Persiapan"
+                          title="Video Profil DonasiQu Segera Hadir"
+                          description="Cuplikan penyaluran mushaf, kafalah guru ngaji, dan program wakaf bersama Qubba Foundation sedang disiapkan."
                           topics={["Wakaf Mushaf", "Guru Ngaji", "Kemanusiaan"]}
-                          stackTag="Segera Hadir"
+                          stackTag="DonasiQu"
                           action={
                             <a className="gj-btn" href="#donasiqu">
-                              Status DonasiQu →
+                              Lihat Status DonasiQu →
                             </a>
                           }
                         />
@@ -135,7 +135,7 @@ export function GatewayBannerSection({
               </button>
             ) : (
               <span className="gj-watch is-empty" aria-disabled="true">
-                Video Belum Tersedia
+                Cuplikan Disiapkan
               </span>
             )}
 

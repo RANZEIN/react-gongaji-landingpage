@@ -60,7 +60,7 @@ export function InteractiveHoopSection({
               🏀 Skor <b>{hoopScore}</b>
             </span>
             <small key={swishTick} className={swishTick > 0 ? "gj-swish-pop" : ""}>
-              {swishTick > 0 ? "Masuk! +1" : "Lempar fitur"}
+              {swishTick > 0 ? "Masuk! +1" : "Tarik & lempar ke ring"}
             </small>
           </div>
           <div className={"gj-hoop" + (swishTick > 0 ? " is-swish" : "")} key={"hoop-" + swishTick} aria-hidden="true">

@@ -143,6 +143,7 @@ export function Footer({
             </li>
             <li>
               Kemitraan <span className="gj-soon">Mitra</span>
+              Kemitraan &amp; Kolaborasi
             </li>
           </ul>
           <p className="gj-copy">© 2026 Gongaji. Semua hak dilindungi.</p>

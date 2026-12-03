@@ -116,7 +116,7 @@ export interface StackedEmptyStateProps {
 }
 
 export function StackedEmptyState({
-  badge = "Coming Soon",
+  badge = "Segera Hadir",
   title,
   description,
   topics,

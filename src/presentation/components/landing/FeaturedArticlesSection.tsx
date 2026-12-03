@@ -19,11 +19,11 @@ export function FeaturedArticlesSection({ asset, articles, onNavigate }: Feature
               <RevealWords parts={["ARTIKEL &", ["WAWASAN", "gj-purplew"]]} />
             </p>
             <h2 className="gj-h2">
-              <RevealWords parts={["Artikel Pilihan &", "\n", "Panduan Qur'an"]} at={2} />
+              <RevealWords parts={["Artikel Pilihan &", "\n", "Panduan Al-Qur’an"]} at={2} />
             </h2>
           </div>
           <p className="gj-small gj-art-sub">
-            Bacaan ringan seputar Ramadan, fikih keluarga, dan tadabbur Al-Qur'an langsung dari redaksi Gongaji.
+            Bacaan ringan seputar Ramadan, fikih keluarga, dan tadabbur Al-Qur’an langsung dari redaksi Gongaji.
           </p>
         </div>
 

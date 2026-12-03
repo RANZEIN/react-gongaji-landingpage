@@ -30,7 +30,7 @@ export function QursusSection({
     const vid = videoRef.current
     if (!vid) return
     vid.muted = true
-    vid.play().catch(() => {})
+    vid.play().catch(() => { })
   }, [])
 
   return (
@@ -52,7 +52,7 @@ export function QursusSection({
             dibimbing pengajar?
           </h2>
           <p className="gj-small gj-center">
-            Qursus menghadirkan kelas live grup kecil 5–8 peserta berjenjang (Pemula 1 – Mahir 2), dengan pendampingan terpisah bagi ikhwan &amp; akhwat.
+            Belajar dalam kelas live grup kecil 5–8 peserta berjenjang (Pemula 1 – Mahir 2), dengan kelas terpisah bagi ikhwan &amp; akhwat.
           </p>
         </div>
 

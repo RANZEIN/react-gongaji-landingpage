@@ -28,17 +28,17 @@ export function DonasiQuSection({ asset, campaigns }: DonasiQuSectionProps) {
 
         <div className="gj-dqs-grid">
           <div className="gj-dqs-hero" data-rv>
-            <span className="gj-dqs-pill">Coming Soon · Qubba Foundation</span>
-            <h3>Platform DonasiQu Segera Hadir</h3>
+            <span className="gj-dqs-pill">Segera Hadir · Qubba Foundation</span>
+            <h3>Berbagi Lebih Dekat lewat DonasiQu</h3>
             <p>
-              Bersama Yayasan Quran Bina Bangsa (Qubba Foundation), DonasiQu sedang dipersiapkan sebagai kanal sedekah, zakat, dan wakaf dengan laporan penyaluran terbuka.
+              Sedang dipersiapkan sebagai kanal resmi sedekah, zakat, dan wakaf bersama Yayasan Quran Bina Bangsa dengan laporan penyaluran terbuka.
             </p>
             <div className="gj-dqs-chips">
-              <span>Segera Hadir</span>
-              <span>Sedekah &amp; Wakaf</span>
+              <span>Wakaf &amp; Zakat</span>
+              <span>Sedekah Rutin</span>
               <span>Laporan Terbuka</span>
             </div>
-            <DownloadDropdown variant="pill" label="Pantau di Gongaji App" align="start" placement="top" />
+            <DownloadDropdown variant="pill" label="Ikuti Kabarnya di App" align="start" placement="top" />
             <img
               src={asset("media/donasiqu-program.webp")}
               alt="Ilustrasi sedekah dan wakaf DonasiQu by Gongaji"
@@ -78,11 +78,11 @@ export function DonasiQuSection({ asset, campaigns }: DonasiQuSectionProps) {
             ) : (
               <StackedEmptyState
                 icon="heart"
-                badge="Coming Soon"
-                title="Belum Ada Program Donasi Aktif"
-                description="Program penggalangan dana untuk wakaf mushaf santri, insentif guru ngaji, dan bantuan kemanusiaan akan segera tersedia saat DonasiQu resmi diluncurkan."
-                topics={["Wakaf Mushaf", "Insentif Guru Ngaji", "Kemanusiaan"]}
-                stackTag="Segera Hadir"
+                badge="Segera Hadir"
+                title="Program DonasiQu Sedang Disiapkan"
+                description="Penyaluran wakaf mushaf santri, kafalah guru ngaji, dan bantuan kemanusiaan akan segera dibuka saat DonasiQu resmi meluncur."
+                topics={["Wakaf Mushaf", "Kafalah Guru Ngaji", "Kemanusiaan"]}
+                stackTag="DonasiQu"
               />
             )}
           </div>

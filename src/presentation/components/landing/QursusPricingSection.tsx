@@ -15,7 +15,7 @@ export function QursusPricingSection() {
           </h2>
           <p className="gj-small gj-wrapp">
             <RevealWords
-              parts={["Harga sama untuk semua level dari Pemula 1 hingga Mahir 2. Termasuk kelas live 3 bulan, evaluasi, rapor, dan sertifikat."]}
+              parts={["Biaya seragam untuk semua level (Pemula 1 – Mahir 2). Sudah termasuk kelas live 3 bulan, evaluasi berkala, rapor, dan sertifikat."]}
               at={2}
             />
           </p>
@@ -39,14 +39,14 @@ export function QursusPricingSection() {
             <b>
               <sup>Rp</sup>750<small>rb</small>
             </b>
-            <em>Dicicil selama 3 bulan</em>
+            <em>Cicilan 3× selama 3 bulan</em>
           </div>
           <div className="gj-plan gj-p3">
             <small>Beasiswa</small>
             <b>
               <sup>Rp</sup>0<small>/batch</small>
             </b>
-            <em>Jalur beasiswa Pemula 1–3</em>
+            <em>Kuota khusus Pemula 1–3</em>
           </div>
         </div>
       </div>

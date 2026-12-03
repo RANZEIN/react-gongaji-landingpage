@@ -37,19 +37,19 @@ export function PhilosophySection({
               </span>
             ))}
             <br />
-            {"/ hingga menutup hari dengan".split(" ").map((w, i) => (
+            {"hingga menutup hari dengan".split(" ").map((w, i) => (
               <span key={"b" + i} className="gj-sw">
                 {w}{" "}
               </span>
             ))}{" "}
             <span className="gj-sw gj-mintw">tilawah </span>
-            <span className="gj-sw">dan hafalan </span>
+            <span className="gj-sw">dan hafalan, </span>
             <span className="gj-chip gj-sw">
               <img src={asset("icons/tafsir.webp")} alt="" width={44} height={44} />
             </span>{" "}
             <span className="gj-sw">Gongaji App </span>
             <br />
-            {"menyatukan Al-Qur'an, murottal, dan".split(" ").map((w, i) => (
+            {"menyatukan Al-Qur’an, murottal, dan".split(" ").map((w, i) => (
               <span key={"c" + i} className="gj-sw">
                 {w}{" "}
               </span>
@@ -95,7 +95,7 @@ export function PhilosophySection({
             />
           </p>
           <a className="gj-textlink gj-late" href="#fitur">
-            Jelajahi fitur app
+            Lihat semua fitur
           </a>
         </div>
 
@@ -125,7 +125,7 @@ export function PhilosophySection({
                     App
                   </b>
                   <small>4.8★ · Gratis</small>
-                  <p>Mushaf, target khatam, 11 qari, Qu-Lib 300+ buku &amp; jadwal shalat.</p>
+                  <p>Mushaf digital, target khatam, murottal 11 qari, Qu-Lib 300+ buku, &amp; jadwal shalat.</p>
                 </div>
               )
             }
@@ -278,7 +278,7 @@ export function PhilosophySection({
           })}
         </div>
         <span className="gj-tag gj-orange gj-t8">@gongaji.app</span>
-      </div>
-    </section>
+      </div >
+    </section >
   )
 }

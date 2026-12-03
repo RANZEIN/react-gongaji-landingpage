@@ -27,14 +27,14 @@ export function DownloadSplitSection({ asset }: DownloadSplitSectionProps) {
               <br />
               <span>Gongaji App</span>
             </h3>
-            <p className="gj-small">Tersedia gratis di Google Play dan App Store (4.8★). Mulai kebiasaan tilawahmu hari ini.</p>
+            <p className="gj-small">Gratis di Google Play &amp; App Store dengan rating 4.8★. Mulai jaga kebiasaan tilawahmu hari ini.</p>
             <div className="gj-store-row">
               <a
                 className="gj-store-badge"
                 href={GONGAJI_LINKS.playStore}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Download Gongaji di Google Play"
+                aria-label="Unduh Gongaji App di Google Play"
               >
                 <img src={asset("badges/google-play.svg")} alt="" height={40} />
               </a>
@@ -43,7 +43,7 @@ export function DownloadSplitSection({ asset }: DownloadSplitSectionProps) {
                 href={GONGAJI_LINKS.appStore}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Download Gongaji di App Store"
+                aria-label="Unduh Gongaji App di App Store"
               >
                 <img src={asset("badges/app-store.svg")} alt="" height={40} />
               </a>
@@ -65,7 +65,7 @@ export function DownloadSplitSection({ asset }: DownloadSplitSectionProps) {
               <br />
               di Qursus
             </h3>
-            <p className="gj-small">Ikuti asesmen awal, pilih jadwal kelas live kecil bersama pengajar bersertifikat, dan pantau rapor progresmu.</p>
+            <p className="gj-small">Ikuti asesmen penempatan level, pilih jadwal kelas live grup kecil, dan pantau progres bacaanmu.</p>
             <a className="gj-btn" href={GONGAJI_LINKS.qursus} target="_blank" rel="noopener noreferrer">
               Daftar Qursus
             </a>

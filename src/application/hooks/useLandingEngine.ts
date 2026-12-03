@@ -193,9 +193,11 @@ export function useLandingEngine() {
 
     const flag = (el: HTMLElement | null, cls: string, on: boolean) => el && el.classList.toggle(cls, on)
 
-    const wordSpans = Array.from(refs.pin2.current?.querySelectorAll(".gj-sw") ?? []) as HTMLElement[]
+    let wordSpans: HTMLElement[] = Array.from(refs.pin2.current?.querySelectorAll(".gj-sw") ?? [])
+    let wordOpacityCache: number[] = new Array(wordSpans.length).fill(-1)
     let heroFoot: HTMLElement | null = null
     let layoutW = root.clientWidth
+    let lastRootH = root.scrollHeight
     let isMobile = layoutW < 768
     let vh = window.innerHeight
     let rootTopAtZero = 0
@@ -230,30 +232,26 @@ export function useLandingEngine() {
     let prevBandPr = -1
     let prevSolid = false
 
-    // Measure document-space geometry only on mount/resize so scroll ticks never trigger forced reflows
+    // Batch all DOM reads first, then all DOM writes so init/resize never cause interleaved forced reflows
     const syncLayoutMetrics = () => {
       const sy = window.scrollY
       vh = window.innerHeight
       layoutW = root.clientWidth
+      lastRootH = root.scrollHeight
       isMobile = layoutW < 768
       const w = layoutW
+
       rootTopAtZero = root.getBoundingClientRect().top + sy
 
       const st1 = refs.s1.current
       const pn1 = refs.pin1.current
+      const ht = refs.heroText.current
+      const htOffsetTop = ht ? ht.offsetTop : 0
+      heroFoot = ht ? (ht.querySelector(".gj-hero-foot") as HTMLElement | null) : null
       if (st1 && pn1) {
         s1Top = st1.getBoundingClientRect().top + sy
         oh1 = st1.offsetHeight
         h1 = pn1.clientHeight
-      }
-
-      const ht = refs.heroText.current
-      if (ht && pn1) {
-        heroFoot = ht.querySelector(".gj-hero-foot") as HTMLElement | null
-        if (heroFoot) {
-          const f = fanPose(0, DECK, w, h1)
-          heroFoot.style.top = (fanPose(3, DECK, w, h1).y + 141 * f.s + 26 - ht.offsetTop).toFixed(1) + "px"
-        }
       }
 
       const gt = refs.gate.current
@@ -275,6 +273,38 @@ export function useLandingEngine() {
         oh2 = st2.offsetHeight
         h2 = pn2.clientHeight
       }
+
+      const st3 = refs.s3.current
+      const pn3 = refs.pin3.current
+      if (st3 && pn3) {
+        s3Top = st3.getBoundingClientRect().top + sy
+        oh3 = st3.offsetHeight
+        h3 = pn3.clientHeight
+      }
+
+      const bd = refs.bands.current
+      if (bd) {
+        const rb = bd.getBoundingClientRect()
+        bandsTop = rb.top + sy
+        bandsH = rb.height
+      }
+
+      const lm = refs.limeRef.current
+      if (lm) {
+        const rl = lm.getBoundingClientRect()
+        limeTop = rl.top + sy
+        limeH = rl.height
+      }
+
+      const tr = refs.limeTrack.current
+      if (tr) limeHalfWidth = tr.scrollWidth / 2 || 1
+
+      // Now perform all DOM writes in one pass
+      if (heroFoot && pn1) {
+        const f = fanPose(0, DECK, w, h1)
+        heroFoot.style.top = (fanPose(3, DECK, w, h1).y + 141 * f.s + 26 - htOffsetTop).toFixed(1) + "px"
+      }
+
       if (fd && pn2) {
         const f = folderBox(w, h2)
         stage2FolderW = f.w
@@ -284,12 +314,7 @@ export function useLandingEngine() {
         fd.style.height = (f.head + 2 * f.cell + f.gap + f.pad).toFixed(1) + "px"
       }
 
-      const st3 = refs.s3.current
-      const pn3 = refs.pin3.current
       if (st3 && pn3) {
-        s3Top = st3.getBoundingClientRect().top + sy
-        oh3 = st3.offsetHeight
-        h3 = pn3.clientHeight
         const bn = refs.banner.current
         if (bn) {
           bn.style.left = "0px"
@@ -314,22 +339,6 @@ export function useLandingEngine() {
         })
       }
 
-      const bd = refs.bands.current
-      if (bd) {
-        const rb = bd.getBoundingClientRect()
-        bandsTop = rb.top + sy
-        bandsH = rb.height
-      }
-
-      const lm = refs.limeRef.current
-      if (lm) {
-        const rl = lm.getBoundingClientRect()
-        limeTop = rl.top + sy
-        limeH = rl.height
-      }
-
-      const tr = refs.limeTrack.current
-      if (tr) limeHalfWidth = tr.scrollWidth / 2 || 1
       forceSync = true
     }
 
@@ -404,12 +413,9 @@ export function useLandingEngine() {
             const ti = easeInOut(seg(p, 0.44 + i * 0.02, 0.62 + i * 0.02))
             if (ti > 0) pose = mixPose(pose, stairPose(i, w, h1), ti)
             if (i === DECK - 1 && t < 1.6) {
-              pose = {
-                ...pose,
-                y: lerp(h1 + 260, pose.y, rise),
-                r: lerp(-32, pose.r, easeInOut(seg(t, 0.6, 1.6))),
-                ry: lerp(0, pose.ry, rise),
-              }
+              pose.y = lerp(h1 + 260, pose.y, rise)
+              pose.r = lerp(-32, pose.r, easeInOut(seg(t, 0.6, 1.6)))
+              pose.ry = lerp(0, pose.ry, rise)
             } else if (i < DECK - 1) {
               pose.o = seg(t, 0.95, 1.15)
             }
@@ -479,7 +485,11 @@ export function useLandingEngine() {
           }
           if (q !== prevQ || forceSync) {
             for (let i = 0; i < wordSpans.length; i++) {
-              wordSpans[i].style.opacity = inkAt(reduced ? 1 : q, i, wordSpans.length).toFixed(3)
+              const op = inkAt(reduced ? 1 : q, i, wordSpans.length)
+              if (Math.abs(op - wordOpacityCache[i]) > 0.008 || forceSync) {
+                wordOpacityCache[i] = op
+                wordSpans[i].style.opacity = op.toFixed(3)
+              }
             }
           }
           const wt = refs.whether.current
@@ -710,6 +720,7 @@ export function useLandingEngine() {
     )
     root.querySelectorAll("[data-rv]").forEach((el) => io.observe(el))
 
+    let resizeRaf = 0
     const onResize = () => {
       syncLayoutMetrics()
       if (refs.pile.current && sim.started) {
@@ -719,7 +730,18 @@ export function useLandingEngine() {
       }
       kick()
     }
-    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => onResize()) : null
+    const ro =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => {
+          if (resizeRaf) return
+          resizeRaf = requestAnimationFrame(() => {
+            resizeRaf = 0
+            const nextW = root.clientWidth
+            const nextH = root.scrollHeight
+            if (nextW !== layoutW || Math.abs(nextH - lastRootH) > 4) onResize()
+          })
+        })
+        : null
     ro?.observe(root)
     window.addEventListener("scroll", kick, { passive: true })
     window.addEventListener("resize", onResize)
@@ -728,6 +750,7 @@ export function useLandingEngine() {
 
     return () => {
       cancelAnimationFrame(raf)
+      cancelAnimationFrame(resizeRaf)
       window.clearTimeout(heroIn)
       ro?.disconnect()
       io.disconnect()

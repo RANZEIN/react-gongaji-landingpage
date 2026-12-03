@@ -314,14 +314,18 @@ export const QURSUS_FEATURED_MENTOR = {
 export const PARTNER_LOGOS = [
   {
     id: "pusdiqu",
-    name: "Pusdiqu — Pusat Studi Al-Qur’an",
+    name: "Pusdiqu",
+    role: "Pendidikan Al-Qur’an",
+    detail: "Pusat Studi Al-Qur’an",
     path: "partner/pusdiqu.png",
     width: 751,
     height: 773,
   },
   {
     id: "qubba-foundation",
-    name: "Qubba Foundation (Yayasan Quran Bina Bangsa)",
+    name: "Qubba Foundation",
+    role: "Filantropi & Wakaf",
+    detail: "Yayasan Quran Bina Bangsa",
     path: "partner/qubba-foundation.png",
     width: 2047,
     height: 566,
@@ -329,6 +333,8 @@ export const PARTNER_LOGOS = [
   {
     id: "sharing-happiness",
     name: "Sharing Happiness",
+    role: "Aksi Kemanusiaan",
+    detail: "Kolaborasi Kebaikan",
     path: "partner/sharing-happiness.png",
     width: 1650,
     height: 975,

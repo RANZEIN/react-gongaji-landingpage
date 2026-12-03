@@ -1,27 +1,27 @@
-import { TRUST_ITEMS } from "@/infrastructure/content/landingContent"
+import { PARTNER_LOGOS } from "@/infrastructure/content/landingContent"
 import { ICON, Svg } from "@/presentation/components/ui/Icon"
 import { RevealWords } from "@/presentation/components/ui/RevealWords"
 
-const TRUST_ICONS = [
-  ICON.download,
-  ICON.user,
-  ICON.spark,
-  ICON.grid,
-  ICON.book,
-  ICON.globe,
-] as const
+export interface TrustMarqueeSectionProps {
+  asset: (rel: string) => string
+}
 
-export function TrustMarqueeSection() {
+const MARQUEE_CYCLES = [0, 1, 2] as const
+
+export function TrustMarqueeSection({ asset }: TrustMarqueeSectionProps) {
   return (
-    <section className="gj-sec gj-trust" aria-label="Pencapaian Gongaji">
+    <section className="gj-sec gj-trust" aria-label="Partner Kami">
       <div className="gj-wrap" data-rv>
         <div className="gj-trust-head">
           <div>
+            <p className="gj-eyebrow">
+              <RevealWords parts={["PARTNER KAMI · KOLABORASI KEBAIKAN"]} />
+            </p>
             <h2 className="gj-h3">
-              <RevealWords parts={["Perjalanan baik", ["yang terus bertumbuh.", "gj-grey"]]} />
+              <RevealWords parts={["Bersinergi bersama", ["mitra terpercaya.", "gj-grey"]]} at={2} />
             </h2>
-            <p className="gj-small gj-late">
-              50rb+ unduhan · 10rb+ pengguna aktif bulanan · Ribuan tilawah harian (Gongaji App, Sept 2026).
+            <p className="gj-small gj-late gj-trust-desc">
+              Gongaji bermitra dengan lembaga pendidikan Al-Qur’an dan filantropi Islam untuk memperluas akses belajar mengaji serta penyaluran kebaikan yang amanah.
             </p>
           </div>
           <div className="gj-mini-arrows" aria-hidden="true">
@@ -30,16 +30,26 @@ export function TrustMarqueeSection() {
           </div>
         </div>
       </div>
-      <div className="gj-logos" aria-label="Sorotan angka ekosistem Gongaji">
+      <div className="gj-logos" aria-label="Daftar partner Gongaji">
         <div className="gj-logos-track">
-          {[0, 1].map((rep) =>
-            TRUST_ITEMS.map((item, i) => (
-              <span key={rep + item} className="gj-logo-item" aria-hidden={rep === 1}>
-                <Svg d={TRUST_ICONS[i]} size={18} />
-                {item}
-              </span>
-            )),
-          )}
+          {[0, 1].map((half) => (
+            <div key={half} className="gj-logos-half" aria-hidden={half === 1}>
+              {MARQUEE_CYCLES.map((cycle) =>
+                PARTNER_LOGOS.map((partner) => (
+                  <span key={`${half}-${cycle}-${partner.id}`} className="gj-partner-card" title={partner.name}>
+                    <img
+                      src={asset(partner.path)}
+                      alt={half === 0 && cycle === 0 ? partner.name : ""}
+                      width={partner.width}
+                      height={partner.height}
+                      loading="lazy"
+                      draggable={false}
+                    />
+                  </span>
+                )),
+              )}
+            </div>
+          ))}
         </div>
       </div>
     </section>

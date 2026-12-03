@@ -87,7 +87,7 @@ export function LandingPage({
         onSelectSlide={scrollToGateSlide}
       />
 
-      <TrustMarqueeSection />
+      <TrustMarqueeSection asset={asset} />
 
       <PhilosophySection
         height={height}

@@ -115,11 +115,6 @@ export function GatewayBannerSection({
                         description="Cuplikan penyaluran mushaf, kafalah guru ngaji, dan program wakaf bersama Qubba Foundation sedang disiapkan."
                         topics={["Wakaf Mushaf", "Guru Ngaji", "Kemanusiaan"]}
                         stackTag="DonasiQu"
-                      // action={
-                      //   <a className="gj-btn" href="#donasiqu">
-                      //     Lihat Status DonasiQu →
-                      //   </a>
-                      // }
                       />
                     </div>
                   )}

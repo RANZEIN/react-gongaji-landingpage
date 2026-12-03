@@ -311,13 +311,28 @@ export const QURSUS_FEATURED_MENTOR = {
   summary: "Membimbing 1.200+ peserta dari pemula hingga mahir.",
 } as const
 
-export const TRUST_ITEMS = [
-  "50rb+ Unduhan",
-  "10rb+ Pengguna Aktif",
-  "Rating 4.8★",
-  "25+ Fitur Ibadah",
-  "300+ Buku Qu-Lib",
-  "Mitra Qubba Foundation",
+export const PARTNER_LOGOS = [
+  {
+    id: "pusdiqu",
+    name: "Pusdiqu — Pusat Studi Al-Qur’an",
+    path: "partner/pusdiqu.png",
+    width: 751,
+    height: 773,
+  },
+  {
+    id: "qubba-foundation",
+    name: "Qubba Foundation (Yayasan Quran Bina Bangsa)",
+    path: "partner/qubba-foundation.png",
+    width: 2047,
+    height: 566,
+  },
+  {
+    id: "sharing-happiness",
+    name: "Sharing Happiness",
+    path: "partner/sharing-happiness.png",
+    width: 1650,
+    height: 975,
+  },
 ] as const
 
 export const DOODLES = [

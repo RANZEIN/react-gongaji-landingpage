@@ -85,7 +85,7 @@ export function QursusSection({
               style={{ backgroundColor: item.bg }}
               aria-hidden="true"
             >
-              <img src={asset(item.path)} alt="" width={195} height={210} className="gj-portrait" />
+              <img src={asset(item.path)} alt="" width={195} height={210} className="gj-portrait" loading="lazy" decoding="async" />
             </div>
           ) : null,
         )}
@@ -99,7 +99,7 @@ export function QursusSection({
             loop
             muted
             playsInline
-            preload="auto"
+            preload="metadata"
             aria-label="Cuplikan video pengajar Qursus saat membimbing kelas mengaji daring"
           />
           <div className="gj-orange-scrim" aria-hidden="true" />
@@ -121,6 +121,8 @@ export function QursusSection({
                   alt={QURSUS_FEATURED_MENTOR.name}
                   width={36}
                   height={36}
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div className="gj-by-title">
                   <b>{QURSUS_FEATURED_MENTOR.name}</b>

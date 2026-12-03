@@ -41,9 +41,11 @@ export function GatewayBannerSection({
   }, [gateRef])
 
   useEffect(() => {
+    const isMobile = typeof window !== "undefined" && window.innerWidth < 768
     videoRefs.current.forEach((vid, i) => {
       if (!vid) return
-      if (inView && Math.abs(i - slide) <= 1) {
+      const shouldPlay = inView && (isMobile ? i === slide : Math.abs(i - slide) <= 1)
+      if (shouldPlay) {
         vid.muted = true
         vid.play().catch(() => { })
       } else {
@@ -93,7 +95,7 @@ export function GatewayBannerSection({
                       loop
                       muted
                       playsInline
-                      preload="auto"
+                      preload={i === 0 ? "metadata" : "none"}
                       className="gj-banner-vid"
                       style={{ objectPosition: i === 0 ? "50% 50%" : "50% 25%" }}
                     />
@@ -104,6 +106,8 @@ export function GatewayBannerSection({
                       className="on"
                       width={1400}
                       height={560}
+                      loading="lazy"
+                      decoding="async"
                       draggable={false}
                     />
                   ) : (

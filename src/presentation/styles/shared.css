@@ -1118,12 +1118,34 @@
     padding-top: 16px;
   }
 
+  .gj-nav::before {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(246, 246, 245, 0.96);
+  }
+
+  .dark .gj-nav::before,
+  .gj-dark .gj-nav::before {
+    background: rgba(15, 15, 16, 0.95);
+  }
+
+  .gj-duo-pill,
+  .gj-art-cat,
+  .gj-root .gj-dl-menu {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
   .gj-art-grid {
     grid-template-columns: 1fr;
   }
 
   .gj-root .gj-es.is-dark {
     padding: 28px 20px 72px;
+  }
+
+  .gj-root .gj-es-layer {
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
   }
 
   .gj-root .gj-es.is-dark .gj-es-stack {

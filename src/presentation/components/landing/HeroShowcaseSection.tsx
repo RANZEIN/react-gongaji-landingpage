@@ -104,6 +104,7 @@ export function HeroShowcaseSection({
                     width={240}
                     height={254}
                     className={item.float ? "gj-s1-mcut" : "gj-s1-cut"}
+                    decoding="async"
                     draggable={false}
                   />
                   <div className={"gj-s1-phead " + (item.darkText ? "gj-s1-pdark" : "")}>
@@ -128,7 +129,7 @@ export function HeroShowcaseSection({
                   <div className="gj-s1-tiles">
                     {item.icons.map((ic) => (
                       <span key={ic} className="gj-s1-tile">
-                        <img src={asset(ic)} alt="" width={34} height={34} className="gj-s1-timg" />
+                        <img src={asset(ic)} alt="" width={34} height={34} className="gj-s1-timg" decoding="async" />
                       </span>
                     ))}
                   </div>
@@ -150,7 +151,7 @@ export function HeroShowcaseSection({
                 >
                   <div className="gj-s1-top">
                     <span className="gj-s1-pill">{item.badge}</span>
-                    <img src={asset(item.icon)} alt="" width={38} height={38} className="gj-s1-ico" />
+                    <img src={asset(item.icon)} alt="" width={38} height={38} className="gj-s1-ico" decoding="async" />
                   </div>
                   <div className="gj-s1-copy">
                     <b>{item.title}</b>
@@ -181,7 +182,7 @@ export function HeroShowcaseSection({
                     </span>
                   </div>
                   <div className={"gj-s1-heroico " + (isMint ? "is-mint" : "")}>
-                    <img src={asset(item.icon)} alt="" width={60} height={60} className="gj-s1-bigico" />
+                    <img src={asset(item.icon)} alt="" width={60} height={60} className="gj-s1-bigico" decoding="async" />
                   </div>
                   <div className={"gj-s1-copy gj-s1-copy-sm " + (isMint ? "gj-s1-copydark" : "")}>
                     <b>{item.title}</b>
@@ -203,7 +204,7 @@ export function HeroShowcaseSection({
                   <span className="gj-s1-pill gj-s1-pill-gold">{item.rating}</span>
                 </div>
                 <IPhoneFrame className="gj-s1-phone" croppedBottom islandSize="sm">
-                  <img src={asset(item.path)} alt="" width={216} height={240} className="gj-s1-screen" draggable={false} />
+                  <img src={asset(item.path)} alt="" width={216} height={240} className="gj-s1-screen" decoding="async" draggable={false} />
                 </IPhoneFrame>
               </div>
             )

@@ -45,7 +45,7 @@ export function PhilosophySection({
             <span className="gj-sw gj-mintw">tilawah </span>
             <span className="gj-sw">dan hafalan, </span>
             <span className="gj-chip gj-sw">
-              <img src={asset("icons/tafsir.webp")} alt="" width={44} height={44} />
+              <img src={asset("icons/tafsir.webp")} alt="" width={44} height={44} loading="lazy" decoding="async" />
             </span>{" "}
             <span className="gj-sw">Gongaji App </span>
             <br />
@@ -55,7 +55,7 @@ export function PhilosophySection({
               </span>
             ))}{" "}
             <span className="gj-chip gj-sw">
-              <img src={asset("mentors/qursus-session.webp")} alt="" width={44} height={44} />
+              <img src={asset("mentors/qursus-session.webp")} alt="" width={44} height={44} loading="lazy" decoding="async" />
             </span>{" "}
             <span className="gj-sw">25+ fitur </span>
             <span className="gj-sw">ibadah harian.</span>
@@ -140,7 +140,7 @@ export function PhilosophySection({
                 >
                   <div className="gj-s2-top">
                     <span className="gj-s2-pill">{card.badge}</span>
-                    <img src={asset(card.icon)} alt="" width={44} height={44} className="gj-s2-ico" />
+                    <img src={asset(card.icon)} alt="" width={44} height={44} className="gj-s2-ico" loading="lazy" decoding="async" />
                   </div>
                   <div className="gj-s2-copy">
                     <b>{card.title}</b>
@@ -166,7 +166,7 @@ export function PhilosophySection({
                 >
                   <div className="gj-s2-top">
                     <span className="gj-s2-pill">{card.badge}</span>
-                    <img src={asset(card.icon)} alt="" width={44} height={44} className="gj-s2-ico" />
+                    <img src={asset(card.icon)} alt="" width={44} height={44} className="gj-s2-ico" loading="lazy" decoding="async" />
                   </div>
                   <div className="gj-s2-copy">
                     <b>{card.title}</b>
@@ -196,7 +196,7 @@ export function PhilosophySection({
                     <span className="gj-s2-pill">{card.badge}</span>
                   </div>
                   <IPhoneFrame className="gj-s2-phonebox" croppedBottom islandSize="xs">
-                    <img src={asset(card.photo)} alt="" width={160} height={110} draggable={false} />
+                    <img src={asset(card.photo)} alt="" width={160} height={110} loading="lazy" decoding="async" draggable={false} />
                   </IPhoneFrame>
                   <div className="gj-s2-copy">
                     <b>{card.title}</b>
@@ -217,7 +217,7 @@ export function PhilosophySection({
                   <div className="gj-s2-grid">
                     {card.icons.map((ic) => (
                       <span key={ic} className="gj-s2-tile">
-                        <img src={asset(ic)} alt="" width={34} height={34} />
+                        <img src={asset(ic)} alt="" width={34} height={34} loading="lazy" decoding="async" />
                       </span>
                     ))}
                   </div>
@@ -264,7 +264,7 @@ export function PhilosophySection({
               >
                 <div className="gj-s2-top">
                   <span className="gj-s2-pill gj-s2-pill-ink">{card.badge}</span>
-                  <img src={asset(card.icon)} alt="" width={44} height={44} className="gj-s2-ico" />
+                  <img src={asset(card.icon)} alt="" width={44} height={44} className="gj-s2-ico" loading="lazy" decoding="async" />
                 </div>
                 <div className="gj-s2-copy">
                   <b>{card.title}</b>

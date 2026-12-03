@@ -34,21 +34,21 @@ export function InteractiveHoopSection({
                 Baca. Belajar. Berbagi.
                 <span className="gj-mthumbs">
                   <i style={{ background: "#5145B9" }} />
-                  <img src={asset("app/screen-gongaji.webp")} alt="" width={44} height={44} />
-                  <img src={asset("app/app-quran.webp")} alt="" width={44} height={44} />
+                  <img src={asset("app/screen-gongaji.webp")} alt="" width={44} height={44} loading="lazy" decoding="async" />
+                  <img src={asset("app/app-quran.webp")} alt="" width={44} height={44} loading="lazy" decoding="async" />
                   <small>#JADILEBIHMUDAH</small>
                 </span>
                 25+ Fitur di Gongaji App
                 <span className="gj-mthumbs">
-                  <img src={asset("mentors/mentor-center.webp")} alt="" width={44} height={44} />
+                  <img src={asset("mentors/mentor-center.webp")} alt="" width={44} height={44} loading="lazy" decoding="async" />
                 </span>
                 Kelas Mengaji Qursus · 5 Jenjang
                 <span className="gj-mthumbs">
-                  <img src={asset("mentors/qursus-murid.webp")} alt="" width={44} height={44} />
+                  <img src={asset("mentors/qursus-murid.webp")} alt="" width={44} height={44} loading="lazy" decoding="async" />
                 </span>
                 DonasiQu · Bersama Qubba Foundation
                 <span className="gj-mthumbs">
-                  <img src={asset("mentors/teaching-mushaf.webp")} alt="" width={44} height={44} />
+                  <img src={asset("mentors/teaching-mushaf.webp")} alt="" width={44} height={44} loading="lazy" decoding="async" />
                 </span>
               </span>
             ))}
@@ -86,7 +86,7 @@ export function InteractiveHoopSection({
               {item.kind === "mark" ? (
                 <GongajiMarkIcon size={34} />
               ) : (
-                <img src={asset(item.path)} alt={item.label} width={42} height={42} draggable={false} />
+                <img src={asset(item.path)} alt={item.label} width={42} height={42} loading="lazy" decoding="async" draggable={false} />
               )}
             </span>
           ))}

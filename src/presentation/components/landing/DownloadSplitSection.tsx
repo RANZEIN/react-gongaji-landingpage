@@ -14,10 +14,10 @@ export function DownloadSplitSection({ asset }: DownloadSplitSectionProps) {
           <div className="gj-duo-phones" aria-hidden="true">
             <span className="gj-duo-pill">50rb+ Unduhan</span>
             <IPhoneFrame className="gj-phone-back">
-              <img src={asset("app/app-quran.webp")} alt="" width={210} height={380} draggable={false} />
+              <img src={asset("app/app-quran.webp")} alt="" width={210} height={380} loading="lazy" decoding="async" draggable={false} />
             </IPhoneFrame>
             <IPhoneFrame className="gj-phone-front">
-              <img src={asset("app/screen-gongaji.webp")} alt="" width={230} height={420} draggable={false} />
+              <img src={asset("app/screen-gongaji.webp")} alt="" width={230} height={420} loading="lazy" decoding="async" draggable={false} />
             </IPhoneFrame>
           </div>
           <div className="gj-duo-copy">
@@ -36,7 +36,7 @@ export function DownloadSplitSection({ asset }: DownloadSplitSectionProps) {
                 rel="noopener noreferrer"
                 aria-label="Unduh Gongaji App di Google Play"
               >
-                <img src={asset("badges/google-play.svg")} alt="" height={40} />
+                <img src={asset("badges/google-play.svg")} alt="" height={40} loading="lazy" decoding="async" />
               </a>
               <a
                 className="gj-store-badge"
@@ -45,7 +45,7 @@ export function DownloadSplitSection({ asset }: DownloadSplitSectionProps) {
                 rel="noopener noreferrer"
                 aria-label="Unduh Gongaji App di App Store"
               >
-                <img src={asset("badges/app-store.svg")} alt="" height={40} />
+                <img src={asset("badges/app-store.svg")} alt="" height={40} loading="lazy" decoding="async" />
               </a>
             </div>
           </div>
@@ -55,7 +55,7 @@ export function DownloadSplitSection({ asset }: DownloadSplitSectionProps) {
           <div className="gj-duo-phones gj-qursus-phones" aria-hidden="true">
             <span className="gj-duo-pill is-qursus">Kelas Live 3 Bulan</span>
             <IPhoneFrame className="gj-phone-front">
-              <img src={asset("app/screen-qursus.webp")} alt="" width={230} height={420} draggable={false} />
+              <img src={asset("app/screen-qursus.webp")} alt="" width={230} height={420} loading="lazy" decoding="async" draggable={false} />
             </IPhoneFrame>
           </div>
           <div className="gj-duo-copy">

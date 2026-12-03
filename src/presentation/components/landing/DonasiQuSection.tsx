@@ -46,6 +46,7 @@ export function DonasiQuSection({ asset, campaigns }: DonasiQuSectionProps) {
               width={470}
               height={560}
               loading="lazy"
+              decoding="async"
               draggable={false}
             />
           </div>
@@ -55,7 +56,7 @@ export function DonasiQuSection({ asset, campaigns }: DonasiQuSectionProps) {
               campaigns.map((camp) => (
                 <article key={camp.id} className="gj-dqs-item">
                   <div className={"gj-dqs-thumb" + (camp.isIcon ? " is-icon" : "")}>
-                    <img src={asset(camp.image)} alt={camp.title} width={76} height={76} />
+                    <img src={asset(camp.image)} alt={camp.title} width={76} height={76} loading="lazy" decoding="async" />
                   </div>
                   <div className="gj-dqs-body">
                     <div className="gj-dqs-meta">

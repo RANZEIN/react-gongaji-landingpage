@@ -176,9 +176,11 @@ export function useLandingEngine() {
       })
     }
 
-    const setPose = (el: HTMLElement | null, p: Pose, bw: number, bh: number) => {
+    const setPose = (el: HTMLElement | null, p: Pose, bw: number, bh: number, mobile: boolean) => {
       if (!el) return
-      el.style.transform = `translate3d(${(p.x - bw / 2).toFixed(1)}px,${(p.y - bh / 2).toFixed(1)}px,0) perspective(1400px) rotateY(${p.ry.toFixed(2)}deg) rotate(${p.r.toFixed(2)}deg) scale(${p.s.toFixed(4)})`
+      el.style.transform = mobile
+        ? `translate3d(${(p.x - bw / 2).toFixed(1)}px,${(p.y - bh / 2).toFixed(1)}px,0) rotate(${p.r.toFixed(2)}deg) scale(${p.s.toFixed(4)})`
+        : `translate3d(${(p.x - bw / 2).toFixed(1)}px,${(p.y - bh / 2).toFixed(1)}px,0) perspective(1400px) rotateY(${p.ry.toFixed(2)}deg) rotate(${p.r.toFixed(2)}deg) scale(${p.s.toFixed(4)})`
       el.style.opacity = p.o.toFixed(3)
     }
 
@@ -234,9 +236,11 @@ export function useLandingEngine() {
           if (!el) return
           const wp = wallPose(k, w, h3)
           if (wp.hidden) {
+            el.style.display = "none"
             el.style.opacity = "0"
             return
           }
+          el.style.display = ""
           el.style.width = stage3WallTw.toFixed(1) + "px"
           el.style.height = stage3WallTh.toFixed(1) + "px"
         })
@@ -260,6 +264,7 @@ export function useLandingEngine() {
 
       // 1. Batch all DOM geometry reads up front to avoid forced synchronous reflows
       const w = root.clientWidth
+      const isMobile = w < 768
       const rootTop = root.getBoundingClientRect().top
 
       const st1 = refs.s1.current
@@ -332,7 +337,7 @@ export function useLandingEngine() {
             } else if (i < DECK - 1) {
               pose.o = seg(t, 0.95, 1.15)
             }
-            setPose(refs.deck.current[i], pose, 260, 282)
+            setPose(refs.deck.current[i], pose, 260, 282, isMobile)
           }
           const ht = refs.heroText.current
           if (ht) {
@@ -394,7 +399,7 @@ export function useLandingEngine() {
             const order = Math.max(0, FOLDER_SLOT[j])
             const fj = easeInOut(seg(p, 0.6 + order * 0.015, 0.78 + order * 0.015))
             if (fj > 0 && j !== 1) pose = mixPose(pose, folderPose(j, w, h2), fj)
-            setPose(refs.deck2.current[j], pose, 230, j === 1 ? 280 : 230)
+            setPose(refs.deck2.current[j], pose, 230, j === 1 ? 280 : 230, isMobile)
           }
           if (q !== prevQ || forceSync) {
             for (let i = 0; i < wordSpans.length; i++) {
@@ -445,10 +450,7 @@ export function useLandingEngine() {
           refs.wall.current.forEach((el, k) => {
             if (!el) return
             const wp = wallPose(k, w, h3)
-            if (wp.hidden) {
-              el.style.opacity = "0"
-              return
-            }
+            if (wp.hidden) return
             const a = easeOut(seg(p, 0.35 + (k % 5) * 0.03, 0.55 + (k % 5) * 0.03))
             const dx = (wp.x - w / 2) * (1 - a) * 0.5
             const dy = (wp.y - h3 * 0.53) * (1 - a) * 0.5
@@ -485,7 +487,7 @@ export function useLandingEngine() {
         }
       }
       if (sim.on) {
-        const sub = 4
+        const sub = isMobile ? 2 : 4
         let deltaScore = 0
         for (let k = 0; k < sub; k++) deltaScore += stepBalls(sim.bs, sim.W, sim.H, dt / sub)
         if (deltaScore > 0) {

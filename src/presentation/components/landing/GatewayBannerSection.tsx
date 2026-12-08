@@ -25,9 +25,11 @@ export function GatewayBannerSection({
   subscribeSlide,
   onSelectSlide,
 }: GatewayBannerSectionProps) {
-  const [slide, setSlide] = useState(0)
-  const [inView, setInView] = useState(false)
   const [isMobileView, setIsMobileView] = useState(false)
+  const slideIdxRef = useRef(0)
+  const inViewRef = useRef(false)
+  const slideRefs = useRef<(HTMLElement | null)[]>([])
+  const dotRefs = useRef<(HTMLButtonElement | null)[]>([])
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([])
 
   useEffect(() => {
@@ -38,32 +40,60 @@ export function GatewayBannerSection({
     return () => mq.removeEventListener("change", onChange)
   }, [])
 
-  useEffect(() => subscribeSlide(setSlide), [subscribeSlide])
-
-  // Play visible slide videos while the showcase row is near the viewport
   useEffect(() => {
+    let playTimer = 0
+
+    const syncActiveDom = (nextIdx: number) => {
+      slideIdxRef.current = nextIdx
+      slideRefs.current.forEach((el, i) => el?.classList.toggle("is-active", i === nextIdx))
+      dotRefs.current.forEach((el, i) => {
+        if (!el) return
+        const active = i === nextIdx
+        el.classList.toggle("on", active)
+        el.setAttribute("aria-selected", active ? "true" : "false")
+      })
+      window.clearTimeout(playTimer)
+      videoRefs.current.forEach((vid, i) => {
+        if (!vid) return
+        if (!inViewRef.current || i !== nextIdx) {
+          if (!vid.paused) vid.pause()
+        }
+      })
+      if (inViewRef.current) {
+        const activeVid = videoRefs.current[nextIdx]
+        if (activeVid) {
+          playTimer = window.setTimeout(() => {
+            if (!inViewRef.current || slideIdxRef.current !== nextIdx) return
+            activeVid.muted = true
+            if (activeVid.paused) activeVid.play().catch(() => { })
+          }, 90)
+        }
+      }
+    }
+
+    const unsub = subscribeSlide(syncActiveDom)
     const el = gateRef.current
-    if (!el || typeof IntersectionObserver === "undefined") return
+    if (!el || typeof IntersectionObserver === "undefined") {
+      return () => {
+        window.clearTimeout(playTimer)
+        unsub()
+      }
+    }
+
     const io = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
+      ([entry]) => {
+        inViewRef.current = entry.isIntersecting
+        syncActiveDom(slideIdxRef.current)
+      },
       { rootMargin: "0px", threshold: 0 },
     )
     io.observe(el)
-    return () => io.disconnect()
-  }, [gateRef])
-
-  useEffect(() => {
-    videoRefs.current.forEach((vid, i) => {
-      if (!vid) return
-      const shouldPlay = inView && i === slide
-      if (shouldPlay) {
-        vid.muted = true
-        vid.play().catch(() => { })
-      } else {
-        vid.pause()
-      }
-    })
-  }, [inView, slide])
+    return () => {
+      window.clearTimeout(playTimer)
+      io.disconnect()
+      unsub()
+    }
+  }, [gateRef, subscribeSlide])
 
   return (
     <section
@@ -89,10 +119,13 @@ export function GatewayBannerSection({
           <div ref={gateTrackRef} className="gj-gate-track">
             {GATEWAY_SLIDES.map((item, i) => {
               const slideHasMedia = Boolean(item.video || item.path)
-              const isActive = i === slide
+              const isActive = i === 0
               return (
                 <article
                   key={item.badge}
+                  ref={(el) => {
+                    slideRefs.current[i] = el
+                  }}
                   className={"gj-gate-slide" + (isActive ? " is-active" : "") + (!slideHasMedia ? " is-empty-slide" : "")}
                 >
                   {item.video ? (
@@ -156,11 +189,14 @@ export function GatewayBannerSection({
             {GATEWAY_SLIDES.map((item, i) => (
               <button
                 key={item.badge}
+                ref={(el) => {
+                  dotRefs.current[i] = el
+                }}
                 type="button"
                 role="tab"
-                aria-selected={i === slide}
+                aria-selected={i === 0}
                 aria-label={item.badge}
-                className={i === slide ? "on" : ""}
+                className={i === 0 ? "on" : ""}
                 onClick={() => onSelectSlide(i)}
               />
             ))}
@@ -169,14 +205,14 @@ export function GatewayBannerSection({
             <button
               type="button"
               aria-label="Sorotan sebelumnya"
-              onClick={() => onSelectSlide((slide + GATEWAY_SLIDES.length - 1) % GATEWAY_SLIDES.length)}
+              onClick={() => onSelectSlide((slideIdxRef.current + GATEWAY_SLIDES.length - 1) % GATEWAY_SLIDES.length)}
             >
               <Svg d={ICON.left} size={12} stroke={2} />
             </button>
             <button
               type="button"
               aria-label="Sorotan berikutnya"
-              onClick={() => onSelectSlide((slide + 1) % GATEWAY_SLIDES.length)}
+              onClick={() => onSelectSlide((slideIdxRef.current + 1) % GATEWAY_SLIDES.length)}
             >
               <Svg d={ICON.right} size={12} stroke={2} />
             </button>

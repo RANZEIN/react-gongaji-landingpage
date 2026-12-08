@@ -3337,13 +3337,8 @@
   }
 }
 
-/* Promote GPU layers only for the stage currently near the viewport (saves @3x iOS CALayer VRAM) */
-.is-stage-active .gj-card,
-.is-stage-active .gj-gate-track,
-.is-stage-active .gj-orange,
-.is-stage-active.gj-bands .gj-band,
-.is-stage-active .gj-mtrack,
-.is-stage-active .gj-ball {
+.gj-gate-track,
+.gj-mtrack {
   will-change: transform;
 }
 

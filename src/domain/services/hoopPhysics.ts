@@ -30,10 +30,19 @@ export function getHoopGeometry(W: number, H: number): HoopGeometry {
 }
 
 /** Advances the lime-box basketball pile physics step by dt seconds, returning hoop scores. */
-export function stepBalls(bs: Ball[], W: number, H: number, dt: number, g = 2600): number {
-  const hoop = getHoopGeometry(W, H)
+export function stepBalls(
+  bs: Ball[],
+  W: number,
+  H: number,
+  dt: number,
+  g = 2600,
+  hoop: HoopGeometry = getHoopGeometry(W, H),
+): number {
   let scored = 0
-  for (const b of bs) {
+  const rimMinDist = bs.length > 0 ? bs[0].r + 5 : 29
+  const rimMinSq = rimMinDist * rimMinDist
+  for (let i = 0; i < bs.length; i++) {
+    const b = bs[i]
     b.prevY = b.y
     if (b.grab) continue
     b.vy += g * dt
@@ -65,9 +74,10 @@ export function stepBalls(bs: Ball[], W: number, H: number, dt: number, g = 2600
     }
     const rdx = b.x - hoop.rimLeft
     const rdy = b.y - hoop.rimY
-    const rd = Math.hypot(rdx, rdy) || 0.001
+    const rDistSq = rdx * rdx + rdy * rdy
     const rMin = b.r + 5
-    if (rd < rMin) {
+    if (rDistSq < rimMinSq || rDistSq < rMin * rMin) {
+      const rd = Math.sqrt(rDistSq) || 0.001
       const nx = rdx / rd
       const ny = rdy / rd
       b.x = hoop.rimLeft + nx * rMin
@@ -93,25 +103,26 @@ export function stepBalls(bs: Ball[], W: number, H: number, dt: number, g = 2600
   }
 
   for (let i = 0; i < bs.length; i++) {
+    const p = bs[i]
     for (let j = i + 1; j < bs.length; j++) {
-      const p = bs[i]
       const q = bs[j]
       if (p.grab || q.grab) continue
       const dx = q.x - p.x
       const dy = q.y - p.y
-      const d = Math.hypot(dx, dy) || 0.001
       const min = p.r + q.r
-      if (d >= min) continue
+      const dSq = dx * dx + dy * dy
+      if (dSq >= min * min) continue
+      const d = Math.sqrt(dSq) || 0.001
       const nx = dx / d
       const ny = dy / d
-      const push = (min - d) / 2
+      const push = (min - d) * 0.5
       p.x -= nx * push
       p.y -= ny * push
       q.x += nx * push
       q.y += ny * push
       const rel = (q.vx - p.vx) * nx + (q.vy - p.vy) * ny
       if (rel < 0) {
-        const imp = (-(1 + 0.25) * rel) / 2
+        const imp = -0.625 * rel
         p.vx -= imp * nx
         p.vy -= imp * ny
         q.vx += imp * nx

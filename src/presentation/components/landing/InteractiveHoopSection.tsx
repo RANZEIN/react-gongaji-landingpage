@@ -1,4 +1,4 @@
-import type { MutableRefObject, RefObject } from "react"
+import { useEffect, useState, type MutableRefObject, type RefObject } from "react"
 import { GONGAJI_BALL_ICONS } from "@/infrastructure/content/landingContent"
 import { GongajiMarkIcon } from "@/presentation/components/ui/BrandLogo"
 
@@ -8,8 +8,7 @@ export interface InteractiveHoopSectionProps {
   limeTrackRef: RefObject<HTMLDivElement>
   pileRef: RefObject<HTMLDivElement>
   ballsRef: MutableRefObject<(HTMLSpanElement | null)[]>
-  hoopScore: number
-  swishTick: number
+  subscribeHoopScore: (cb: (delta: number) => void) => () => void
 }
 
 export function InteractiveHoopSection({
@@ -18,9 +17,17 @@ export function InteractiveHoopSection({
   limeTrackRef,
   pileRef,
   ballsRef,
-  hoopScore,
-  swishTick,
+  subscribeHoopScore,
 }: InteractiveHoopSectionProps) {
+  const [hoopScore, setHoopScore] = useState(0)
+  const [swishTick, setSwishTick] = useState(0)
+
+  useEffect(() => {
+    return subscribeHoopScore((delta) => {
+      setHoopScore((s) => s + delta)
+      setSwishTick((t) => t + 1)
+    })
+  }, [subscribeHoopScore])
   return (
     <section ref={limeRef} className="gj-sec gj-lime-sec" aria-label="Ajakan Ekosistem Gongaji">
       <div className="gj-lime">

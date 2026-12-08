@@ -37,18 +37,25 @@ export function QursusSection({
       return
     }
 
+    let playTimer = 0
     const io = new IntersectionObserver(
       ([entry]) => {
+        window.clearTimeout(playTimer)
         if (entry.isIntersecting) {
-          vid.play().catch(() => { })
-        } else {
+          playTimer = window.setTimeout(() => {
+            if (vid.paused) vid.play().catch(() => { })
+          }, 90)
+        } else if (!vid.paused) {
           vid.pause()
         }
       },
       { rootMargin: "0px", threshold: 0 },
     )
     io.observe(container)
-    return () => io.disconnect()
+    return () => {
+      window.clearTimeout(playTimer)
+      io.disconnect()
+    }
   }, [s3Ref])
 
   return (

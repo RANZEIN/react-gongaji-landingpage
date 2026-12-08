@@ -126,14 +126,12 @@ export function useLandingEngine() {
 
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
     let reduced = mq.matches
-    const supportsViewTimeline =
-      typeof CSS !== "undefined" &&
-      typeof CSS.supports === "function" &&
-      CSS.supports("animation-timeline", "view()") &&
-      CSS.supports("view-timeline-name", "--gj-bands-view")
+    let introSettled = reduced
     const onMq = () => {
       reduced = mq.matches
+      if (reduced) introSettled = true
       root.classList.toggle("gj-reduce", reduced)
+      forceSync = true
       kick()
     }
     root.classList.toggle("gj-reduce", reduced)
@@ -436,20 +434,16 @@ export function useLandingEngine() {
             })
           }
 
-          if (bd && supportsViewTimeline) {
-            if (refs.bandA.current) refs.bandA.current.style.transform = ""
-            if (refs.bandB.current) refs.bandB.current.style.transform = ""
-          }
-
           forceSync = true
         }
 
         syncLayoutMetrics()
 
-        const frame = (now: number) => {
+        const frame = () => {
           raf = 0
+          const now = performance.now()
           lastFrameTs = now
-          const dt = Math.min(0.05, (now - lastT) / 1000)
+          const dt = clamp((now - lastT) / 1000, 0, 0.05)
           lastT = now
           const t = reduced ? 99 : (now - t0) / 1000
           const scrollY = window.scrollY
@@ -498,7 +492,7 @@ export function useLandingEngine() {
           // Stage 1: hero fan -> stack -> ecosystem staircase
           if (st1 && pn1 && oh1 > 0) {
             const p = r1Bottom < 0 ? 1 : r1Top > vh ? 0 : stageProgress(r1Top, oh1, h1)
-            const introActive = ((t >= 0.35 && t <= 1.26) || (t >= 1.34 && t <= 2.38)) && r1Bottom >= -140
+            const introActive = !introSettled && r1Bottom >= -140
             if (introActive || Math.abs(p - prevP1) > 0.0004 || forceSync) {
               prevP1 = p
               const fanIn = easeInOut(seg(t, 1.35, 2.35))
@@ -587,8 +581,9 @@ export function useLandingEngine() {
                   prevShowIn = showIn
                   flag(refs.showText.current, "gj-in", showIn)
                 }
+                if (t >= 2.45) introSettled = true
               }
-              if (introActive) again = true
+              if (!introSettled && r1Bottom >= -140) again = true
             }
 
             // Gateway horizontal video row (scroll down glides continuously across all 3 cards)
@@ -761,8 +756,8 @@ if (st3 && pn3 && oh3 > 0) {
   }
 }
 
-// Feature bands drift apart with scroll (native compositor view-timeline when supported, JS fallback otherwise)
-if (bd && bandsH > 0 && !supportsViewTimeline) {
+// Feature bands drift apart with scroll (pure GPU translate3d on 2 cached band layers)
+if (bd && bandsH > 0) {
   const pr = rbBottom < 0 ? 1 : rbTop > vh ? 0 : clamp((vh - rbTop) / (vh + bandsH))
   if (Math.abs(pr - prevBandPr) > 0.0005 || forceSync) {
     prevBandPr = pr
@@ -817,7 +812,7 @@ const onScroll = () => {
       cancelAnimationFrame(raf)
       raf = 0
     }
-    frame(now)
+    frame()
   } else {
     kick()
   }
@@ -951,13 +946,29 @@ const io = new IntersectionObserver(
       }
     }
   },
-  { rootMargin: "0px 0px 80px 0px", threshold: 0.01 },
+  { rootMargin: "80px 0px 80px 0px", threshold: 0.01 },
 )
-root.querySelectorAll("[data-rv]").forEach((el) => io.observe(el))
+root.querySelectorAll("[data-rv]").forEach((el) => {
+  if (el.getBoundingClientRect().top < window.innerHeight + 60) {
+    el.classList.add("gj-in")
+  } else {
+    io.observe(el)
+  }
+})
+
+const syncIfHeightChanged = () => {
+  if (root.scrollHeight !== lastDocH) {
+    syncLayoutMetrics()
+    kick()
+  }
+}
 
 const onResize = () => {
-  // Ignore iOS Safari toolbar collapse/expand height-only resizes while scrolling
-  if (root.clientWidth === layoutW) return
+  // Ignore small iOS Safari URL-bar collapse/expand height-only resizes while scrolling, but keep vh fresh
+  if (isMobile && root.clientWidth === layoutW && Math.abs(window.innerHeight - vh) < 150) {
+    vh = window.innerHeight
+    return
+  }
   syncLayoutMetrics()
   if (sim.started && pileW > 0 && pileH > 0) {
     sim.W = pileW
@@ -967,17 +978,10 @@ const onResize = () => {
   }
   kick()
 }
-if (document.fonts && document.fonts.status !== "loaded") {
-  document.fonts.ready.then(() => {
-    if (root.scrollHeight !== lastDocH) {
-      lastDocH = root.scrollHeight
-      syncLayoutMetrics()
-    }
-  })
-}
-const riseTimer = reduced ? 0 : window.setTimeout(kick, 355)
-const fanTimer = reduced ? 0 : window.setTimeout(kick, 1355)
-const tagTimer = reduced ? 0 : window.setTimeout(kick, 2310)
+document.fonts?.ready.then(syncIfHeightChanged)
+document.fonts?.addEventListener?.("loadingdone", syncIfHeightChanged)
+window.addEventListener("load", syncIfHeightChanged)
+const postFetchSync = window.setTimeout(syncIfHeightChanged, 1500)
 window.addEventListener("scroll", onScroll, { passive: true })
 window.addEventListener("resize", onResize)
 mq.addEventListener("change", onMq)
@@ -986,10 +990,10 @@ const heroIn = window.setTimeout(() => refs.heroText.current?.classList.add("gj-
 return () => {
   cancelAnimationFrame(raf)
   window.clearTimeout(heroIn)
-  window.clearTimeout(riseTimer)
-  window.clearTimeout(fanTimer)
-  window.clearTimeout(tagTimer)
+  window.clearTimeout(postFetchSync)
   io.disconnect()
+  document.fonts?.removeEventListener?.("loadingdone", syncIfHeightChanged)
+  window.removeEventListener("load", syncIfHeightChanged)
   pileEl?.removeEventListener("pointerdown", onPileDown)
   pileEl?.removeEventListener("pointermove", onPileMove)
   pileEl?.removeEventListener("pointerup", onPileUp)

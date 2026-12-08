@@ -962,6 +962,10 @@
   animation: gj-marq 30s linear infinite;
 }
 
+.gj-logos-track.is-paused {
+  animation-play-state: paused;
+}
+
 .gj-logos-half {
   display: flex;
   align-items: stretch;
@@ -1565,7 +1569,6 @@
   position: relative;
   padding: clamp(60px, 10vh, 110px) 0;
   overflow: clip;
-  contain: layout paint;
 }
 
 .gj-band {
@@ -1574,71 +1577,6 @@
   width: max-content;
   will-change: transform;
   contain: layout style;
-}
-
-@keyframes gj-band-drift-a {
-  from {
-    transform: translate3d(2.8vw, 0, 0);
-  }
-  to {
-    transform: translate3d(-26.4vw, 0, 0);
-  }
-}
-
-@keyframes gj-band-drift-b {
-  from {
-    transform: translate3d(-26.4vw, 0, 0);
-  }
-  to {
-    transform: translate3d(2.8vw, 0, 0);
-  }
-}
-
-@keyframes gj-band-drift-a-sm {
-  from {
-    transform: translate3d(24px, 0, 0);
-  }
-  to {
-    transform: translate3d(-230px, 0, 0);
-  }
-}
-
-@keyframes gj-band-drift-b-sm {
-  from {
-    transform: translate3d(-230px, 0, 0);
-  }
-  to {
-    transform: translate3d(24px, 0, 0);
-  }
-}
-
-@supports (animation-timeline: view()) and (view-timeline-name: --gj-bands-view) {
-  .gj-bands {
-    view-timeline-name: --gj-bands-view;
-    view-timeline-axis: block;
-  }
-
-  .gj-band-a {
-    animation: gj-band-drift-a linear both;
-    animation-timeline: --gj-bands-view;
-    animation-range: cover 0% 100%;
-  }
-
-  .gj-band-b {
-    animation: gj-band-drift-b linear both;
-    animation-timeline: --gj-bands-view;
-    animation-range: cover 0% 100%;
-  }
-
-  @media (max-width: 767px) {
-    .gj-band-a {
-      animation-name: gj-band-drift-a-sm;
-    }
-
-    .gj-band-b {
-      animation-name: gj-band-drift-b-sm;
-    }
-  }
 }
 
 .gj-av {
@@ -2328,7 +2266,7 @@
   object-fit: cover;
 }
 
-  .gj-pin>.gj-orange {
+  .gj-stage-s3 .gj-pin>.gj-orange {
     position: absolute;
     overflow: hidden;
     background: #3a3286;
@@ -3396,14 +3334,14 @@
       contain: layout style paint;
     }
 
-    .gj-pin>.gj-orange,
+    .gj-stage-s3 .gj-pin>.gj-orange,
     .gj-gate-track,
     .gj-mtrack {
       will-change: transform;
     }
 
     .gj-card,
-    .gj-pin>.gj-orange,
+    .gj-stage-s3 .gj-pin>.gj-orange,
     .gj-gate-slide,
     .gj-phone,
     .gj-ball {
@@ -3471,9 +3409,7 @@
     pointer-events: none !important;
   }
 
-  .gj-logos-track,
-  .gj-band-a,
-  .gj-band-b {
+  .gj-logos-track {
     animation: none;
   }
 }

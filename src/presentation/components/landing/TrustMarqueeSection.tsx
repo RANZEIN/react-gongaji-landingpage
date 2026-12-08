@@ -16,10 +16,10 @@ export function TrustMarqueeSection({ asset }: TrustMarqueeSectionProps) {
     const sec = sectionRef.current
     const track = trackRef.current
     if (!sec || !track || typeof IntersectionObserver === "undefined") return
-    track.style.animationPlayState = "paused"
+    track.classList.add("is-paused")
     const io = new IntersectionObserver(
       ([entry]) => {
-        track.style.animationPlayState = entry.isIntersecting ? "running" : "paused"
+        track.classList.toggle("is-paused", !entry.isIntersecting)
       },
       { rootMargin: "120px 0px", threshold: 0 },
     )

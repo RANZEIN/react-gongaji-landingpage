@@ -37,32 +37,32 @@ export function PhilosophySection({
         <div ref={whetherRef} className="gj-whether">
           <p className="gj-ink-text">
             {"Dari pengingat waktu Subuh".split(" ").map((w, i) => (
-              <span key={"a" + i} className="gj-sw">
-                {w}{" "}
+              <span key={"a" + i}>
+                <span className="gj-sw">{w}</span>{" "}
               </span>
             ))}
             <br />
             {"hingga menutup hari dengan".split(" ").map((w, i) => (
-              <span key={"b" + i} className="gj-sw">
-                {w}{" "}
+              <span key={"b" + i}>
+                <span className="gj-sw">{w}</span>{" "}
               </span>
-            ))}{" "}
-            <span className="gj-sw gj-mintw">tilawah </span>
-            <span className="gj-sw">dan hafalan, </span>
+            ))}
+            <span className="gj-sw gj-mintw">tilawah</span>{" "}
+            <span className="gj-sw">dan hafalan,</span>{" "}
             <span className="gj-chip gj-sw">
               <img src={asset("icons/tafsir.webp")} alt="" width={44} height={44} loading="lazy" decoding="async" />
             </span>{" "}
-            <span className="gj-sw">Gongaji App </span>
+            <span className="gj-sw">Gongaji App</span>
             <br />
             {"menyatukan Al-Qur’an, murottal, dan".split(" ").map((w, i) => (
-              <span key={"c" + i} className="gj-sw">
-                {w}{" "}
+              <span key={"c" + i}>
+                <span className="gj-sw">{w}</span>{" "}
               </span>
-            ))}{" "}
+            ))}
             <span className="gj-chip gj-sw">
               <img src={asset("mentors/qursus-session.webp")} alt="" width={44} height={44} loading="lazy" decoding="async" />
             </span>{" "}
-            <span className="gj-sw">25+ fitur </span>
+            <span className="gj-sw">25+ fitur</span>{" "}
             <span className="gj-sw">ibadah harian.</span>
           </p>
           <div className="gj-iconrow" aria-hidden="true">

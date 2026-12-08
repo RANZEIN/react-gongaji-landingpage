@@ -126,6 +126,11 @@ export function useLandingEngine() {
 
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
     let reduced = mq.matches
+    const supportsViewTimeline =
+      typeof CSS !== "undefined" &&
+      typeof CSS.supports === "function" &&
+      CSS.supports("animation-timeline", "view()") &&
+      CSS.supports("view-timeline-name", "--gj-bands-view")
     const onMq = () => {
       reduced = mq.matches
       root.classList.toggle("gj-reduce", reduced)
@@ -433,6 +438,11 @@ export function useLandingEngine() {
             })
           }
 
+          if (bd && supportsViewTimeline) {
+            if (refs.bandA.current) refs.bandA.current.style.transform = ""
+            if (refs.bandB.current) refs.bandB.current.style.transform = ""
+          }
+
           forceSync = true
         }
 
@@ -732,8 +742,8 @@ if (st3 && pn3 && oh3 > 0) {
   }
 }
 
-// Feature bands drift apart with scroll
-if (bd && bandsH > 0) {
+// Feature bands drift apart with scroll (native compositor view-timeline when supported, JS fallback otherwise)
+if (bd && bandsH > 0 && !supportsViewTimeline) {
   const pr = rbBottom < 0 ? 1 : rbTop > vh ? 0 : clamp((vh - rbTop) / (vh + bandsH))
   if (Math.abs(pr - prevBandPr) > 0.0005 || forceSync) {
     prevBandPr = pr

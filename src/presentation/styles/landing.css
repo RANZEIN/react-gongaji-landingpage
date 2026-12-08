@@ -287,6 +287,7 @@
   background: var(--card);
   box-shadow: 0 30px 54px -26px rgba(18, 17, 24, 0.46), 0 0 0 1px rgba(18, 17, 24, 0.06);
   contain: layout style paint;
+  will-change: transform;
   opacity: 0;
 }
 
@@ -1046,6 +1047,7 @@
   justify-content: center;
   padding: 0 20px;
   z-index: 1;
+  will-change: transform, opacity;
 }
 
 .gj-ink-text {
@@ -1059,7 +1061,9 @@
 }
 
 .gj-sw {
+  display: inline-block;
   opacity: 0.18;
+  will-change: opacity;
 }
 
 .gj-mintw {
@@ -1399,6 +1403,8 @@
   z-index: 0;
   background: var(--card);
   box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.35);
+  contain: layout style;
+  will-change: transform, opacity;
 }
 
 .gj-folder-tab {
@@ -1492,14 +1498,14 @@
   position: absolute;
   color: var(--ink);
   opacity: 0;
-  transform: scale(0.3) rotate(-30deg);
-  transition: opacity 0.5s var(--ease), transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
-  transition-delay: calc(var(--i) * 60ms);
+  transform: translate3d(0, 0, 0) scale(0.3) rotate(-30deg);
+  transition: opacity 0.4s var(--ease), transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition-delay: calc(var(--i) * 35ms);
 }
 
 .gj-doodled .gj-doodle {
   opacity: 1;
-  transform: none;
+  transform: translate3d(0, 0, 0);
 }
 
 .gj-doodle:nth-child(1) {
@@ -1551,22 +1557,91 @@
 .gj-bands {
   position: relative;
   padding: clamp(60px, 10vh, 110px) 0;
-  overflow: hidden;
+  overflow: clip;
+  contain: layout paint;
 }
 
 .gj-band {
   display: flex;
   gap: clamp(14px, 2.2vw, 32px);
   width: max-content;
+  will-change: transform;
+  contain: layout style;
+}
+
+@keyframes gj-band-drift-a {
+  from {
+    transform: translate3d(2.8vw, 0, 0);
+  }
+  to {
+    transform: translate3d(-26.4vw, 0, 0);
+  }
+}
+
+@keyframes gj-band-drift-b {
+  from {
+    transform: translate3d(-26.4vw, 0, 0);
+  }
+  to {
+    transform: translate3d(2.8vw, 0, 0);
+  }
+}
+
+@keyframes gj-band-drift-a-sm {
+  from {
+    transform: translate3d(24px, 0, 0);
+  }
+  to {
+    transform: translate3d(-230px, 0, 0);
+  }
+}
+
+@keyframes gj-band-drift-b-sm {
+  from {
+    transform: translate3d(-230px, 0, 0);
+  }
+  to {
+    transform: translate3d(24px, 0, 0);
+  }
+}
+
+@supports (animation-timeline: view()) and (view-timeline-name: --gj-bands-view) {
+  .gj-bands {
+    view-timeline-name: --gj-bands-view;
+    view-timeline-axis: block;
+  }
+
+  .gj-band-a {
+    animation: gj-band-drift-a linear both;
+    animation-timeline: --gj-bands-view;
+    animation-range: cover 0% 100%;
+  }
+
+  .gj-band-b {
+    animation: gj-band-drift-b linear both;
+    animation-timeline: --gj-bands-view;
+    animation-range: cover 0% 100%;
+  }
+
+  @media (max-width: 767px) {
+    .gj-band-a {
+      animation-name: gj-band-drift-a-sm;
+    }
+
+    .gj-band-b {
+      animation-name: gj-band-drift-b-sm;
+    }
+  }
 }
 
 .gj-av {
+  position: relative;
+  top: var(--y);
   width: clamp(56px, 6.1vw, 88px);
   height: clamp(56px, 6.1vw, 88px);
   border-radius: 14px;
   overflow: hidden;
   flex: none;
-  transform: translate3d(0, var(--y), 0);
   box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.4);
 }
 
@@ -2977,7 +3052,7 @@
     }
 
     .gj-av:hover {
-      transform: translate3d(0, calc(var(--y) - 6px), 0) scale(1.08);
+      transform: translate3d(0, -6px, 0) scale(1.08);
       transition: transform 0.35s var(--ease);
     }
 
@@ -3298,7 +3373,10 @@
     }
 
     .gj-hero,
-    .gj-band {
+    .gj-card,
+    .gj-folder,
+    .gj-whether,
+    .gj-sw {
       will-change: auto;
     }
 
@@ -3386,7 +3464,9 @@
     pointer-events: none !important;
   }
 
-  .gj-logos-track {
+  .gj-logos-track,
+  .gj-band-a,
+  .gj-band-b {
     animation: none;
   }
 }

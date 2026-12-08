@@ -227,21 +227,16 @@ export function useLandingEngine() {
       p: Pose,
       bw: number,
       bh: number,
-      simple2d: boolean,
     ) => {
       if (!el) return
       const opI = p.o <= 0 ? 0 : p.o >= 1 ? 1000 : Math.round(p.o * 1000)
       if (opI > 2) {
-        let nextT: string
-        if (simple2d) {
-          const tx = Math.round((p.x - bw / 2) * 2) * 0.5
-          const ty = Math.round((p.y - bh / 2) * 2) * 0.5
-          const rot = Math.round(p.r * 10) * 0.1
-          const sc = Math.round(p.s * 500) * 0.002
-          nextT = `translate3d(${tx}px,${ty}px,0) rotate(${rot}deg) scale(${sc})`
-        } else {
-          nextT = `translate3d(${(p.x - bw / 2).toFixed(1)}px,${(p.y - bh / 2).toFixed(1)}px,0) perspective(1400px) rotateY(${p.ry.toFixed(2)}deg) rotate(${p.r.toFixed(2)}deg) scale(${p.s.toFixed(4)})`
-        }
+        // Pure 2D affine GPU transform (avoids non-affine perspective(1400px) 3D shaders across 8 stacked cards)
+        const tx = Math.round((p.x - bw / 2) * 2) * 0.5
+        const ty = Math.round((p.y - bh / 2) * 2) * 0.5
+        const rot = Math.round(p.r * 10) * 0.1
+        const sc = Math.round(p.s * 500) * 0.002
+        const nextT = `translate3d(${tx}px,${ty}px,0) rotate(${rot}deg) scale(${sc})`
         if (tCache[idx] !== nextT) {
           tCache[idx] = nextT
           el.style.transform = nextT
@@ -261,7 +256,6 @@ export function useLandingEngine() {
         let layoutW = root.clientWidth
         let lastDocH = root.scrollHeight
         let isMobile = layoutW < 768
-        let simple2d = layoutW < 1024
         let vh = window.innerHeight
         let rootTopAtZero = 0
         let s1Top = 0
@@ -295,6 +289,10 @@ export function useLandingEngine() {
         let prevDoodled = false
         let prevCardOn = false
         let prevHtDone = false
+        let prevHeroFootOp = ""
+        let prevHtOp = ""
+        let prevHtT = ""
+        let prevHtPe = ""
         let prevWtDone = false
         let prevFdState = -1
         let prevArDone = false
@@ -308,6 +306,7 @@ export function useLandingEngine() {
         let prevP3 = -1
         let prevBandPr = -1
         let prevSolid = false
+        let lastFrameTs = -100
 
         // Batch all DOM reads first, then all DOM writes so init/resize never cause interleaved forced reflows
         const syncLayoutMetrics = () => {
@@ -316,7 +315,6 @@ export function useLandingEngine() {
           layoutW = root.clientWidth
           lastDocH = root.scrollHeight
           isMobile = layoutW < 768
-          simple2d = layoutW < 1024
           const w = layoutW
 
           rootTopAtZero = root.getBoundingClientRect().top + sy
@@ -450,6 +448,7 @@ export function useLandingEngine() {
 
         const frame = (now: number) => {
           raf = 0
+          lastFrameTs = now
           const dt = Math.min(0.05, (now - lastT) / 1000)
           lastT = now
           const t = reduced ? 99 : (now - t0) / 1000
@@ -498,10 +497,9 @@ export function useLandingEngine() {
 
           // Stage 1: hero fan -> stack -> ecosystem staircase
           if (st1 && pn1 && oh1 > 0) {
-            const near1 = r1Bottom >= -180 && r1Top <= vh + 180
             const p = r1Bottom < 0 ? 1 : r1Top > vh ? 0 : stageProgress(r1Top, oh1, h1)
             const introActive = ((t >= 0.35 && t <= 1.26) || (t >= 1.34 && t <= 2.38)) && r1Bottom >= -140
-            if (near1 || introActive || Math.abs(p - prevP1) > 0.0005 || forceSync) {
+            if (introActive || Math.abs(p - prevP1) > 0.0004 || forceSync) {
               prevP1 = p
               const fanIn = easeInOut(seg(t, 1.35, 2.35))
               const k1 = easeInOut(seg(p, 0.06, 0.28))
@@ -534,23 +532,44 @@ export function useLandingEngine() {
                 } else if (i < DECK - 1) {
                   poseCur.o = seg(t, 0.95, 1.15)
                 }
-                setPose(refs.deck.current[i], deckOp1, deckT1, i, poseCur, 260, 282, simple2d)
+                setPose(refs.deck.current[i], deckOp1, deckT1, i, poseCur, 260, 282)
               }
               const ht = refs.heroText.current
                 const htDone = p > 0.36
                 if (ht && (!htDone || !prevHtDone || forceSync)) {
                   prevHtDone = htDone
                   if (heroFoot) {
-                    heroFoot.style.opacity = htDone ? "0" : (1 - seg(p, 0.03, 0.12)).toFixed(3)
+                    const nextFootOp = htDone ? "0" : (1 - seg(p, 0.03, 0.12)).toFixed(3)
+                    if (nextFootOp !== prevHeroFootOp) {
+                      prevHeroFootOp = nextFootOp
+                      heroFoot.style.opacity = nextFootOp
+                    }
                   }
                   if (htDone) {
-                    ht.style.opacity = "0"
-                    ht.style.pointerEvents = "none"
+                    if (prevHtOp !== "0") {
+                      prevHtOp = "0"
+                      ht.style.opacity = "0"
+                    }
+                    if (prevHtPe !== "none") {
+                      prevHtPe = "none"
+                      ht.style.pointerEvents = "none"
+                    }
                   } else {
                     const a = easeInOut(seg(p, 0.04, 0.3))
-                    ht.style.transform = `translate3d(0,${(-a * h1 * 0.42).toFixed(1)}px,0)`
-                    ht.style.opacity = (1 - seg(p, 0.2, 0.34)).toFixed(3)
-                    ht.style.pointerEvents = ""
+                    const nextHtT = `translate3d(0,${(-a * h1 * 0.42).toFixed(1)}px,0)`
+                    const nextHtOp = (1 - seg(p, 0.2, 0.34)).toFixed(3)
+                    if (nextHtT !== prevHtT) {
+                      prevHtT = nextHtT
+                      ht.style.transform = nextHtT
+                    }
+                    if (nextHtOp !== prevHtOp) {
+                      prevHtOp = nextHtOp
+                      ht.style.opacity = nextHtOp
+                    }
+                    if (prevHtPe !== "") {
+                      prevHtPe = ""
+                      ht.style.pointerEvents = ""
+                    }
                   }
                 }
                 const tags1 = t > 2.3 && p < 0.2
@@ -575,7 +594,7 @@ export function useLandingEngine() {
             // Gateway horizontal video row (scroll down glides continuously across all 3 cards)
             if (gt && gpn && gtr && ohg > 0) {
               const gp = rgBottom < 0 ? 1 : rgTop > vh ? 0 : stageProgress(rgTop, ohg, hg)
-              if (Math.abs(gp - prevGateP) > 0.0005 || maxGateShift !== prevGateShift || forceSync) {
+              if (Math.abs(gp - prevGateP) > 0.0004 || maxGateShift !== prevGateShift || forceSync) {
                 prevGateP = gp
                 prevGateShift = maxGateShift
                 const tRow = seg(gp, 0.04, 0.96)
@@ -591,7 +610,7 @@ export function useLandingEngine() {
             // Stage 2: inked paragraph + riffling deck -> staircase -> folder
             if (st2 && pn2 && oh2 > 0) {
               const p = r2Bottom < 0 ? 1 : r2Top > vh ? 0 : stageProgress(r2Top, oh2, h2)
-              if (Math.abs(p - prevP2) > 0.0005 || forceSync) {
+              if (Math.abs(p - prevP2) > 0.0004 || forceSync) {
                 const prevQ = seg(prevP2 < 0 ? 0 : prevP2, 0, 0.32)
                 prevP2 = p
                 const q = seg(p, 0, 0.32)
@@ -627,7 +646,7 @@ export function useLandingEngine() {
                       mixPoseInto(poseCur, poseCur, poseC, fj)
                     }
                   }
-                  setPose(refs.deck2.current[j], deckOp2, deckT2, j, poseCur, 230, j === 1 ? 280 : 230, simple2d)
+                  setPose(refs.deck2.current[j], deckOp2, deckT2, j, poseCur, 230, j === 1 ? 280 : 230)
                 }
 if (q !== prevQ || forceSync) {
   for (let i = 0; i < wordSpans.length; i++) {
@@ -680,7 +699,7 @@ const wt = refs.whether.current
 // Stage 3: banner shrinks into center of mentor & learner wall via pure GPU transform + clip-path
 if (st3 && pn3 && oh3 > 0) {
   const p = r3Bottom < 0 ? 1 : r3Top > vh ? 0 : stageProgress(r3Top, oh3, h3)
-  if (Math.abs(p - prevP3) > 0.0005 || forceSync) {
+  if (Math.abs(p - prevP3) > 0.0004 || forceSync) {
     const prevBannerPhase = prevP3 < 0.52
     prevP3 = p
     const bn = refs.banner.current
@@ -789,6 +808,19 @@ if (again) raf = requestAnimationFrame(frame)
 
 const kick = () => {
   if (!raf) raf = requestAnimationFrame(frame)
+}
+// Run scroll-linked transforms immediately in the same vsync frame (eliminates 1-2 frame scroll->rAF phase lag)
+const onScroll = () => {
+  const now = performance.now()
+  if (now - lastFrameTs >= 4) {
+    if (raf) {
+      cancelAnimationFrame(raf)
+      raf = 0
+    }
+    frame(now)
+  } else {
+    kick()
+  }
 }
 kick()
 
@@ -946,7 +978,7 @@ if (document.fonts && document.fonts.status !== "loaded") {
 const riseTimer = reduced ? 0 : window.setTimeout(kick, 355)
 const fanTimer = reduced ? 0 : window.setTimeout(kick, 1355)
 const tagTimer = reduced ? 0 : window.setTimeout(kick, 2310)
-window.addEventListener("scroll", kick, { passive: true })
+window.addEventListener("scroll", onScroll, { passive: true })
 window.addEventListener("resize", onResize)
 mq.addEventListener("change", onMq)
 const heroIn = window.setTimeout(() => refs.heroText.current?.classList.add("gj-in"), reduced ? 0 : 150)
@@ -962,7 +994,7 @@ return () => {
   pileEl?.removeEventListener("pointermove", onPileMove)
   pileEl?.removeEventListener("pointerup", onPileUp)
   pileEl?.removeEventListener("pointercancel", onPileUp)
-  window.removeEventListener("scroll", kick)
+  window.removeEventListener("scroll", onScroll)
   window.removeEventListener("resize", onResize)
   mq.removeEventListener("change", onMq)
 }

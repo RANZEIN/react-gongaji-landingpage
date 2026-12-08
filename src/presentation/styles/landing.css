@@ -52,6 +52,7 @@
   transform: translate3d(0, 8px, 0) scale(0.6) rotate(var(--r, 0deg));
   transition: opacity 0.45s var(--ease), transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
   pointer-events: none;
+  contain: layout style;
 }
 
 .gj-tag::after {
@@ -104,10 +105,10 @@
 }
 
 .gj-in .gj-pop,
-.gj-tags1 .gj-t1,
-.gj-tags1 .gj-t2,
-.gj-tags2 .gj-t3,
-.gj-tags2 .gj-t4 {
+.gj-tags1 > .gj-t1,
+.gj-tags1 > .gj-t2,
+.gj-tags2 > .gj-t3,
+.gj-tags2 > .gj-t4 {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1) rotate(var(--r, 0deg));
 }
@@ -276,6 +277,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
+  contain: layout style;
 }
 
 .gj-card {
@@ -285,7 +287,7 @@
   border-radius: 16px;
   overflow: hidden;
   background: var(--card);
-  box-shadow: 0 30px 54px -26px rgba(18, 17, 24, 0.46), 0 0 0 1px rgba(18, 17, 24, 0.06);
+  box-shadow: 0 10px 22px -10px rgba(18, 17, 24, 0.22), 0 0 0 1px rgba(18, 17, 24, 0.06);
   contain: layout style paint;
   will-change: transform;
   opacity: 0;
@@ -584,6 +586,7 @@
   min-height: 0;
   padding: 5px 5px 0;
   border-radius: 24px 24px 0 0;
+  box-shadow: none;
 }
 
 .gj-iphone.gj-s1-phone .gj-iphone-screen {
@@ -613,6 +616,8 @@
   flex-direction: column;
   align-items: center;
   z-index: 2;
+  contain: layout style;
+  will-change: transform, opacity;
 }
 
 .gj-hero-foot {
@@ -652,6 +657,7 @@
   top: clamp(96px, 13vh, 112px);
   max-width: min(620px, 92vw);
   z-index: 2;
+  contain: layout style;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -1343,6 +1349,7 @@
   height: 106px;
   padding: 4px 4px 0;
   border-radius: 18px 18px 0 0;
+  box-shadow: none;
 }
 
 .gj-s2-phonebox::before,
@@ -2355,7 +2362,7 @@
     transition: opacity 0.5s var(--ease);
   }
 
-  .gj-card-on .gj-orange-ui {
+  .gj-card-on > .gj-orange > .gj-orange-ui {
     opacity: 1;
   }
 

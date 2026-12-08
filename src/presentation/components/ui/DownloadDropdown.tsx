@@ -1,7 +1,7 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import { detectDeviceStore, GONGAJI_LINKS, type DeviceStoreTarget } from "@/infrastructure/config/gongajiConfig"
+import { useState } from "react"
+import { detectDeviceStore, type DeviceStoreTarget } from "@/infrastructure/config/gongajiConfig"
 
 export type DownloadDropdownVariant = "icon" | "pill" | "pill-white" | "chip"
 export type DownloadDropdownAlign = "start" | "center" | "end"
@@ -23,15 +23,7 @@ export function DownloadDropdown({
   className = "",
   ariaLabel,
 }: DownloadDropdownProps) {
-  const [store, setStore] = useState<DeviceStoreTarget>({
-    platform: "other",
-    storeName: "Google Play",
-    href: GONGAJI_LINKS.playStore,
-  })
-
-  useEffect(() => {
-    setStore(detectDeviceStore())
-  }, [])
+  const [store, setStore] = useState<DeviceStoreTarget>(() => detectDeviceStore())
 
   const triggerClass =
     variant === "icon"

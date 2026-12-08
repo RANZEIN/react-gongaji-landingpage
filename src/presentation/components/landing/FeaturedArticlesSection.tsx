@@ -1,3 +1,4 @@
+import { useHomeArticles } from "@/application/hooks/useArticles"
 import { isPlainLeftClick } from "@/application/hooks/useRouter"
 import type { ApiArticle } from "@/domain/entities/article"
 import { ArticleCard } from "@/presentation/components/ui/ArticleCard"
@@ -5,11 +6,12 @@ import { RevealWords } from "@/presentation/components/ui/RevealWords"
 
 export interface FeaturedArticlesSectionProps {
   asset: (rel: string) => string
-  articles: readonly ApiArticle[]
+  articles?: readonly ApiArticle[]
   onNavigate?: (to: string) => void
 }
 
 export function FeaturedArticlesSection({ asset, articles, onNavigate }: FeaturedArticlesSectionProps) {
+  const liveArticles = useHomeArticles(articles)
   return (
     <section id="artikel" className="gj-sec gj-artikel" aria-label="Artikel dan Wawasan Gongaji">
       <div className="gj-wrap">
@@ -28,7 +30,7 @@ export function FeaturedArticlesSection({ asset, articles, onNavigate }: Feature
         </div>
 
         <div className="gj-art-grid" data-rv>
-          {articles.map((item) => (
+          {liveArticles.map((item) => (
             <ArticleCard
               key={item.article_uuid}
               item={item}

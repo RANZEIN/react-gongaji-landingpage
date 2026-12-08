@@ -25,7 +25,9 @@ export function GatewayBannerSection({
   subscribeSlide,
   onSelectSlide,
 }: GatewayBannerSectionProps) {
-  const [isMobileView, setIsMobileView] = useState(false)
+  const [isMobileView, setIsMobileView] = useState(() =>
+    typeof window !== "undefined" ? window.matchMedia("(max-width: 1024px)").matches : false,
+  )
   const slideIdxRef = useRef(0)
   const inViewRef = useRef(false)
   const slideRefs = useRef<(HTMLElement | null)[]>([])
@@ -34,7 +36,6 @@ export function GatewayBannerSection({
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 1024px)")
-    setIsMobileView(mq.matches)
     const onChange = () => setIsMobileView(mq.matches)
     mq.addEventListener("change", onChange)
     return () => mq.removeEventListener("change", onChange)

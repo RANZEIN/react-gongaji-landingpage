@@ -1,7 +1,6 @@
 "use client"
 
 import { useState, type CSSProperties } from "react"
-import { useHomeArticles } from "@/application/hooks/useArticles"
 import { useLandingEngine } from "@/application/hooks/useLandingEngine"
 import type { ApiArticle } from "@/domain/entities/article"
 import type { DonasiQuCampaign } from "@/domain/entities/ecosystem"
@@ -48,7 +47,6 @@ export function LandingPage({
   style,
 }: LandingPageProps) {
   const asset = buildAssetResolver(assetBase)
-  const liveArticles = useHomeArticles(articles)
   const { refs, subscribeGateSlide, subscribeHoopScore, scrollToGateSlide } = useLandingEngine()
 
   const [innerDark, setInnerDark] = useState(false)
@@ -118,7 +116,7 @@ export function LandingPage({
 
       <DonasiQuSection asset={asset} campaigns={campaigns} />
 
-      <FeaturedArticlesSection asset={asset} articles={liveArticles} onNavigate={onNavigate} />
+      <FeaturedArticlesSection asset={asset} articles={articles} onNavigate={onNavigate} />
 
       <InteractiveHoopSection
         asset={asset}

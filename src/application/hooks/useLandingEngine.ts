@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react"
+import { useCallback, useEffect, useRef } from "react"
 import { getHoopGeometry, settled, stepBalls, type Ball, type HoopGeometry } from "@/domain/services/hoopPhysics"
 import {
   bannerRect,
@@ -94,21 +94,21 @@ export function useLandingEngine() {
   const gateSlideListenersRef = useRef<Set<(index: number) => void>>(new Set())
   const hoopListenersRef = useRef<Set<(delta: number) => void>>(new Set())
 
-  const subscribeGateSlide = (cb: (index: number) => void) => {
+  const subscribeGateSlide = useCallback((cb: (index: number) => void) => {
     gateSlideListenersRef.current.add(cb)
     return () => {
       gateSlideListenersRef.current.delete(cb)
     }
-  }
+  }, [])
 
-  const subscribeHoopScore = (cb: (delta: number) => void) => {
+  const subscribeHoopScore = useCallback((cb: (delta: number) => void) => {
     hoopListenersRef.current.add(cb)
     return () => {
       hoopListenersRef.current.delete(cb)
     }
-  }
+  }, [])
 
-  const scrollToGateSlide = (index: number) => {
+  const scrollToGateSlide = useCallback((index: number) => {
     const gt = refs.gate.current
     const gpn = refs.gatePin.current
     if (!gt || !gpn) return
@@ -118,7 +118,7 @@ export function useLandingEngine() {
     const targetTop = window.scrollY + gt.getBoundingClientRect().top + targetP * span
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     window.scrollTo({ top: targetTop, behavior: reduceMotion ? "auto" : "smooth" })
-  }
+  }, [])
 
   useEffect(() => {
     const root = refs.rootRef.current
@@ -156,12 +156,15 @@ export function useLandingEngine() {
     }
 
     const ballT: string[] = []
+    let pileW = 0
+    let pileH = 0
     const startPile = () => {
       const box = refs.pile.current
       if (!box || sim.started) return
       sim.started = true
-      sim.W = box.clientWidth
-      sim.H = box.clientHeight
+      // Use cached dimensions from syncLayoutMetrics() so mid-scroll startup causes zero forced reflow
+      sim.W = pileW || box.clientWidth
+      sim.H = pileH || box.clientHeight
       sim.hoop = getHoopGeometry(sim.W, sim.H)
       const n = refs.balls.current.length
       const r = sim.W < 500 ? 24 : 36
@@ -368,6 +371,12 @@ export function useLandingEngine() {
 
           const tr = refs.limeTrack.current
           if (tr) limeHalfWidth = tr.scrollWidth / 2 || 1
+
+          const pileBox = refs.pile.current
+          if (pileBox) {
+            pileW = pileBox.clientWidth
+            pileH = pileBox.clientHeight
+          }
 
           // Now perform all DOM writes in one pass
           if (heroFoot && pn1) {
@@ -734,10 +743,11 @@ if (bd && bandsH > 0) {
   }
 }
 
-// Lime marquee & hoop simulation
+// Lime marquee & hoop simulation (pause physics & RAF whenever offscreen)
 let shouldDrawPile = false
+let limeNear = false
 if (lm && limeH > 0) {
-  const limeNear = rlBottom >= -80 && rlTop <= vh + 80
+  limeNear = rlBottom >= -80 && rlTop <= vh + 80
   const tr = refs.limeTrack.current
   if (tr && (limeNear || forceSync)) {
     const x = (((scrollY * 0.6 + (reduced ? 0 : t * 40)) % limeHalfWidth) + limeHalfWidth) % limeHalfWidth
@@ -749,7 +759,7 @@ if (lm && limeH > 0) {
     shouldDrawPile = true
   }
 }
-if (sim.on) {
+if (sim.on && limeNear) {
   const sub = isMobile ? 2 : 4
   const hoopGeom = sim.hoop ?? getHoopGeometry(sim.W, sim.H)
   let deltaScore = 0
@@ -907,9 +917,9 @@ const onResize = () => {
   // Ignore iOS Safari toolbar collapse/expand height-only resizes while scrolling
   if (root.clientWidth === layoutW) return
   syncLayoutMetrics()
-  if (refs.pile.current && sim.started) {
-    sim.W = refs.pile.current.clientWidth
-    sim.H = refs.pile.current.clientHeight
+  if (sim.started && pileW > 0 && pileH > 0) {
+    sim.W = pileW
+    sim.H = pileH
     sim.hoop = getHoopGeometry(sim.W, sim.H)
     sim.on = true
   }

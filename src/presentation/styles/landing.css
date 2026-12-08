@@ -1,15 +1,15 @@
-/* Word Reveal */
+/* Phrase / Line Reveal (100% GPU compositor) */
 .gj-w {
   display: inline-block;
   opacity: 0;
   transform: translate3d(0, 0.22em, 0);
   transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
-  transition-delay: calc(var(--i) * 35ms);
+  transition-delay: calc(var(--i) * 45ms);
 }
 
 .gj-in .gj-w {
   opacity: 1;
-  transform: none;
+  transform: translate3d(0, 0, 0);
 }
 
 .gj-late {
@@ -21,7 +21,7 @@
 .gj-in .gj-late,
 .gj-in.gj-late {
   opacity: 1;
-  transform: none;
+  transform: translate3d(0, 0, 0);
 }
 
 .gj-fade {
@@ -32,7 +32,7 @@
 
 .gj-in .gj-fade {
   opacity: 1;
-  transform: none;
+  transform: translate3d(0, 0, 0);
 }
 
 /* Floating Tags */
@@ -734,12 +734,12 @@
   overflow: hidden;
   opacity: 0;
   transform: translate3d(0, 32px, 0);
-  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
 }
 
 .gj-gate-viewport.gj-in {
   opacity: 1;
-  transform: none;
+  transform: translate3d(0, 0, 0);
 }
 
 .gj-gate-track {
@@ -873,28 +873,39 @@
 .gj-gate-dots {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   height: 32px;
-  padding: 0 12px;
+  padding: 0 11px;
   border-radius: 999px;
   background: var(--card);
   border: 1px solid var(--line);
 }
 
 .gj-gate-dots button {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: rgba(18, 17, 24, 0.22);
-  transition: width 0.25s var(--ease), background 0.25s ease;
+  position: relative;
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.gj-dark .gj-gate-dots button {
+.gj-gate-dots button::after {
+  content: "";
+  width: 16px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(18, 17, 24, 0.22);
+  transform: scaleX(0.42);
+  transition: transform 0.25s var(--ease), background-color 0.25s ease;
+}
+
+.gj-dark .gj-gate-dots button::after {
   background: rgba(255, 255, 255, 0.28);
 }
 
-.gj-gate-dots button.on {
-  width: 20px;
+.gj-gate-dots button.on::after {
+  transform: scaleX(1);
   background: var(--blue);
 }
 
@@ -1632,13 +1643,13 @@
   flex-direction: column;
   gap: 8px;
   opacity: 0;
-  transform: translate3d(0, 50px, 0);
-  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  transform: translate3d(0, 40px, 0);
+  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
 }
 
 .gj-bcard.gj-in {
   opacity: 1;
-  transform: none;
+  transform: translate3d(0, 0, 0);
 }
 
 .gj-bcard .gj-chipbtn {
@@ -1953,13 +1964,13 @@
   gap: 10px;
   min-height: 330px;
   opacity: 0;
-  transform: translate3d(0, 40px, 0);
-  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  transform: translate3d(0, 36px, 0);
+  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
 }
 
 .gj-dqs-hero.gj-in {
   opacity: 1;
-  transform: none;
+  transform: translate3d(0, 0, 0);
 }
 
 .gj-dqs-pill {
@@ -2036,13 +2047,13 @@
   flex-direction: column;
   gap: 12px;
   opacity: 0;
-  transform: translate3d(0, 40px, 0);
-  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  transform: translate3d(0, 36px, 0);
+  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
 }
 
 .gj-dqs-list.gj-in {
   opacity: 1;
-  transform: none;
+  transform: translate3d(0, 0, 0);
 }
 
 .gj-dqs-item {
@@ -2317,11 +2328,7 @@
     gap: 8px;
     padding: 11px 12px;
     border-radius: 14px;
-    background: rgba(16, 15, 28, 0.72);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    background: rgba(16, 15, 28, 0.86);
-    background: rgba(16, 15, 28, 0.88);
+    background: rgba(16, 15, 28, 0.9);
     border: 1px solid rgba(255, 255, 255, 0.14);
     color: #fff;
   }
@@ -2706,7 +2713,6 @@
     height: 68px;
     z-index: 4;
     transform-origin: top center;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.18));
   }
 
   .gj-hoop.is-swish .gj-hoop-net {
@@ -2787,14 +2793,14 @@
     border-radius: 16px;
     overflow: hidden;
     opacity: 0;
-    transform: translate3d(0, 50px, 0);
-    transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+    transform: translate3d(0, 40px, 0);
+    transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
   }
 
   .gj-meet.gj-in,
   .gj-arch.gj-in {
     opacity: 1;
-    transform: none;
+    transform: translate3d(0, 0, 0);
   }
 
   .gj-meet {
@@ -3246,23 +3252,15 @@
       display: none;
     }
 
-    /* Keep every mobile animation smooth without multi-pass GPU blur/drop-shadow/layerize overhead */
+    /* Keep mobile text reveals strictly on GPU compositor (inline-block + translate3d) */
     .gj-w {
-      display: inline;
-      filter: none;
-      transform: none;
-      transition: opacity 0.36s var(--ease);
-      transition-delay: calc(var(--i) * 20ms);
+      transition: opacity 0.36s var(--ease), transform 0.36s var(--ease);
+      transition-delay: calc(var(--i) * 30ms);
     }
 
     .gj-body .gj-w,
     .gj-small .gj-w {
       transition-delay: 0s;
-    }
-
-    .gj-in .gj-w {
-      filter: none;
-      transform: none;
     }
 
     .gj-card {
@@ -3313,16 +3311,13 @@
       contain: layout style paint;
     }
 
-    .gj-card,
-    .gj-orange,
+    .gj-pin>.gj-orange,
     .gj-gate-track,
-    .gj-mtrack,
-    .gj-ball {
+    .gj-mtrack {
       will-change: transform;
     }
 
     .gj-card,
-    .gj-orange,
     .gj-pin>.gj-orange,
     .gj-gate-slide,
     .gj-phone,
@@ -3340,11 +3335,6 @@
 .gj-gate-track,
 .gj-mtrack {
   will-change: transform;
-}
-
-.gj-foot {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 420px;
 }
 
 @media (prefers-reduced-motion: reduce) {

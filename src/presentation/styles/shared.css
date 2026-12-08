@@ -346,8 +346,7 @@
   height: 24px;
   padding: 0 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.2);
   color: #fff;
   font-size: 10px;
   font-weight: 600;
@@ -363,13 +362,13 @@
 
 .gj-art-grid[data-rv] {
   opacity: 0;
-  transform: translate3d(0, 40px, 0);
-  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  transform: translate3d(0, 36px, 0);
+  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
 }
 
 .gj-art-grid.gj-in {
   opacity: 1;
-  transform: none;
+  transform: translate3d(0, 0, 0);
 }
 
 .gj-art-card {
@@ -405,8 +404,7 @@
   height: 22px;
   padding: 0 10px;
   border-radius: 999px;
-  background: rgba(18, 17, 24, 0.82);
-  backdrop-filter: blur(8px);
+  background: rgba(18, 17, 24, 0.86);
   color: #fff;
   font-size: 10px;
   font-weight: 600;

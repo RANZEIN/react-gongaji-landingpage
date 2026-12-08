@@ -103,7 +103,7 @@ export function EcosystemBentoSection({ asset }: EcosystemBentoSectionProps) {
                     </div>
                   </div>
                   <div className="gj-ph-qulib">
-                    <img src={asset("icons/tafsir.webp")} alt="" width={34} height={34} aria-hidden="true" />
+                    <img src={asset("icons/tafsir.webp")} alt="" width={34} height={34} loading="lazy" decoding="async" aria-hidden="true" />
                     <div>
                       <strong>Baca · Belajar · Berbagi</strong>
                       <span>Tilawah harian, kelas ngaji &amp; donasi</span>

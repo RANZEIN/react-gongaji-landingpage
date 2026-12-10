@@ -1,113 +1,160 @@
-# Gongaji Landing Page
+<div align="center">
 
-Landing page resmi ekosistem **Gongaji** (**Gongaji App**, **Qursus**, dan **DonasiQu**), dibangun menggunakan **React 18**, **TypeScript**, **Vite 6**, dan **Tailwind CSS v4** dengan struktur **Clean Architecture**.
+<img src="public/favicon.svg" alt="Gongaji Logo" width="76" height="76" />
 
-- **Production (Vercel):** [react-gongaji-landingpage.vercel.app](https://react-gongaji-landingpage.vercel.app)
+# 📖 Gongaji Landing Page
+
+**Jalani hari bersama Al-Qur’an — Baca, Belajar, dan Berbagi dalam satu ekosistem Muslim.**
+
+[![Live Demo](https://img.shields.io/badge/Vercel-Live%20Production-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://react-gongaji-landingpage.vercel.app)
+[![Qursus](https://img.shields.io/badge/Qursus-Kelas%20Live%203%20Bulan-FFDA03?style=for-the-badge&logo=bookstack&logoColor=141414)](https://qursus.gongaji.id/)
+[![Google Play](https://img.shields.io/badge/Google%20Play-Gongaji%20App-0FA39D?style=for-the-badge&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.qursa.qursa&pcampaignid=web_share)
+[![App Store](https://img.shields.io/badge/App%20Store-Go%20Ngaji-5145B9?style=for-the-badge&logo=apple&logoColor=white)](https://apps.apple.com/id/app/go-ngaji/id6740255632)
+
+<br/>
+
+![React](https://img.shields.io/badge/React-18.3-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-6.0-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Architecture](https://img.shields.io/badge/Architecture-Clean%20Architecture-5145B9?style=flat-square)
+
+[🌐 Buka Website](https://react-gongaji-landingpage.vercel.app) · [📰 Baca Artikel](https://react-gongaji-landingpage.vercel.app/artikel) · [🎓 Daftar Qursus](https://qursus.gongaji.id/) · [💬 WhatsApp](https://wa.me/6285179938395)
+
+</div>
 
 ---
 
-## Menjalankan Proyek Secara Lokal
+> [!NOTE]
+> Landing page resmi ekosistem **Gongaji** (**Gongaji App**, **Qursus**, dan **DonasiQu** bersama Yayasan Quran Bina Bangsa / Qubba Foundation), dirancang dengan animasi scroll berbasis GPU 60fps serta struktur **Clean Architecture**.
+
+---
+
+## 🌟 3 Pilar Ekosistem Gongaji
+
+| Pilar | Fokus | Highlight Utama | Tautan |
+| :--- | :--- | :--- | :--- |
+| 📱 **Gongaji App** | Tilawah & Ibadah Harian | Mushaf digital, target khatam 30 hari, murottal 11 qari, **Qu-Lib 300+ buku**, jadwal shalat, kiblat, VR manasik, **25+ fitur gratis** | [Google Play](https://play.google.com/store/apps/details?id=com.qursa.qursa&pcampaignid=web_share) · [App Store](https://apps.apple.com/id/app/go-ngaji/id6740255632) |
+| 🎓 **Qursus by Gongaji** | Belajar Mengaji Terbimbing | Kelas live grup kecil **5–8 peserta** berjenjang (*Pemula 1 – Mahir 2*), kelas terpisah ikhwan & akhwat, rapor progres & sertifikat resmi | [qursus.gongaji.id](https://qursus.gongaji.id/) |
+| 💛 **DonasiQu** | Filantropi & Wakaf *(Segera)* | Penyaluran sedekah, zakat, wakaf mushaf, dan kafalah guru ngaji bersama **Qubba Foundation** dengan laporan penyaluran terbuka | [`#donasiqu`](https://react-gongaji-landingpage.vercel.app/#donasiqu) |
+
+---
+
+## ⚡ Quick Start (Lokal)
 
 ```bash
+# 1. Install dependencies
 npm install
-npm run dev        # Jalankan dev server di http://localhost:5173
-npm run typecheck  # Validasi TypeScript (tsc --noEmit)
-npm run build      # Build produksi ke folder dist/
-npm run preview    # Preview hasil build produksi
+
+# 2. Jalankan dev server (http://localhost:5173)
+npm run dev
+
+# 3. Validasi TypeScript
+npm run typecheck
+
+# 4. Build produksi & preview
+npm run build && npm run preview
 ```
 
----
-
-## Fitur & Susunan Section Landing Page
-
-1. **Hero & Showcase Deck (`HeroShowcaseSection`)**
-   - Animasi intro kartu mengipas (*fan*) berisi 8 kartu ekosistem (DonasiQu, Qursus, QR Content, Murottal Qori, VR Manasik, Qu-Lib, Ibadah Harian, dan iPhone mockup Gongaji App) yang bertransisi mengikuti scroll ke formasi bertingkat.
-   - CTA unduh otomatis mendeteksi OS perangkat (`detectDeviceStore` pada `DownloadDropdown.tsx`): pengguna iOS/iPadOS/macOS diarahkan langsung ke App Store, sedangkan Android dan perangkat lain ke Google Play.
-
-2. **Sorotan Ekosistem Horizontal (`GatewayBannerSection`)**
-   - Pita 3 slide horizontal *scroll-driven* lengkap dengan indikator titik (*dots*) dan tombol navigasi:
-     - **Gongaji App** — otomatis memuat video ringkas (`gongaji-fitur-demo-mobile.mp4`, 2 MB) pada layar `≤ 1024px` dan versi HD pada desktop.
-     - **Qursus by Gongaji** — cuplikan sesi belajar bersama mentor.
-     - **DonasiQu** — status persiapan program bersama Qubba Foundation.
-
-3. **Partner Kami (`TrustMarqueeSection`)**
-   - Marquee daftar lembaga/mitra pendidikan Al-Qur’an & filantropi Islam beserta peran dan detail kerja sama, otomatis di-pause saat berada di luar viewport.
-
-4. **Filosofi & Folder Fitur (`PhilosophySection`)**
-   - Teks pengenalan bertahap (*inked paragraph*) seiring scroll, diikuti animasi tumpukan 7 kartu ke dalam folder `Gongaji App` beserta doodle dan transisi ke daftar fitur.
-
-5. **Pita Fitur Ibadah (`FeatureBandsSection`)**
-   - Dua pita horizontal ikon 25+ fitur ibadah dan potret Qursus yang bergerak berlawanan arah saat halaman di-scroll.
-
-6. **Ekosistem Bento (`EcosystemBentoSection`)**
-   - Grid bento interaktif menampilkan **01 — Gongaji App**, **02 — Qursus**, **03 — DonasiQu**, dan preview iPhone mockup bertema gelap.
-
-7. **Qursus & Dinding Pengajar (`QursusSection`)**
-   - Video cuplikan mentor Qursus (`video-qursus.mp4`) dengan tombol *Suka* yang menyusut ke tengah dinding potret pengajar & peserta menggunakan transformasi GPU `translate3d` + `clip-path`.
-
-8. **Biaya Program Qursus (`QursusPricingSection`)**
-   - Kartu paket biaya Qursus (Bayar Penuh, Cicilan Bertahap, dan Kuota Beasiswa Pemula 1–3).
-
-9. **DonasiQu (`DonasiQuSection`)**
-   - Pengenalan platform filantropi, sedekah, zakat, dan wakaf bersama Yayasan Quran Bina Bangsa (Qubba Foundation).
-
-10. **Artikel & Wawasan (`FeaturedArticlesSection` & Subpage Artikel)**
-    - Menampilkan 3 artikel pilihan di beranda dan direktori artikel penuh di `/artikel` serta halaman baca `/artikel/:uuid` (`ArticlesDirectoryPage` dan `ArticleReaderPage`, di-*code-split* dengan `React.lazy`).
-    - Mengambil data dari Public Article API melalui proxy `/api/article` dengan fallback otomatis ke artikel bawaan bila API tidak tersedia.
-
-11. **Playground Basket & Marquee (`InteractiveHoopSection`)**
-    - Marquee ajakan ekosistem dengan simulasi fisika bola ikon yang dapat ditarik, dilempar, atau diklik ke arah ring basket lengkap dengan papan skor langsung.
-
-12. **Ajakan Unduh & Footer (`DownloadSplitSection` & `Footer`)**
-    - Bagian split unduhan Gongaji App (Google Play & App Store) dan pendaftaran Qursus, lengkap dengan dukungan **Light/Dark Theme** (`useTheme`).
+| Perintah | Fungsi | Output / Target |
+| :--- | :--- | :--- |
+| `npm run dev` | Menjalankan Vite dev server dengan HMR | `http://localhost:5173` |
+| `npm run typecheck` | Mengecek tipe TypeScript (`tsc --noEmit`) | Exit code `0` |
+| `npm run build` | Bundle produksi teroptimasi (code-split) | Folder `dist/` |
+| `npm run preview` | Menjalankan server preview dari hasil build `dist/` | `http://localhost:4173` |
 
 ---
 
-## Struktur Clean Architecture
+## 🧩 Susunan Section & Fitur Landing Page
+
+| # | Komponen Section | Peran & Interaksi |
+| :-: | :--- | :--- |
+| 1 | 🃏 **`HeroShowcaseSection`** | Animasi intro 8 kartu mengipas (*fan*) berisi iPhone mockup & pilar fitur yang bertransisi mulus saat di-scroll + tombol unduh **OS-aware** (`detectDeviceStore`: otomatis iOS/macOS → App Store, Android → Google Play). |
+| 2 | 🎬 **`GatewayBannerSection`** | Slider horizontal *scroll-driven* 3 slide dengan kontrol titik & panah. Otomatis memuat demo ringan `gongaji-fitur-demo-mobile.mp4` (`2.0 MB`) di layar `≤ 1024px`. |
+| 3 | 🤝 **`TrustMarqueeSection`** | Marquee kartu **"Partner Kami"** (mitra pendidikan Al-Qur’an & filantropi), otomatis di-pause di luar viewport via `IntersectionObserver`. |
+| 4 | 📖 **`PhilosophySection`** | Teks *inked reveal* bertahap per kata mengikuti scroll, diikuti animasi 7 kartu menuju folder `Gongaji App` + doodle SVG. |
+| 5 | ✨ **`FeatureBandsSection`** | Dua pita horizontal berisi ikon 25+ fitur ibadah & potret Qursus yang bergerak berlawanan arah dengan `translate3d`. |
+| 6 | 🗂️ **`EcosystemBentoSection`** | Grid bento 2 kolom untuk **01 Gongaji App**, **02 Qursus**, **03 DonasiQu**, dan perangkat `IPhoneFrame` dark mode. |
+| 7 | 🎥 **`QursusSection`** | Video mentor Qursus (`video-qursus.mp4`) dengan tombol *Suka* yang menyusut via GPU `translate3d` + `clip-path` ke tengah dinding potret pengajar. |
+| 8 | 💳 **`QursusPricingSection`** | 3 kartu biaya program: **Bayar Penuh** (`Rp699rb`), **Cicilan Bertahap** (`Rp750rb` — Populer), dan **Beasiswa** (`Rp0/batch` Pemula 1–3). |
+| 9 | 🤲 **`DonasiQuSection`** | Highlight program filantropi & wakaf Qubba Foundation lengkap dengan preview daftar kampanye / empty-state interaktif. |
+| 10 | 📰 **`FeaturedArticlesSection`** | 3 artikel unggulan dari Public Article API (`/api/article`) dengan fallback lokal + akses ke halaman `/artikel` & `/artikel/:uuid` yang di-*lazy-load*. |
+| 11 | 🏀 **`InteractiveHoopSection`** | Marquee kapabilitas + playground mini game fisika bola (drag, lempar, atau tap ke ring basket dengan papan skor real-time). |
+| 12 | 📲 **`DownloadSplitSection` & `Footer`** | Split CTA Google Play, App Store, pendaftaran Qursus, kontak resmi, serta **Light/Dark Mode** toggle pada navbar. |
+
+> [!TIP]
+> Seluruh animasi scroll diatur terpusat oleh `useLandingEngine.ts` menggunakan *cached layout metrics*, sinkronisasi scroll-to-frame di vsync yang sama, serta penghentian otomatis animasi di luar viewport agar hemat baterai di iOS & Android.
+
+---
+
+## 🏗️ Arsitektur & Struktur Proyek
+
+```mermaid
+flowchart LR
+  P["Presentation<br/>Pages, Sections, UI, CSS"] --> A["Application<br/>Hooks & Scroll Engine"]
+  A --> D["Domain<br/>Entities, Math & Physics"]
+  A --> I["Infrastructure<br/>API Repo, Config & Content"]
+  I --> D
+```
+
+<details>
+<summary><b>📁 Klik untuk melihat peta lengkap folder & file</b></summary>
 
 ```text
 ├── api/
-│   ├── article.ts                   # Vercel Edge/Serverless proxy untuk daftar artikel
-│   └── article/[uuid].ts            # Vercel proxy untuk detail artikel
+│   ├── article.ts                      # Serverless proxy daftar artikel (/api/article)
+│   └── article/[uuid].ts               # Serverless proxy detail artikel (/api/article/:uuid)
 ├── public/
-│   └── assets/                      # Gambar WebP/PNG/SVG, ikon fitur, dan video terkompresi
+│   ├── favicon.svg                     # Ikon SVG brand Gongaji
+│   └── assets/                         # Aset terkompresi (.webp, .png, .svg, .mp4)
 ├── src/
-│   ├── App.tsx                      # Root router & code-splitting halaman artikel (React.lazy)
-│   ├── main.tsx                     # Entry point aplikasi
-│   ├── index.css                    # Setup Tailwind CSS v4 & smooth scrolling desktop
+│   ├── App.tsx                         # Root router + React.lazy untuk halaman artikel
+│   ├── main.tsx                        # Entry point React DOM
+│   ├── index.css                       # Tailwind CSS v4 & global typography/scroll rules
 │   ├── domain/
-│   │   ├── entities/                # Tipe data murni (article.ts, ecosystem.ts)
-│   │   └── services/                # Logika murni (articleFormatter.ts, motionMath.ts, hoopPhysics.ts)
+│   │   ├── entities/                   # article.ts, ecosystem.ts
+│   │   └── services/                   # articleFormatter.ts, motionMath.ts, hoopPhysics.ts
 │   ├── infrastructure/
-│   │   ├── api/                     # Client Public Article API (articleRepository.ts)
-│   │   ├── config/                  # Tautan resmi, deteksi store OS, endpoint API (gongajiConfig.ts)
-│   │   └── content/                 # Data statis konten & daftar aset (landingContent.ts)
+│   │   ├── api/                        # articleRepository.ts
+│   │   ├── config/                     # gongajiConfig.ts (tautan, API URL, detectDeviceStore)
+│   │   └── content/                    # landingContent.ts (data deck, mentor, partner, artikel fallback)
 │   ├── application/
-│   │   └── hooks/                   # State & engine animasi (useLandingEngine.ts, useArticles.ts, useRouter.ts, useTheme.ts)
+│   │   └── hooks/                      # useLandingEngine.ts, useArticles.ts, useRouter.ts, useTheme.ts
 │   └── presentation/
 │       ├── components/
-│       │   ├── landing/             # 12 section modular landing page
-│       │   ├── layout/              # Navbar.tsx & Footer.tsx
-│       │   └── ui/                  # ArticleCard, BrandLogo, DownloadDropdown, EmptyState, Icon, PhoneMockup, RevealWords
-│       ├── pages/                   # LandingPage.tsx, ArticlesDirectoryPage.tsx, ArticleReaderPage.tsx
-│       └── styles/                  # shared.css, landing.css, articles.css
-├── vercel.json                      # Konfigurasi redirect kemitraan/kebijakan & SPA rewrite
-├── Dockerfile                       # Build container Nginx produksi
-├── nginx.default.conf.template      # Template reverse proxy Nginx untuk Cloud Run
-└── cloudbuild.yaml                  # Pipeline CI/CD Google Cloud Build
+│       │   ├── landing/                # 12 section landing page modular
+│       │   ├── layout/                 # Navbar.tsx, Footer.tsx
+│       │   └── ui/                     # ArticleCard, BrandLogo, DownloadDropdown, EmptyState, Icon, PhoneMockup, RevealWords
+│       ├── pages/                      # LandingPage.tsx, ArticlesDirectoryPage.tsx, ArticleReaderPage.tsx
+│       └── styles/                     # shared.css, landing.css, articles.css
+├── vercel.json                         # Shortlink redirects & SPA fallback rewrites
+├── Dockerfile                          # Multi-stage Nginx container untuk produksi
+├── nginx.default.conf.template         # Reverse proxy Nginx untuk Cloud Run
+└── cloudbuild.yaml                     # Konfigurasi CI/CD Google Cloud Build
 ```
+
+</details>
 
 ---
 
-## Routing, Redirect, & Deployment
+## 🔀 Routing, Proxy API, & Deployment
 
-- **SPA & Artikel Routes (`useRouter.ts` & `vercel.json`):**
-  - `/` — Landing Page utama
-  - `/artikel` — Direktori & pencarian artikel (`?category=...`)
-  - `/artikel/:uuid` — Halaman detail artikel
-  - `vercel.json` juga menangani beberapa *shortlink redirect* resmi (`/AboutPatnershipGoNgaji`, `/PartnershipGuruNgajiGoNgaji`, `/privacy-policy`, `/term`, dll.) serta rewrite non-API/asset ke `/index.html`.
-- **Multi-Repo Push (`origin`):**
-  - Remote `origin` dikonfigurasi dengan multi-push URL sehingga `git push origin main` akan menyinkronkan ke `RANZEIN/react-gongaji-landingpage` dan `Gongaji-Apps/REACT-WEB-GONGAJI-LANDINGPAGE` sekaligus.
-- **Target Deployment:**
-  - **Vercel:** Build otomatis dengan preset Vite (`dist/`) + Serverless Functions pada `api/`.
-  - **Google Cloud Run:** Menggunakan `Dockerfile`, `nginx.default.conf.template`, dan `cloudbuild.yaml`.
+| Route / Endpoint | Tujuan | Penanganan |
+| :--- | :--- | :--- |
+| `/` | Landing Page Utama | `LandingPage.tsx` |
+| `/artikel` & `/artikel/:uuid` | Direktori & Detail Artikel | `ArticlesDirectoryPage.tsx` & `ArticleReaderPage.tsx` (lazy-loaded) |
+| `/api/article` & `/api/article/:uuid` | Proxy Public Article Service | Vercel Serverless (`api/`) di produksi · Direct staging URL saat dev lokal |
+| `/AboutPatnershipGoNgaji`, `/privacy-policy`, `/term`, dll. | Shortlink Redirect Resmi | Dikelola via `vercel.json` |
+
+> [!IMPORTANT]
+> **Multi-Repo Push (`origin`):** Remote `origin` sudah dikonfigurasi dengan 2 push URL, sehingga cukup menjalankan **`git push origin main`** untuk mengirim update sekaligus ke:
+> - `RANZEIN/react-gongaji-landingpage`
+> - `Gongaji-Apps/REACT-WEB-GONGAJI-LANDINGPAGE`
+
+---
+
+<div align="center">
+
+<sub>Dibangun untuk ekosistem <b>Gongaji</b> · <a href="mailto:hello@gongaji.id">hello@gongaji.id</a> · <a href="https://wa.me/6285179938395">+62 851-7993-8395</a> · <code>@gongaji.official</code></sub>
+
+</div>

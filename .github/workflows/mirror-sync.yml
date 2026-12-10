@@ -100,3 +100,4 @@ jobs:
             git -c "http.https://github.com/.extraheader=$AUTH_HEADER" push "$TARGET_URL" "HEAD:refs/heads/$BRANCH"
             git -c "http.https://github.com/.extraheader=$AUTH_HEADER" push "$ORIGIN_URL" "HEAD:refs/heads/$BRANCH"
           fi
+

@@ -25,7 +25,7 @@ steps:
           --image="$$image" \
           --region="${_REGION}" \
           --platform=managed \
-          --allow-unauthenticated \
+          --no-invoker-iam-check \
           --set-env-vars="^##^ARTICLE_API_HOST=${_ARTICLE_API_HOST}##X_ROBOTS_TAG=all"
 
 substitutions:

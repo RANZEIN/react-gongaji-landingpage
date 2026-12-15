@@ -205,6 +205,7 @@ gcloud builds triggers create github --project=qursa-backend --region=asia-south
 - Trigger hanya dipasang di repo `Gongaji-Apps`. `origin` dan workflow mirror mengirim setiap push ke dua repo, jadi trigger di repo pribadi akan men-deploy dua kali.
 - Image disimpan di `gongaji-repo` (`asia-southeast2`) yang sudah ada. Cloud Run di `asia-southeast1` tetap bisa menarik image lintas region.
 - Service account Cloud Build butuh peran **Cloud Run Admin**, **Service Account User**, dan **Artifact Registry Writer**.
+- Akses publik memakai `--no-invoker-iam-check`, bukan `--allow-unauthenticated`. Project `qursa-backend` punya kebijakan organisasi *Domain Restricted Sharing* yang menolak izin `allUsers`, sehingga `--allow-unauthenticated` gagal dan service membalas 403.
 
 ### Domain mapping
 

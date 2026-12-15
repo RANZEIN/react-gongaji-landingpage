@@ -134,6 +134,7 @@ flowchart LR
 ├── cloudbuild.production.yaml          # CI/CD: promosi image staging ke production (tag v*)
 └── scripts/
     ├── content-hash.sh                 # Tag image = hash isi repo
+    ├── promote-production.sh           # Pindahkan traffic production / rollback (manual)
     └── cloudrun-domain-mapping.sh      # Domain mapping Cloud Run (dijalankan manual)
 ```
 
@@ -180,7 +181,14 @@ Polanya sama dengan service Gongaji lain: `main` → staging, tag `v*` → produ
    git push origin v1.0.0
    ```
    Bisa juga lewat **GitHub → Releases → Draft a new release**. `cloudbuild.production.yaml` **tidak build ulang**: pipeline ini men-deploy image yang sama persis dengan yang sudah diuji di staging. Kalau image untuk isi itu belum ada, pipeline gagal dengan pesan jelas.
-4. Rollback: push ulang tag versi lama tidak bisa, jadi jalankan ulang (*Rerun*) build tag lama di Cloud Build, atau pindahkan traffic ke revisi sebelumnya di Cloud Run.
+4. Revisi baru dibuat dengan **`--no-traffic`**, jadi pengunjung tetap dilayani revisi lama. Revisi baru diberi tag `candidate` dan bisa dicek lewat URL yang dicetak di akhir log build:
+   `https://candidate---gongaji-web-landing-page-m3gra3glsq-as.a.run.app`
+5. Setelah dicek, pindahkan traffic. Skrip ini menampilkan pembagian traffic saat ini dan meminta konfirmasi `ya`:
+   ```bash
+   bash scripts/promote-production.sh        # candidate -> 100%
+   bash scripts/promote-production.sh 10     # candidate -> 10% dulu (sisanya tetap di revisi lama)
+   ```
+6. Rollback: `bash scripts/promote-production.sh rollback <revisi-lama>` mengembalikan 100% traffic ke revisi sebelumnya dalam hitungan detik. Nama revisi terlihat di tabel yang dicetak skrip.
 
 > [!TIP]
 > Batasi siapa yang boleh membuat tag `v*` lewat **GitHub → Settings → Rules → Rulesets** (target: tags, pola `v*`).

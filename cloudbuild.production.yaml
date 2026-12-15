@@ -1,6 +1,7 @@
 # Production: dipicu oleh push tag `v*` (mis. v1.2.0) lewat trigger `gongaji-web-landing-page`.
 # TIDAK membangun image. Pipeline ini mencari image yang sudah dibangun dan
-# diuji di staging (tag = hash isi repo yang sama), lalu men-deploy-nya.
+# diuji di staging (tag = hash isi repo yang sama), lalu men-deploy-nya TANPA traffic
+# (tag `candidate`). Traffic dipindah manual dengan scripts/promote-production.sh.
 #
 # Catatan: `$$` = `$` untuk shell (Cloud Build memakai `$` untuk substitusi).
 
@@ -21,12 +22,24 @@ steps:
           exit 1
         fi
 
+        # --no-traffic: revisi baru TIDAK menerima traffic pengunjung.
+        # --tag=candidate: revisi baru bisa dicek lewat URL
+        #   https://candidate---<service>-<hash>.a.run.app
+        # Traffic dipindah manual: bash scripts/promote-production.sh [persen]
         gcloud run deploy "${_SERVICE_NAME}" \
           --image="$$image" \
           --region="${_REGION}" \
           --platform=managed \
           --no-invoker-iam-check \
+          --no-traffic \
+          --tag=candidate \
           --set-env-vars="^##^ARTICLE_API_HOST=${_ARTICLE_API_HOST}##X_ROBOTS_TAG=all"
+
+        echo
+        echo "Revisi baru siap dicek (belum menerima traffic):"
+        gcloud run services describe "${_SERVICE_NAME}" --region="${_REGION}" \
+          --format='value(status.traffic.url)' | tr ';' '\n' | grep '//candidate---' || true
+        echo "Pindahkan traffic: bash scripts/promote-production.sh [persen]"
 
 substitutions:
   _REGION: asia-southeast1

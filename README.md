@@ -129,8 +129,12 @@ flowchart LR
 │       └── styles/                     # shared.css, landing.css, articles.css
 ├── vercel.json                         # Shortlink redirects & SPA fallback rewrites
 ├── Dockerfile                          # Multi-stage Nginx container untuk produksi
-├── nginx.default.conf.template         # Reverse proxy Nginx untuk Cloud Run
-└── cloudbuild.yaml                     # Konfigurasi CI/CD Google Cloud Build
+├── nginx.default.conf.template         # Reverse proxy Nginx untuk Cloud Run (diisi env var saat start)
+├── cloudbuild.staging.yaml             # CI/CD: build image + deploy staging (branch main)
+├── cloudbuild.production.yaml          # CI/CD: promosi image staging ke production (tag v*)
+└── scripts/
+    ├── content-hash.sh                 # Tag image = hash isi repo
+    └── cloudrun-domain-mapping.sh      # Domain mapping Cloud Run (dijalankan manual)
 ```
 
 </details>
@@ -143,13 +147,82 @@ flowchart LR
 | :--- | :--- | :--- |
 | `/` | Landing Page Utama | `LandingPage.tsx` |
 | `/artikel` & `/artikel/:uuid` | Direktori & Detail Artikel | `ArticlesDirectoryPage.tsx` & `ArticleReaderPage.tsx` (lazy-loaded) |
-| `/api/article` & `/api/article/:uuid` | Proxy Public Article Service | Vercel Serverless (`api/`) di produksi · Direct staging URL saat dev lokal |
+| `/api/article` & `/api/article/:uuid` | Proxy Public Article Service | Nginx di Cloud Run (host per lingkungan via `ARTICLE_API_HOST`) · Vercel Serverless (`api/`) bila di-host di Vercel · Direct staging URL saat dev lokal |
 | `/AboutPatnershipGoNgaji`, `/privacy-policy`, `/term`, dll. | Shortlink Redirect Resmi | Dikelola via `vercel.json` |
 
 > [!IMPORTANT]
 > **Multi-Repo Push (`origin`):** Remote `origin` sudah dikonfigurasi dengan 2 push URL, sehingga cukup menjalankan **`git push origin main`** untuk mengirim update sekaligus ke:
 > - `RANZEIN/react-gongaji-landingpage`
 > - `Gongaji-Apps/REACT-WEB-GONGAJI-LANDINGPAGE`
+
+---
+
+## 🚀 Deploy Cloud Run (Staging & Production)
+
+Project `qursa-backend` · Cloud Run `asia-southeast1` · trigger & image `asia-southeast2`
+Image: `asia-southeast2-docker.pkg.dev/qursa-backend/gongaji-repo/gongaji-landing-page:<hash-isi>`
+
+| Lingkungan | Pemicu | Trigger Cloud Build | Service Cloud Run | Domain | `ARTICLE_API_HOST` | `X_ROBOTS_TAG` |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Staging | push ke `main` | `gongaji-web-landing-page-staging` | `gongaji-web-landing-page-staging` | `staging.gongaji.id` | `gongaji-service-article-staging-m3gra3glsq-et.a.run.app` | `noindex, nofollow` |
+| Production | push tag `v*` | `gongaji-web-landing-page` | `gongaji-web-landing-page` | `gongaji.id`, `www.gongaji.id` | `gongaji-service-article-m3gra3glsq-et.a.run.app` | `all` |
+
+### Alur rilis
+
+Polanya sama dengan service Gongaji lain: `main` → staging, tag `v*` → production.
+
+1. Merge atau push ke `main` → `cloudbuild.staging.yaml` membangun image (tag = hash isi repo) dan men-deploy-nya ke staging.
+2. Cek `staging.gongaji.id`.
+3. Rilis ke production dengan memberi tag pada commit `main` yang sudah dicek:
+   ```bash
+   git switch main && git pull
+   git tag v1.0.0
+   git push origin v1.0.0
+   ```
+   Bisa juga lewat **GitHub → Releases → Draft a new release**. `cloudbuild.production.yaml` **tidak build ulang**: pipeline ini men-deploy image yang sama persis dengan yang sudah diuji di staging. Kalau image untuk isi itu belum ada, pipeline gagal dengan pesan jelas.
+4. Rollback: push ulang tag versi lama tidak bisa, jadi jalankan ulang (*Rerun*) build tag lama di Cloud Build, atau pindahkan traffic ke revisi sebelumnya di Cloud Run.
+
+> [!TIP]
+> Batasi siapa yang boleh membuat tag `v*` lewat **GitHub → Settings → Rules → Rulesets** (target: tags, pola `v*`).
+
+### Setup sekali jalan
+
+```bash
+# Dua trigger Cloud Build, terhubung ke repo Gongaji-Apps (sama seperti service lain)
+gcloud builds triggers create github --project=qursa-backend --region=asia-southeast2 \
+  --name=gongaji-web-landing-page-staging \
+  --description="Landing page: push main ke service gongaji-web-landing-page-staging" \
+  --repo-owner=Gongaji-Apps --repo-name=REACT-WEB-GONGAJI-LANDINGPAGE \
+  --branch-pattern='^main$' --build-config=cloudbuild.staging.yaml
+
+gcloud builds triggers create github --project=qursa-backend --region=asia-southeast2 \
+  --name=gongaji-web-landing-page \
+  --description="Landing page: tag v* ke service gongaji-web-landing-page" \
+  --repo-owner=Gongaji-Apps --repo-name=REACT-WEB-GONGAJI-LANDINGPAGE \
+  --tag-pattern='^v.*$' --build-config=cloudbuild.production.yaml
+```
+
+- Trigger hanya dipasang di repo `Gongaji-Apps`. `origin` dan workflow mirror mengirim setiap push ke dua repo, jadi trigger di repo pribadi akan men-deploy dua kali.
+- Image disimpan di `gongaji-repo` (`asia-southeast2`) yang sudah ada. Cloud Run di `asia-southeast1` tetap bisa menarik image lintas region.
+- Service account Cloud Build butuh peran **Cloud Run Admin**, **Service Account User**, dan **Artifact Registry Writer**.
+
+### Domain mapping
+
+Domain mapping dijalankan manual lewat `scripts/cloudrun-domain-mapping.sh`, bukan oleh pipeline. Skrip ini memakai `gcloud beta`. Kalau komponen `beta` belum terpasang di laptop, jalankan dari **Cloud Shell**.
+
+```bash
+# Staging: buat mapping staging.gongaji.id, lalu pasang record DNS yang dicetak
+bash scripts/cloudrun-domain-mapping.sh staging
+
+# Production: pindahkan gongaji.id + www.gongaji.id ke service baru.
+# Jalankan setelah staging dicek. Ada konfirmasi per domain.
+bash scripts/cloudrun-domain-mapping.sh production
+```
+
+DNS `gongaji.id` dikelola di **Dewaweb** (`ns1-3.dewaweb.com`). Untuk staging, tambahkan record `CNAME` dengan host `staging` dan nilai `ghs.googlehosted.com.`.
+
+> [!CAUTION]
+> `gongaji.id` saat ini di-mapping ke service lama `gongaji-landing-page-web`. Mode `production` menghapus mapping lama lalu membuatnya ulang. Record DNS tidak berubah, tetapi situs bisa **error HTTPS ±15 menit sampai beberapa jam** selama sertifikat baru diterbitkan. Jalankan di jam sepi.
 
 ---
 

@@ -10,6 +10,11 @@ server {
     gzip on;
     gzip_types text/plain text/css application/javascript application/json image/svg+xml;
 
+    # "noindex, nofollow" di staging, "all" di production (diisi env var Cloud Run).
+    # Catatan: location yang punya add_header sendiri tidak mewarisi header ini,
+    # jadi baris yang sama harus diulang di sana (lihat /assets/).
+    add_header X-Robots-Tag "${X_ROBOTS_TAG}" always;
+
     # Route redirect parity dengan Laravel routes/web.php
     location = /AboutPatnershipGoNgaji {
         return 302 "https://www.canva.com/design/DAGHzNJgMZo/bDx9jYOY4OyZri2NbgjMmA/edit?utm_content=DAGHzNJgMZo&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton";
@@ -44,17 +49,17 @@ server {
 
     # Reverse proxy Artikel Gongaji (pengganti api/article.ts Vercel)
     location = /api/article {
-        proxy_pass https://gongaji-service-article-staging-m3gra3glsq-et.a.run.app/v1/public/article;
+        proxy_pass https://${ARTICLE_API_HOST}/v1/public/article;
         proxy_ssl_server_name on;
-        proxy_set_header Host gongaji-service-article-staging-m3gra3glsq-et.a.run.app;
+        proxy_set_header Host ${ARTICLE_API_HOST};
         proxy_set_header Accept application/json;
         proxy_hide_header Access-Control-Allow-Origin;
     }
 
     location /api/article/ {
-        proxy_pass https://gongaji-service-article-staging-m3gra3glsq-et.a.run.app/v1/public/article/;
+        proxy_pass https://${ARTICLE_API_HOST}/v1/public/article/;
         proxy_ssl_server_name on;
-        proxy_set_header Host gongaji-service-article-staging-m3gra3glsq-et.a.run.app;
+        proxy_set_header Host ${ARTICLE_API_HOST};
         proxy_set_header Accept application/json;
         proxy_hide_header Access-Control-Allow-Origin;
     }
@@ -68,6 +73,7 @@ server {
         try_files $uri =404;
         expires 7d;
         add_header Cache-Control "public, max-age=604800";
+        add_header X-Robots-Tag "${X_ROBOTS_TAG}" always;
     }
 
     location / {

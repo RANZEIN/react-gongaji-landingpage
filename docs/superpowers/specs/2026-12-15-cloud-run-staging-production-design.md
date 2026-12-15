@@ -19,13 +19,13 @@ staging terindeks Google, atau image yang naik ke prod berbeda dari yang diuji.
 
 | Hal | Keputusan |
 |---|---|
-| Pemicu | Push ke `main` → deploy staging. Merge `main` → `production` → deploy prod. |
+| Pemicu | Push ke `main` → deploy staging. Push tag `v*` → deploy prod (pola tim Gongaji; menggantikan branch `production`). |
 | Rilis prod | Tidak build ulang: memakai image yang sudah dibuat untuk staging. |
-| Branch `production` | Dilindungi; hanya diisi lewat PR dari `main` (hotfix juga lewat `main`). |
+| Trigger | `gongaji-web-landing-page-staging` dan `gongaji-web-landing-page`, region `asia-southeast2`, repo `Gongaji-Apps/REACT-WEB-GONGAJI-LANDINGPAGE`. |
 | API artikel | Staging → `gongaji-service-article-staging-m3gra3glsq-et.a.run.app`; prod → `gongaji-service-article-m3gra3glsq-et.a.run.app` (keduanya dicek: 200). |
 | Akses staging | Publik, dengan header `X-Robots-Tag: noindex, nofollow`. |
 | Pipeline | Opsi A: dua file Cloud Build + dua trigger. |
-| Project & region | `qursa-backend`, `asia-southeast1`. |
+| Project & region | `qursa-backend`; Cloud Run `asia-southeast1`; image di `gongaji-repo` `asia-southeast2` (sudah ada). |
 | Nama service | Staging: `gongaji-web-landing-page-staging`. Prod: `gongaji-web-landing-page`. |
 | Domain staging | `staging.gongaji.id` (baru; CNAME ke `ghs.googlehosted.com`). |
 | Domain prod | `gongaji.id` + `www.gongaji.id`. Saat ini sudah di-mapping ke service Cloud Run lain. Peralihan disiapkan, tetapi **dijalankan pemilik** setelah staging dicek. |

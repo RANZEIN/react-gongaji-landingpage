@@ -129,8 +129,12 @@ flowchart LR
 │       └── styles/                     # shared.css, landing.css, articles.css
 ├── vercel.json                         # Shortlink redirects & SPA fallback rewrites
 ├── Dockerfile                          # Multi-stage Nginx container untuk produksi
-├── nginx.default.conf.template         # Reverse proxy Nginx untuk Cloud Run
-└── cloudbuild.yaml                     # Konfigurasi CI/CD Google Cloud Build
+├── nginx.default.conf.template         # Reverse proxy Nginx untuk Cloud Run (diisi env var saat start)
+├── cloudbuild.staging.yaml             # CI/CD: build image + deploy staging (branch main)
+├── cloudbuild.production.yaml          # CI/CD: promosi image staging ke production (branch production)
+└── scripts/
+    ├── content-hash.sh                 # Tag image = hash isi repo
+    └── cloudrun-domain-mapping.sh      # Domain mapping Cloud Run (dijalankan manual)
 ```
 
 </details>
@@ -143,13 +147,71 @@ flowchart LR
 | :--- | :--- | :--- |
 | `/` | Landing Page Utama | `LandingPage.tsx` |
 | `/artikel` & `/artikel/:uuid` | Direktori & Detail Artikel | `ArticlesDirectoryPage.tsx` & `ArticleReaderPage.tsx` (lazy-loaded) |
-| `/api/article` & `/api/article/:uuid` | Proxy Public Article Service | Vercel Serverless (`api/`) di produksi · Direct staging URL saat dev lokal |
+| `/api/article` & `/api/article/:uuid` | Proxy Public Article Service | Nginx di Cloud Run (host per lingkungan via `ARTICLE_API_HOST`) · Vercel Serverless (`api/`) bila di-host di Vercel · Direct staging URL saat dev lokal |
 | `/AboutPatnershipGoNgaji`, `/privacy-policy`, `/term`, dll. | Shortlink Redirect Resmi | Dikelola via `vercel.json` |
 
 > [!IMPORTANT]
 > **Multi-Repo Push (`origin`):** Remote `origin` sudah dikonfigurasi dengan 2 push URL, sehingga cukup menjalankan **`git push origin main`** untuk mengirim update sekaligus ke:
 > - `RANZEIN/react-gongaji-landingpage`
 > - `Gongaji-Apps/REACT-WEB-GONGAJI-LANDINGPAGE`
+
+---
+
+## 🚀 Deploy Cloud Run (Staging & Production)
+
+Project `qursa-backend` · region `asia-southeast1` · image `asia-southeast1-docker.pkg.dev/qursa-backend/gongaji-repo/gongaji-landing-page:<hash-isi>`
+
+| Lingkungan | Branch | Service Cloud Run | Domain | `ARTICLE_API_HOST` | `X_ROBOTS_TAG` |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Staging | `main` | `gongaji-web-landing-page-staging` | `staging.gongaji.id` | `gongaji-service-article-staging-m3gra3glsq-et.a.run.app` | `noindex, nofollow` |
+| Production | `production` | `gongaji-web-landing-page` | `gongaji.id`, `www.gongaji.id` | `gongaji-service-article-m3gra3glsq-et.a.run.app` | `all` |
+
+### Alur rilis
+
+1. Merge atau push ke `main` → `cloudbuild.staging.yaml` membangun image (tag = hash isi repo) dan men-deploy-nya ke staging.
+2. Cek `staging.gongaji.id`.
+3. Buka PR `main` → `production` lalu merge → `cloudbuild.production.yaml` **tidak build ulang**. Pipeline ini men-deploy image yang sama persis dengan yang sudah diuji di staging. Kalau image untuk isi itu belum ada, pipeline gagal dengan pesan jelas.
+
+> [!WARNING]
+> Jangan commit langsung ke `production`. Hotfix juga lewat `main` dulu, supaya isi `production` selalu sama dengan sesuatu yang sudah lewat staging.
+
+### Setup sekali jalan
+
+```bash
+# 1. Repository image di region yang sama dengan Cloud Run
+gcloud artifacts repositories create gongaji-repo \
+  --project=qursa-backend --repository-format=docker --location=asia-southeast1
+
+# 2. Dua trigger Cloud Build (ganti OWNER/REPO dengan repo yang terhubung ke Cloud Build)
+gcloud builds triggers create github --project=qursa-backend \
+  --name=landing-page-staging --repo-owner=OWNER --repo-name=REPO \
+  --branch-pattern='^main$' --build-config=cloudbuild.staging.yaml
+
+gcloud builds triggers create github --project=qursa-backend \
+  --name=landing-page-production --repo-owner=OWNER --repo-name=REPO \
+  --branch-pattern='^production$' --build-config=cloudbuild.production.yaml
+```
+
+- Hubungkan **hanya satu** repo GitHub ke Cloud Build. `origin` dan workflow mirror mengirim setiap push ke dua repo, jadi trigger di keduanya akan men-deploy dua kali.
+- Service account Cloud Build butuh peran **Cloud Run Admin**, **Service Account User**, dan **Artifact Registry Writer**.
+- Lindungi branch `production` di GitHub dengan aturan "Require a pull request before merging".
+
+### Domain mapping
+
+Domain mapping dijalankan manual lewat `scripts/cloudrun-domain-mapping.sh`, bukan oleh pipeline:
+
+```bash
+# Staging: buat mapping staging.gongaji.id, lalu pasang record DNS yang dicetak
+# (biasanya CNAME staging -> ghs.googlehosted.com.)
+bash scripts/cloudrun-domain-mapping.sh staging
+
+# Production: pindahkan gongaji.id + www.gongaji.id ke service baru.
+# Jalankan setelah staging dicek. Ada konfirmasi per domain.
+bash scripts/cloudrun-domain-mapping.sh production
+```
+
+> [!CAUTION]
+> `gongaji.id` saat ini sudah di-mapping ke service Cloud Run lain. Mode `production` menghapus mapping lama lalu membuatnya ulang. Record DNS tidak berubah, tetapi situs bisa **error HTTPS ±15 menit sampai beberapa jam** selama sertifikat baru diterbitkan. Jalankan di jam sepi.
 
 ---
 

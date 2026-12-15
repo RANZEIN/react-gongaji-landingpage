@@ -1,0 +1,2 @@
+# Skrip shell harus LF agar bisa jalan di Cloud Build / Linux, walau di-checkout di Windows.
+*.sh text eol=lf

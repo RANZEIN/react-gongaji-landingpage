@@ -38,7 +38,8 @@ map_staging() {
   fi
   print_dns_records "$STAGING_DOMAIN"
   echo
-  echo "Pasang record di atas di DNS gongaji.id (biasanya CNAME staging -> ghs.googlehosted.com.)."
+  echo "Pasang record A dan AAAA di atas di DNS gongaji.id (Dewaweb), host: staging."
+  echo "Jangan pakai CNAME: tidak boleh berbagi nama dengan TXT verifikasi Search Console."
 }
 
 map_production() {

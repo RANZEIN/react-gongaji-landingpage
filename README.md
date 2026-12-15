@@ -219,6 +219,12 @@ gcloud builds triggers create github --project=qursa-backend --region=asia-south
 
 Domain mapping dijalankan manual lewat `scripts/cloudrun-domain-mapping.sh`, bukan oleh pipeline. Skrip ini memakai `gcloud beta`. Kalau komponen `beta` belum terpasang di laptop, jalankan dari **Cloud Shell**.
 
+**1. Verifikasi kepemilikan domain (sekali per domain).** Akun yang menjalankan skrip harus tercatat sebagai pemilik domain di [Google Search Console](https://search.google.com/search-console). Cek dengan `gcloud domains list-user-verified`.
+- Untuk subdomain baru (mis. `staging.gongaji.id`): tambahkan properti di Search Console, lalu pasang record **TXT** `google-site-verification=…` dengan host `staging` di Dewaweb. Setelah terverifikasi, **jangan hapus record TXT ini**: Google mengecek ulang secara berkala, dan kepemilikan dicabut kalau TXT-nya hilang.
+- Untuk `gongaji.id` dan `www.gongaji.id`: akun yang menjalankan skrip harus sudah menjadi pemilik. Kalau belum, pemilik saat ini harus menambahkan akun itu sebagai **owner** di Search Console. Tanpa itu, mode `production` gagal.
+
+**2. Jalankan skrip.**
+
 ```bash
 # Staging: buat mapping staging.gongaji.id, lalu pasang record DNS yang dicetak
 bash scripts/cloudrun-domain-mapping.sh staging
@@ -228,7 +234,14 @@ bash scripts/cloudrun-domain-mapping.sh staging
 bash scripts/cloudrun-domain-mapping.sh production
 ```
 
-DNS `gongaji.id` dikelola di **Dewaweb** (`ns1-3.dewaweb.com`). Untuk staging, tambahkan record `CNAME` dengan host `staging` dan nilai `ghs.googlehosted.com.`.
+**3. Pasang record DNS di Dewaweb** (`ns1-3.dewaweb.com`). Pakai **A dan AAAA**, bukan `CNAME`, karena `CNAME` tidak boleh berbagi nama dengan TXT verifikasi. Ini sama dengan pola `qursus-cms-staging`. Kolom host diisi nama subdomainnya saja (mis. `staging`):
+
+| Type | Nilai |
+| :--- | :--- |
+| A | `216.239.32.21`, `216.239.34.21`, `216.239.36.21`, `216.239.38.21` |
+| AAAA | `2001:4860:4802:32::15`, `2001:4860:4802:34::15`, `2001:4860:4802:36::15`, `2001:4860:4802:38::15` |
+
+Setelah DNS menyebar, sertifikat HTTPS diterbitkan otomatis (±15 menit sampai beberapa jam). Kalau record di panel Dewaweb tidak kunjung muncul (`nslookup staging.gongaji.id ns1.dewaweb.com`), cek apakah serial SOA zona sudah naik. Kalau belum, hubungi support Dewaweb.
 
 > [!CAUTION]
 > `gongaji.id` saat ini di-mapping ke service lama `gongaji-landing-page-web`. Mode `production` menghapus mapping lama lalu membuatnya ulang. Record DNS tidak berubah, tetapi situs bisa **error HTTPS ±15 menit sampai beberapa jam** selama sertifikat baru diterbitkan. Jalankan di jam sepi.

@@ -48,22 +48,22 @@ export function PhilosophySection({
               </span>
             ))}
             <span className="gj-sw gj-mintw">tilawah</span>{" "}
-            <span className="gj-sw">dan hafalan,</span>{" "}
+            <span className="gj-sw">dan dzikir,</span>{" "}
             <span className="gj-chip gj-sw">
               <img src={asset("icons/tafsir.webp")} alt="" width={44} height={44} loading="lazy" decoding="async" />
             </span>{" "}
             <span className="gj-sw">Gongaji App</span>
             <br />
-            {"menyatukan Al-Qur’an, murottal, dan".split(" ").map((w, i) => (
+            {"hadir menemani setiap".split(" ").map((w, i) => (
               <span key={"c" + i}>
                 <span className="gj-sw">{w}</span>{" "}
               </span>
             ))}
             <span className="gj-chip gj-sw">
-              <img src={asset("mentors/qursus-session.webp")} alt="" width={44} height={44} loading="lazy" decoding="async" />
+              <img src={asset("icons/doa.webp")} alt="" width={44} height={44} loading="lazy" decoding="async" />
             </span>{" "}
-            <span className="gj-sw">Gongaji menemani</span>{" "}
-            <span className="gj-sw">ritme ibadahmu.</span>
+            <span className="gj-sw">langkah</span>{" "}
+            <span className="gj-sw">ibadahmu.</span>
           </p>
           <div className="gj-iconrow" aria-hidden="true">
             <Svg d={ICON.book} size={14} />

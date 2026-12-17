@@ -122,11 +122,6 @@ export function Footer({
                 Klaim Voucher
               </a>
             </li>
-            <li>
-              <a href="/claim-voucher-premium" onClick={(e) => handleNav(e, "/claim-voucher-premium")}>
-                Panduan Premium App
-              </a>
-            </li>
           </ul>
           <ul className="gj-foot-col-legal">
             <li>

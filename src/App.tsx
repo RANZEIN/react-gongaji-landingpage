@@ -12,9 +12,6 @@ const ArticleReaderPage = lazy(() =>
 const ClaimVoucherPage = lazy(() =>
   import("@/presentation/pages/ClaimVoucherPage").then((m) => ({ default: m.ClaimVoucherPage })),
 )
-const ClaimVoucherPremiumPage = lazy(() =>
-  import("@/presentation/pages/ClaimVoucherPremiumPage").then((m) => ({ default: m.ClaimVoucherPremiumPage })),
-)
 
 export default function App() {
   const { route, navigate } = useRouter()
@@ -55,14 +52,6 @@ export default function App() {
           onToggleDark={toggleDark}
           onNavigate={navigate}
         />
-      </Suspense>
-    )
-  }
-
-  if (route.kind === "claim-voucher-premium") {
-    return (
-      <Suspense fallback={null}>
-        <ClaimVoucherPremiumPage dark={dark} onToggleDark={toggleDark} onNavigate={navigate} />
       </Suspense>
     )
   }

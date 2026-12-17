@@ -152,8 +152,8 @@ export const DECK2_CARDS = [
   {
     kind: "features" as const,
     badge: "IBADAH HARIAN",
-    title: "25+ Fitur Lengkap",
-    sub: "Shalat, Kiblat, Doa & Dzikir",
+    title: "Panduan Ibadah Harian",
+    sub: "Shalat, Kiblat, Doa & Manasik",
     icons: [
       "icons/jadwal-sholat.webp",
       "icons/arah-kiblat.webp",
@@ -181,8 +181,8 @@ export const DECK2_CARDS = [
   {
     kind: "photo" as const,
     badge: "MUSHAF DIGITAL",
-    title: "Mushaf Nyaman Dibaca",
-    sub: "Tajwid warna & terjemahan",
+    title: "Beragam pilihan Mushaf",
+    sub: "Pilihan mushaf Tilawah, Per ayat dan perkata",
     photo: "app/app-quran.webp",
   },
   {

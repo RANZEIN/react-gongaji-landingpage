@@ -8,8 +8,6 @@ export type AppRoute =
   | { kind: "claim-voucher" }
   | { kind: "claim-voucher-vr" }
   | { kind: "claim-voucher-premium" }
-  | { kind: "coming-soon" }
-  | { kind: "tebar-mushaf" }
 
 export function parseLocationRoute(): AppRoute {
   const { pathname, search, hash } = window.location
@@ -18,8 +16,6 @@ export function parseLocationRoute(): AppRoute {
   if (cleanPath === "/claim-voucher") return { kind: "claim-voucher" }
   if (cleanPath === "/claim-voucher-vr") return { kind: "claim-voucher-vr" }
   if (cleanPath === "/claim-voucher-premium") return { kind: "claim-voucher-premium" }
-  if (cleanPath === "/coming-soon") return { kind: "coming-soon" }
-  if (cleanPath === "/tebar-mushaf") return { kind: "tebar-mushaf" }
   if (cleanPath === "/gongaji-apps" || cleanPath === "/dashboard") return { kind: "home" }
 
   if (cleanPath.startsWith("/artikel")) {

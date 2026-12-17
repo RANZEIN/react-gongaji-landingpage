@@ -97,11 +97,6 @@ export function Footer({
               </a>
             </li>
             <li>
-              <a href="/tebar-mushaf" onClick={(e) => handleNav(e, "/tebar-mushaf")}>
-                Tebar Mushaf <span className="gj-new">Wakaf</span>
-              </a>
-            </li>
-            <li>
               <a href={GONGAJI_LINKS.playStore} target="_blank" rel="noopener noreferrer">
                 Google Play
               </a>
@@ -137,11 +132,6 @@ export function Footer({
             <li>
               <a href="/claim-voucher-premium" onClick={(e) => handleNav(e, "/claim-voucher-premium")}>
                 Panduan Premium App
-              </a>
-            </li>
-            <li>
-              <a href="/coming-soon" onClick={(e) => handleNav(e, "/coming-soon")}>
-                Segera Hadir
               </a>
             </li>
             <li>

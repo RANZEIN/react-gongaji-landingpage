@@ -9,13 +9,6 @@ import { ICON, Svg } from "@/presentation/components/ui/Icon"
 
 const PROGRAM_MENU_ITEMS = [
   {
-    label: "Tebar Mushaf",
-    desc: "Wakaf Al-Qur'an bersama Wakaf Salman",
-    href: "/tebar-mushaf",
-    badge: "Wakaf",
-    icon: ICON.heart,
-  },
-  {
     label: "Klaim Voucher",
     desc: "Aktivasi voucher QuLib Premium & VR",
     href: "/claim-voucher",
@@ -27,12 +20,6 @@ const PROGRAM_MENU_ITEMS = [
     desc: "Cara tingkatkan ke Premium di aplikasi",
     href: "/claim-voucher-premium",
     icon: ICON.spark,
-  },
-  {
-    label: "Segera Hadir",
-    desc: "Info fitur baru & notifikasi rilis",
-    href: "/coming-soon",
-    icon: ICON.globe,
   },
 ] as const
 
@@ -113,7 +100,6 @@ export function Navbar({
           <span className="gj-nav-menu-body">
             <span className="gj-nav-menu-row">
               <strong>{entry.label}</strong>
-              {"badge" in entry && entry.badge ? <span className="gj-new">{entry.badge}</span> : null}
             </span>
             <small>{entry.desc}</small>
           </span>
@@ -179,7 +165,7 @@ export function Navbar({
               <div className="gj-nav-menu" role="menu" aria-label="Program dan Voucher Gongaji">
                 <div className="gj-nav-menu-head">
                   <span>Program &amp; Layanan</span>
-                  <small>4 layanan</small>
+                  <small>2 layanan</small>
                 </div>
                 <div className="gj-nav-menu-list">{renderProgramItems()}</div>
               </div>
@@ -203,7 +189,7 @@ export function Navbar({
               <div className="gj-nav-menu is-mobile" role="menu" aria-label="Program dan Layanan Gongaji">
                 <div className="gj-nav-menu-head">
                   <span>Program &amp; Layanan</span>
-                  <small>4 layanan</small>
+                  <small>2 layanan</small>
                 </div>
                 <div className="gj-nav-menu-list">{renderProgramItems()}</div>
               </div>

@@ -119,7 +119,7 @@ export function LandingPage({
 
       <QursusPricingSection onNavigate={onNavigate} />
 
-      <DonasiQuSection asset={asset} campaigns={campaigns} onNavigate={onNavigate} />
+      <DonasiQuSection asset={asset} campaigns={campaigns} />
 
       <FeaturedArticlesSection asset={asset} articles={articles} onNavigate={onNavigate} />
 

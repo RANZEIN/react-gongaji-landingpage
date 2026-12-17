@@ -37,15 +37,6 @@ export const VOUCHER_TYPE_IDS = {
   OTHER: "050ea0c5-83df-4bfb-ac66-18eccb1bff52",
 } as const
 
-export const TEBAR_MUSHAF_CONFIG = {
-  campaignUrl: "https://www.wakafsalman.or.id/project/quran-untuk-santri-pelosok-jabar",
-  whatsappDonateHref:
-    "https://wa.me/6282117991949?text=Saya+ingin+berdonasi+untuk+program+Quran+untuk+Santri+Pelosok+Jabar",
-  collectedAmountText: "Rp 1.650.000",
-  targetAmountText: "Rp 300.000.000",
-  progressPct: 0.55,
-} as const
-
 export const EXTERNAL_REDIRECT_MAP: Record<string, string> = {
   "/aboutpatnershipgongaji":
     "https://www.canva.com/design/DAGHzNJgMZo/bDx9jYOY4OyZri2NbgjMmA/edit?utm_content=DAGHzNJgMZo&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton",

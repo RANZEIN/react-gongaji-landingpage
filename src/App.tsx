@@ -15,12 +15,6 @@ const ClaimVoucherPage = lazy(() =>
 const ClaimVoucherPremiumPage = lazy(() =>
   import("@/presentation/pages/ClaimVoucherPremiumPage").then((m) => ({ default: m.ClaimVoucherPremiumPage })),
 )
-const ComingSoonPage = lazy(() =>
-  import("@/presentation/pages/ComingSoonPage").then((m) => ({ default: m.ComingSoonPage })),
-)
-const TebarMushafPage = lazy(() =>
-  import("@/presentation/pages/TebarMushafPage").then((m) => ({ default: m.TebarMushafPage })),
-)
 
 export default function App() {
   const { route, navigate } = useRouter()
@@ -69,22 +63,6 @@ export default function App() {
     return (
       <Suspense fallback={null}>
         <ClaimVoucherPremiumPage dark={dark} onToggleDark={toggleDark} onNavigate={navigate} />
-      </Suspense>
-    )
-  }
-
-  if (route.kind === "coming-soon") {
-    return (
-      <Suspense fallback={null}>
-        <ComingSoonPage dark={dark} onToggleDark={toggleDark} onNavigate={navigate} />
-      </Suspense>
-    )
-  }
-
-  if (route.kind === "tebar-mushaf") {
-    return (
-      <Suspense fallback={null}>
-        <TebarMushafPage dark={dark} onToggleDark={toggleDark} onNavigate={navigate} />
       </Suspense>
     )
   }

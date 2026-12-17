@@ -13,10 +13,6 @@ const FAQ_ITEMS = [
     a: "Jadwal tidak berubah otomatis di sistem, tetapi kamu bisa menghubungi guru ngaji untuk mengatur ulang maksimal satu kali.",
   },
   {
-    q: "Kapan laporan donasi Tebar Mushaf diperbarui?",
-    a: "Laporan dan dokumentasi penyaluran diperbarui setiap akhir bulan dan bisa dipantau langsung di dalam aplikasi.",
-  },
-  {
     q: "Bagaimana cara mengakses VR Haji & Umrah?",
     a: "Pemilik Mushaf Syaamil Haji & Umrah bisa mengaktifkan akses gratis 3 bulan lewat halaman Klaim Voucher VR, atau berlangganan Premium di aplikasi.",
   },

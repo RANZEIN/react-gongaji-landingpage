@@ -190,22 +190,6 @@ export function ClaimVoucherPage({ mode, dark, onToggleDark, onNavigate }: Claim
             <a className="gj-back-link" href="/" onClick={(e) => handleNav(e, "/")}>
               <Svg d={ICON.left} size={13} stroke={2} /> Kembali ke Beranda
             </a>
-            <div className="gj-subroute-tabs" role="navigation" aria-label="Pilihan klaim voucher">
-              <a
-                href="/claim-voucher"
-                className={"gj-cat-pill" + (mode === "standard" ? " is-on" : "")}
-                onClick={(e) => handleNav(e, "/claim-voucher")}
-              >
-                QuLib Premium
-              </a>
-              <a
-                href="/claim-voucher-vr"
-                className={"gj-cat-pill" + (mode === "vr" ? " is-on" : "")}
-                onClick={(e) => handleNav(e, "/claim-voucher-vr")}
-              >
-                VR Haji &amp; Umrah
-              </a>
-            </div>
           </div>
 
           <section className="gj-claim-grid" aria-label="Klaim Voucher Gongaji">

@@ -2027,15 +2027,14 @@
 
 .gj-dqs-head {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 24px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
   margin-bottom: 32px;
-  flex-wrap: wrap;
 }
 
 .gj-dqs-sub {
-  max-width: 380px;
+  max-width: 520px;
 }
 
 .gj-dqs-grid {
@@ -2298,15 +2297,14 @@
 
 .gj-art-head {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 24px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
   margin-bottom: 32px;
-  flex-wrap: wrap;
 }
 
 .gj-art-sub {
-  max-width: 360px;
+  max-width: 520px;
 }
 
 .gj-art-actions {

@@ -24,7 +24,7 @@ export const GONGAJI_LOGO = {
 } as const
 
 export const NAV_ITEMS: readonly NavItem[] = [
-  { label: "Fitur App", href: "#fitur", live: true },
+  { label: "Ekosistem App", href: "#fitur", live: true },
   { label: "Artikel", href: "#artikel" },
 ]
 

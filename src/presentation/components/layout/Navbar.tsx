@@ -1,11 +1,19 @@
 "use client"
 
-import { useEffect, useState, type MouseEvent, type RefObject } from "react"
+import { useEffect, useRef, useState, type MouseEvent, type RefObject } from "react"
 import { isPlainLeftClick } from "@/application/hooks/useRouter"
 import { NAV_ITEMS } from "@/infrastructure/content/landingContent"
 import { BrandLogo } from "@/presentation/components/ui/BrandLogo"
 import { DownloadDropdown } from "@/presentation/components/ui/DownloadDropdown"
 import { ICON, Svg } from "@/presentation/components/ui/Icon"
+
+const PROGRAM_MENU_ITEMS = [
+  { label: "Tebar Mushaf", desc: "Wakaf Al-Qur'an bersama Wakaf Salman", href: "/tebar-mushaf", badge: "Wakaf" },
+  { label: "Klaim Voucher QuLib", desc: "Aktivasi QuLib Premium 1 tahun", href: "/claim-voucher" },
+  { label: "Klaim Voucher VR", desc: "Aktivasi Virtual Reality 3 bulan", href: "/claim-voucher-vr" },
+  { label: "Upgrade Premium", desc: "Panduan aktivasi Premium di aplikasi", href: "/claim-voucher-premium" },
+  { label: "Segera Hadir", desc: "Info fitur baru & notifikasi rilis", href: "/coming-soon" },
+] as const
 
 export interface NavbarProps {
   variant?: "landing" | "subpage"
@@ -23,6 +31,8 @@ export function Navbar({
   onNavigate,
 }: NavbarProps) {
   const [subpageSolid, setSubpageSolid] = useState(false)
+  const [openMenu, setOpenMenu] = useState<"program" | "mobile" | null>(null)
+  const headerInnerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (variant !== "subpage") return
@@ -32,7 +42,26 @@ export function Navbar({
     return () => window.removeEventListener("scroll", onScroll)
   }, [variant])
 
+  useEffect(() => {
+    if (!openMenu) return
+    const onPointerDown = (e: globalThis.MouseEvent) => {
+      if (headerInnerRef.current && !headerInnerRef.current.contains(e.target as Node)) {
+        setOpenMenu(null)
+      }
+    }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpenMenu(null)
+    }
+    document.addEventListener("mousedown", onPointerDown)
+    document.addEventListener("keydown", onKeyDown)
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown)
+      document.removeEventListener("keydown", onKeyDown)
+    }
+  }, [openMenu])
+
   const handleNav = (e: MouseEvent<HTMLAnchorElement>, target: string) => {
+    setOpenMenu(null)
     if (!onNavigate || !target.startsWith("/")) return
     if (isPlainLeftClick(e)) {
       e.preventDefault()
@@ -45,47 +74,140 @@ export function Navbar({
 
   return (
     <header ref={variant === "landing" ? navRef : undefined} className={cls}>
-      <a className="gj-brand" href={brandHref} onClick={(e) => handleNav(e, brandHref)} aria-label="Gongaji — Beranda">
-        <BrandLogo dark={dark} />
-      </a>
-      <nav className="gj-links" aria-label="Navigasi utama">
-        {NAV_ITEMS.map((item) => {
-          const isMail = item.href.startsWith("mailto:")
-          const target =
-            variant === "subpage"
-              ? item.label === "Artikel"
-                ? "/artikel"
-                : isMail
-                  ? item.href
-                  : "/" + item.href
-              : item.href
-          const isCurrent = variant === "subpage" && item.label === "Artikel"
+      <div ref={headerInnerRef} className="gj-nav-inner">
+        <a className="gj-brand" href={brandHref} onClick={(e) => handleNav(e, brandHref)} aria-label="Gongaji — Beranda">
+          <BrandLogo dark={dark} />
+        </a>
+        <nav className="gj-links" aria-label="Navigasi utama">
+          {NAV_ITEMS.map((item) => {
+            const isMail = item.href.startsWith("mailto:")
+            const target =
+              variant === "subpage"
+                ? item.label === "Artikel"
+                  ? "/artikel"
+                  : isMail
+                    ? item.href
+                    : "/" + item.href
+                : item.href
+            const isCurrent = variant === "subpage" && item.label === "Artikel"
 
-          return (
-            <a
-              key={item.label}
-              className={"gj-link" + (isCurrent ? " is-current" : "")}
-              href={target}
-              aria-current={isCurrent ? "page" : undefined}
-              onClick={(e) => handleNav(e, target)}
+            return (
+              <a
+                key={item.label}
+                className={"gj-link" + (isCurrent ? " is-current" : "")}
+                href={target}
+                aria-current={isCurrent ? "page" : undefined}
+                onClick={(e) => handleNav(e, target)}
+              >
+                {item.live ? <i className="gj-dot" aria-hidden="true" /> : null}
+                {item.label}
+              </a>
+            )
+          })}
+
+          <div className="gj-nav-drop">
+            <button
+              type="button"
+              className={"gj-link gj-nav-trigger" + (openMenu === "program" ? " is-open" : "")}
+              aria-expanded={openMenu === "program"}
+              aria-haspopup="menu"
+              onClick={() => setOpenMenu((prev) => (prev === "program" ? null : "program"))}
             >
-              {item.live ? <i className="gj-dot" aria-hidden="true" /> : null}
-              {item.label}
-            </a>
-          )
-        })}
-      </nav>
-      <div className="gj-tools">
-        <DownloadDropdown variant="icon" align="end" />
-        <button
-          type="button"
-          className="gj-round"
-          aria-label={dark ? "Aktifkan tema terang" : "Aktifkan tema gelap"}
-          aria-pressed={dark}
-          onClick={onToggleDark}
-        >
-          <Svg d={ICON.sun} size={15} />
-        </button>
+              Program
+              <Svg d={ICON.down} size={13} stroke={1.8} />
+            </button>
+            {openMenu === "program" ? (
+              <div className="gj-nav-menu" role="menu" aria-label="Program dan Voucher Gongaji">
+                {PROGRAM_MENU_ITEMS.map((entry) => (
+                  <a
+                    key={entry.href}
+                    href={entry.href}
+                    role="menuitem"
+                    className="gj-nav-menu-item"
+                    onClick={(e) => handleNav(e, entry.href)}
+                  >
+                    <span className="gj-nav-menu-row">
+                      <strong>{entry.label}</strong>
+                      {"badge" in entry && entry.badge ? <span className="gj-new">{entry.badge}</span> : null}
+                    </span>
+                    <small>{entry.desc}</small>
+                  </a>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        </nav>
+
+        <div className="gj-tools">
+          <div className="gj-nav-drop gj-nav-mobile-only">
+            <button
+              type="button"
+              className="gj-round"
+              aria-label="Menu Program & Navigasi"
+              aria-expanded={openMenu === "mobile"}
+              aria-haspopup="menu"
+              onClick={() => setOpenMenu((prev) => (prev === "mobile" ? null : "mobile"))}
+            >
+              <Svg d={ICON.grid} size={14} />
+            </button>
+            {openMenu === "mobile" ? (
+              <div className="gj-nav-menu is-mobile" role="menu" aria-label="Menu Navigasi dan Program">
+                <div className="gj-nav-menu-sec">Bagian Halaman</div>
+                <div className="gj-nav-mobile-pills">
+                  {NAV_ITEMS.map((item) => {
+                    const isMail = item.href.startsWith("mailto:")
+                    const target =
+                      variant === "subpage"
+                        ? item.label === "Artikel"
+                          ? "/artikel"
+                          : isMail
+                            ? item.href
+                            : "/" + item.href
+                        : item.href
+                    return (
+                      <a
+                        key={item.label}
+                        href={target}
+                        role="menuitem"
+                        className="gj-nav-mobile-pill"
+                        onClick={(e) => handleNav(e, target)}
+                      >
+                        {item.label}
+                      </a>
+                    )
+                  })}
+                </div>
+                <div className="gj-nav-menu-sec">Program &amp; Voucher</div>
+                {PROGRAM_MENU_ITEMS.map((entry) => (
+                  <a
+                    key={entry.href}
+                    href={entry.href}
+                    role="menuitem"
+                    className="gj-nav-menu-item"
+                    onClick={(e) => handleNav(e, entry.href)}
+                  >
+                    <span className="gj-nav-menu-row">
+                      <strong>{entry.label}</strong>
+                      {"badge" in entry && entry.badge ? <span className="gj-new">{entry.badge}</span> : null}
+                    </span>
+                    <small>{entry.desc}</small>
+                  </a>
+                ))}
+              </div>
+            ) : null}
+          </div>
+
+          <DownloadDropdown variant="icon" align="end" />
+          <button
+            type="button"
+            className="gj-round"
+            aria-label={dark ? "Aktifkan tema terang" : "Aktifkan tema gelap"}
+            aria-pressed={dark}
+            onClick={onToggleDark}
+          >
+            <Svg d={ICON.sun} size={15} />
+          </button>
+        </div>
       </div>
     </header>
   )

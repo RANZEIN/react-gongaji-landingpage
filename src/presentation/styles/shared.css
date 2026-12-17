@@ -104,12 +104,15 @@
   margin-bottom: -110px;
   display: flex;
   align-items: center;
-  gap: 24px;
   padding: 30px clamp(20px, 5.6vw, 80px) 0;
   pointer-events: none;
 }
 
-.gj-nav>* {
+.gj-nav-inner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 24px;
   pointer-events: auto;
 }
 
@@ -205,6 +208,111 @@
   background: var(--card);
   box-shadow: 0 1px 0 var(--line);
   transition: transform 0.3s var(--ease);
+}
+
+.gj-nav-drop {
+  position: relative;
+}
+
+.gj-nav-trigger {
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.gj-nav-trigger svg {
+  transition: transform 0.25s var(--ease);
+}
+
+.gj-nav-trigger.is-open svg {
+  transform: rotate(180deg);
+}
+
+.gj-nav-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 280px;
+  padding: 8px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 42px rgba(16, 16, 20, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 60;
+}
+
+.dark .gj-nav-menu,
+.gj-dark .gj-nav-menu {
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+}
+
+.gj-nav-menu.is-mobile {
+  width: min(310px, calc(100vw - 32px));
+}
+
+.gj-nav-menu-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  transition: background 0.2s ease;
+}
+
+.gj-nav-menu-item:hover {
+  background: rgba(81, 69, 185, 0.08);
+}
+
+.gj-nav-menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.gj-nav-menu-item strong {
+  font-weight: 600;
+}
+
+.gj-nav-menu-item small {
+  font-size: 11.5px;
+  color: var(--mute);
+  line-height: 1.35;
+}
+
+.gj-nav-menu-sec {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mute);
+  padding: 8px 10px 4px;
+}
+
+.gj-nav-mobile-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 2px 10px 8px;
+}
+
+.gj-nav-mobile-pill {
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.gj-nav-mobile-only {
+  display: none;
 }
 
 /* Shared Typography */
@@ -941,6 +1049,10 @@
 @media (max-width: 1023px) {
   .gj-links {
     display: none;
+  }
+
+  .gj-nav-mobile-only {
+    display: block;
   }
 
   .gj-art-grid {

@@ -55,6 +55,18 @@
   margin-top: 4px;
 }
 
+.dark .gj-field-err,
+.gj-dark .gj-field-err {
+  color: #f87171;
+}
+
+.dark .gj-sub-badge,
+.gj-dark .gj-sub-badge,
+.dark .gj-modal-ico.is-info,
+.gj-dark .gj-modal-ico.is-info {
+  background: rgba(108, 96, 216, 0.2);
+}
+
 /* Shared 2-Column Subpage Cards (Claim Voucher, Premium, Coming Soon) */
 .gj-claim-grid {
   display: grid;
@@ -870,15 +882,44 @@
     grid-template-columns: 1fr;
   }
 
+  .gj-claim-grid .gj-form-card {
+    height: auto;
+  }
+
   .gj-tm-aside {
     position: static;
   }
 }
 
 @media (max-width: 767px) {
-  .gj-input-row,
+  .gj-input-row {
+    grid-template-columns: 1fr;
+  }
+
   .gj-voucher-pass-meta {
     grid-template-columns: 1fr;
+    gap: 0;
+    padding: 8px 16px;
+  }
+
+  .gj-voucher-pass-meta div {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .gj-voucher-pass-meta div:last-child {
+    border-bottom: 0;
+  }
+
+  .gj-subroute-tabs {
+    width: 100%;
+  }
+
+  .gj-subroute-tabs .gj-cat-pill {
+    min-height: 36px;
   }
 
   .gj-tm-hero {
@@ -887,7 +928,12 @@
   }
 
   .gj-tm-stats {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .gj-tm-stat {
+    padding: 12px 10px;
   }
 
   .gj-cs-notif-row {

@@ -201,6 +201,10 @@ export function Navbar({
             </button>
             {openMenu === "mobile" ? (
               <div className="gj-nav-menu is-mobile" role="menu" aria-label="Menu Navigasi dan Program">
+                <div className="gj-nav-menu-head">
+                  <span>Menu &amp; Program</span>
+                  <small>Gongaji</small>
+                </div>
                 <div className="gj-nav-menu-sec">Bagian Halaman</div>
                 <div className="gj-nav-mobile-pills">
                   {NAV_ITEMS.map((item) => {
@@ -213,12 +217,14 @@ export function Navbar({
                             ? item.href
                             : "/" + item.href
                         : item.href
+                    const pillActive = variant === "subpage" && item.label === "Artikel" && isArticleRoute
                     return (
                       <a
                         key={item.label}
                         href={target}
                         role="menuitem"
-                        className="gj-nav-mobile-pill"
+                        aria-current={pillActive ? "page" : undefined}
+                        className={"gj-nav-mobile-pill" + (pillActive ? " is-current" : "")}
                         onClick={(e) => handleNav(e, target)}
                       >
                         {item.label}
@@ -226,7 +232,7 @@ export function Navbar({
                     )
                   })}
                 </div>
-                <div className="gj-nav-menu-sec">Program &amp; Voucher</div>
+                <div className="gj-nav-menu-sec">Program &amp; Layanan</div>
                 <div className="gj-nav-menu-list">{renderProgramItems()}</div>
               </div>
             ) : null}

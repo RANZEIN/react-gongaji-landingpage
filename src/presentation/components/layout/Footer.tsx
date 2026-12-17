@@ -136,7 +136,7 @@ export function Footer({
             </li>
             <li>
               <a href="/claim-voucher-premium" onClick={(e) => handleNav(e, "/claim-voucher-premium")}>
-                Upgrade Premium
+                Panduan Premium App
               </a>
             </li>
             <li>

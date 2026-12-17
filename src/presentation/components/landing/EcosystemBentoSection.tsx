@@ -37,7 +37,7 @@ export function EcosystemBentoSection({ asset }: EcosystemBentoSectionProps) {
                 </span>
                 <h3 className="gj-h4">Gongaji App — Tilawah &amp; Referensi</h3>
                 <p className="gj-small">
-                  Mushaf digital dengan target khatam 30 hari, murottal 11 qari, dan 300+ buku Islami di Qu-Lib.
+                  Mushaf digital dengan target khatam 30 hari, audio murottal, dan 300+ buku Islami di Qu-Lib.
                 </p>
                 <DownloadDropdown variant="chip" label="Unduh Gongaji App" align="start" />
               </article>

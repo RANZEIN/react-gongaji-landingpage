@@ -173,7 +173,7 @@ export const DECK2_CARDS = [
   {
     kind: "murottal" as const,
     badge: "MUROTTAL",
-    title: "11 Qari & Mode Hafalan",
+    title: "Qari Pilihan",
     sub: "Putar & ulangi per ayat",
     meta: "Syekh Abu Bakr al-Shatri",
     icon: "icons/dzikir.webp",

@@ -130,7 +130,7 @@ export function PhilosophySection({
                     App
                   </b>
                   <small>4.8★ · Gratis</small>
-                  <p>Mushaf digital, target khatam, murottal 11 qari, Qu-Lib 300+ buku, &amp; jadwal shalat.</p>
+                  <p>Mushaf digital, target khatam, audio murottal, Qu-Lib 300+ buku, &amp; jadwal shalat.</p>
                 </div>
               )
             }

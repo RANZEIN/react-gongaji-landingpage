@@ -359,6 +359,6 @@ export const GONGAJI_BALL_ICONS: readonly BallIconItem[] = [
   { kind: "img", path: "icons/asmaul-husna.webp", label: "Asmaul Husna" },
   { kind: "img", path: "icons/kalender-hijriyah.webp", label: "Kalender Hijriyah" },
   { kind: "img", path: "icons/kalkulator-zakat.webp", label: "Kalkulator Zakat" },
-  { kind: "img", path: "icons/donasi.webp", label: "DonasiQu" },
+  { kind: "img", path: "icons/donasiqu_logo.svg", label: "DonasiQu" },
 ]
 

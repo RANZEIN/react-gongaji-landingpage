@@ -1,8 +1,9 @@
 "use client"
 
 import type { ReactNode } from "react"
+import { DonasiQuLogoIcon } from "@/presentation/components/ui/BrandLogo"
 
-export type EmptyIconKind = "heart" | "video" | "layers"
+export type EmptyIconKind = "heart" | "video" | "layers" | "donasiqu"
 export type EmptyTone = "surface" | "dark"
 
 export function Empty({
@@ -32,6 +33,9 @@ export function Empty({
 }
 
 function StackIcon({ icon }: { icon: EmptyIconKind }) {
+  if (icon === "donasiqu") {
+    return <DonasiQuLogoIcon size={18} />
+  }
   if (icon === "video") {
     return (
       <svg viewBox="0 0 24 24" width={16} height={16} fill="none" aria-hidden="true">

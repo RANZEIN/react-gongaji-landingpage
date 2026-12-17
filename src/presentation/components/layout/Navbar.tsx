@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type MouseEvent, type RefObject } from "react"
 import { handleInternalNav } from "@/application/hooks/useRouter"
 import { NAV_ITEMS } from "@/infrastructure/content/landingContent"
-import { BrandLogo, QursusLogoIcon } from "@/presentation/components/ui/BrandLogo"
+import { BrandLogo, DonasiQuLogoIcon, QursusLogoIcon } from "@/presentation/components/ui/BrandLogo"
 import { DownloadDropdown } from "@/presentation/components/ui/DownloadDropdown"
 import { ICON, Svg } from "@/presentation/components/ui/Icon"
 
@@ -91,7 +91,7 @@ export function Navbar({
             className="gj-nav-menu-item is-soon"
           >
             <span className="gj-nav-menu-ico" aria-hidden="true">
-              <Svg d={entry.icon} size={15} />
+              <DonasiQuLogoIcon size={16} />
             </span>
             <span className="gj-nav-menu-body">
               <span className="gj-nav-menu-row">

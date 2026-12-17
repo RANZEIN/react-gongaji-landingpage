@@ -33,9 +33,9 @@ export function QursusPricingSection({ onNavigate }: QursusPricingSectionProps) 
             <a className="gj-btn" href={GONGAJI_LINKS.qursusSignup} target="_blank" rel="noopener noreferrer">
               Daftar Qursus →
             </a>
-            <a className="gj-ghost" href="/claim-voucher" onClick={handleVoucher}>
+            {/* <a className="gj-ghost" href="/claim-voucher" onClick={handleVoucher}>
               Klaim Voucher Mushaf
-            </a>
+            </a> */}
           </div>
         </div>
         <div className="gj-plans" data-rv>

@@ -65,14 +65,14 @@ export function HeroShowcaseSection({
               at={12}
             />
           </p>
-          <div className="gj-btns gj-late">
+          {/* <div className="gj-btns gj-late">
             <a className="gj-btn" href="#fitur">
               Jelajahi Fitur
             </a>
             <a className="gj-ghost" href="#qursus">
               Gabung Qursus
             </a>
-          </div>
+          </div> */}
         </div>
         <span className="gj-tag gj-t3 gj-soontag">iOS &amp; Android</span>
         <span className="gj-tag gj-t4 gj-ink">Rating 4.8★</span>

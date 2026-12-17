@@ -14,12 +14,6 @@ const PROGRAM_MENU_ITEMS = [
     href: "#qursus",
     icon: ICON.spark,
   },
-  {
-    label: "DonasiQu",
-    desc: "Kanal sedekah & wakaf transparan",
-    href: "#donasiqu",
-    icon: ICON.heart,
-  },
 ] as const
 
 const VOUCHER_MENU_ITEMS = [

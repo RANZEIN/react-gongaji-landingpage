@@ -23,6 +23,7 @@ import { Footer } from "@/presentation/components/layout/Footer"
 import { Navbar } from "@/presentation/components/layout/Navbar"
 
 const SHOW_GATEWAY_BANNER = false
+const SHOW_DONASIQU_SECTION = false
 
 export interface LandingPageProps {
   height?: string
@@ -119,9 +120,11 @@ export function LandingPage({
 
       <QursusPricingSection onNavigate={onNavigate} />
 
-      <DonasiQuSection asset={asset} campaigns={campaigns} />
+      {SHOW_DONASIQU_SECTION ? <DonasiQuSection asset={asset} campaigns={campaigns} /> : null}
 
       <FeaturedArticlesSection asset={asset} articles={articles} onNavigate={onNavigate} />
+
+      <FaqSection />
 
       <InteractiveHoopSection
         asset={asset}
@@ -131,8 +134,6 @@ export function LandingPage({
         ballsRef={refs.balls}
         subscribeHoopScore={subscribeHoopScore}
       />
-
-      <FaqSection />
 
       <DownloadSplitSection asset={asset} />
 

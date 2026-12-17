@@ -79,8 +79,8 @@ export function EcosystemBentoSection({ asset }: EcosystemBentoSectionProps) {
               <p className="gj-small">
                 Siap menyalurkan sedekah Subuh, Jumat, zakat, dan wakaf bersama Qubba Foundation dengan laporan terbuka.
               </p>
-              <a className="gj-chipbtn" href="#donasiqu">
-                Info DonasiQu →
+              <a className="gj-chipbtn" href="#unduh">
+                Ikuti Kabarnya di App →
               </a>
             </article>
 

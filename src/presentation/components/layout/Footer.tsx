@@ -92,11 +92,6 @@ export function Footer({
               <span className="gj-new">Live</span>
             </li>
             <li>
-              <a href={`${prefix}#donasiqu`} onClick={(e) => handleNav(e, `${prefix}#donasiqu`)}>
-                DonasiQu
-              </a>
-            </li>
-            <li>
               <a href={GONGAJI_LINKS.playStore} target="_blank" rel="noopener noreferrer">
                 Google Play
               </a>

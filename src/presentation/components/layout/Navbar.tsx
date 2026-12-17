@@ -16,20 +16,15 @@ const PROGRAM_MENU_ITEMS = [
     icon: ICON.heart,
   },
   {
-    label: "Klaim Voucher QuLib",
-    desc: "Aktivasi QuLib Premium 1 tahun",
+    label: "Klaim Voucher",
+    desc: "Aktivasi voucher QuLib Premium & VR",
     href: "/claim-voucher",
+    matchPaths: ["/claim-voucher", "/claim-voucher-vr"],
     icon: ICON.book,
   },
   {
-    label: "Klaim Voucher VR",
-    desc: "Aktivasi Virtual Reality 3 bulan",
-    href: "/claim-voucher-vr",
-    icon: ICON.eye,
-  },
-  {
-    label: "Upgrade Premium",
-    desc: "Panduan aktivasi Premium di aplikasi",
+    label: "Panduan Premium App",
+    desc: "Cara tingkatkan ke Premium di aplikasi",
     href: "/claim-voucher-premium",
     icon: ICON.spark,
   },
@@ -94,11 +89,15 @@ export function Navbar({
   const cleanPath =
     typeof window !== "undefined" ? (window.location.pathname.replace(/\/+$/, "") || "/").toLowerCase() : "/"
   const isArticleRoute = cleanPath.startsWith("/artikel")
-  const isProgramRoute = PROGRAM_MENU_ITEMS.some((entry) => entry.href === cleanPath)
+  const isEntryActive = (entry: (typeof PROGRAM_MENU_ITEMS)[number]) =>
+    "matchPaths" in entry
+      ? (entry.matchPaths as readonly string[]).includes(cleanPath)
+      : cleanPath === entry.href
+  const isProgramRoute = PROGRAM_MENU_ITEMS.some(isEntryActive)
 
   const renderProgramItems = () =>
     PROGRAM_MENU_ITEMS.map((entry) => {
-      const active = cleanPath === entry.href
+      const active = isEntryActive(entry)
       return (
         <a
           key={entry.href}
@@ -179,8 +178,8 @@ export function Navbar({
             {openMenu === "program" ? (
               <div className="gj-nav-menu" role="menu" aria-label="Program dan Voucher Gongaji">
                 <div className="gj-nav-menu-head">
-                  <span>Program &amp; Voucher</span>
-                  <small>5 layanan</small>
+                  <span>Program &amp; Layanan</span>
+                  <small>4 layanan</small>
                 </div>
                 <div className="gj-nav-menu-list">{renderProgramItems()}</div>
               </div>

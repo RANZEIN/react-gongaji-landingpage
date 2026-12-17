@@ -61,29 +61,6 @@ export function ClaimVoucherPremiumPage({
             <a className="gj-back-link" href="/" onClick={(e) => handleNav(e, "/")}>
               <Svg d={ICON.left} size={13} stroke={2} /> Kembali ke Beranda
             </a>
-            <div className="gj-subroute-tabs" role="navigation" aria-label="Pilihan klaim voucher">
-              <a
-                href="/claim-voucher"
-                className="gj-cat-pill"
-                onClick={(e) => handleNav(e, "/claim-voucher")}
-              >
-                QuLib Premium
-              </a>
-              <a
-                href="/claim-voucher-vr"
-                className="gj-cat-pill"
-                onClick={(e) => handleNav(e, "/claim-voucher-vr")}
-              >
-                VR Haji &amp; Umrah
-              </a>
-              <a
-                href="/claim-voucher-premium"
-                className="gj-cat-pill is-on"
-                onClick={(e) => handleNav(e, "/claim-voucher-premium")}
-              >
-                Panduan Premium App
-              </a>
-            </div>
           </div>
 
           <section className="gj-claim-grid" aria-label="Panduan Upgrade Premium Gongaji">

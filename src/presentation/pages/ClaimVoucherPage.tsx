@@ -205,13 +205,6 @@ export function ClaimVoucherPage({ mode, dark, onToggleDark, onNavigate }: Claim
               >
                 VR Haji &amp; Umrah
               </a>
-              <a
-                href="/claim-voucher-premium"
-                className="gj-cat-pill"
-                onClick={(e) => handleNav(e, "/claim-voucher-premium")}
-              >
-                Panduan Premium App
-              </a>
             </div>
           </div>
 

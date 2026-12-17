@@ -1,7 +1,7 @@
 import "@/presentation/styles/subpages.css"
 
 import { useEffect } from "react"
-import { isPlainLeftClick } from "@/application/hooks/useRouter"
+import { handleInternalNav } from "@/application/hooks/useRouter"
 import { buildAssetResolver, GONGAJI_LINKS } from "@/infrastructure/config/gongajiConfig"
 import { Footer } from "@/presentation/components/layout/Footer"
 import { Navbar } from "@/presentation/components/layout/Navbar"
@@ -50,10 +50,7 @@ export function ClaimVoucherPremiumPage({
   }, [])
 
   const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, target: string) => {
-    if (onNavigate && target.startsWith("/") && isPlainLeftClick(e)) {
-      e.preventDefault()
-      onNavigate(target)
-    }
+    handleInternalNav(e, target, onNavigate)
   }
 
   return (
@@ -93,7 +90,6 @@ export function ClaimVoucherPremiumPage({
 
           <section className="gj-claim-grid" aria-label="Panduan Upgrade Premium Gongaji">
             <div className="gj-claim-left">
-              <p className="gj-eyebrow">AKSES PREMIUM · GONGAJI APP</p>
               <h1 className="gj-h2">
                 Silakan tingkatkan ke <span className="gj-accent-purple">Premium</span> lewat aplikasi
               </h1>

@@ -1,7 +1,7 @@
 import "@/presentation/styles/subpages.css"
 
 import { useEffect, useState } from "react"
-import { isPlainLeftClick } from "@/application/hooks/useRouter"
+import { handleInternalNav } from "@/application/hooks/useRouter"
 import { buildAssetResolver, GONGAJI_LINKS, TEBAR_MUSHAF_CONFIG } from "@/infrastructure/config/gongajiConfig"
 import { Footer } from "@/presentation/components/layout/Footer"
 import { Navbar } from "@/presentation/components/layout/Navbar"
@@ -44,10 +44,7 @@ export function TebarMushafPage({
   }, [])
 
   const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, target: string) => {
-    if (onNavigate && target.startsWith("/") && isPlainLeftClick(e)) {
-      e.preventDefault()
-      onNavigate(target)
-    }
+    handleInternalNav(e, target, onNavigate)
   }
 
   const handleCopy = async () => {
@@ -75,7 +72,6 @@ export function TebarMushafPage({
           </div>
 
           <header className="gj-tm-head">
-            <p className="gj-eyebrow">TEBAR MUSHAF · KOLABORASI KEBAIKAN</p>
             <h1 className="gj-h2">
               Satu mushaf, <span className="gj-accent-purple">sejuta pahala</span>
               <br />
@@ -224,7 +220,7 @@ export function TebarMushafPage({
                 </div>
 
                 <div className="gj-tm-jariyah">
-                  ✨ <b>Sedekah Jariyah</b> — setiap kali mushaf dibuka &amp; ayat dilantunkan, pahala terus mengalir tanpa batas waktu.
+                  <b>Sedekah Jariyah</b> — setiap kali mushaf dibuka &amp; ayat dilantunkan, pahala terus mengalir tanpa batas waktu.
                 </div>
               </div>
             </aside>

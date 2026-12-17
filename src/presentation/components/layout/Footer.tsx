@@ -1,5 +1,5 @@
 import type { MouseEvent } from "react"
-import { isPlainLeftClick } from "@/application/hooks/useRouter"
+import { handleInternalNav } from "@/application/hooks/useRouter"
 import { GONGAJI_LINKS } from "@/infrastructure/config/gongajiConfig"
 import { DownloadDropdown } from "@/presentation/components/ui/DownloadDropdown"
 import { ICON, Svg } from "@/presentation/components/ui/Icon"
@@ -19,10 +19,7 @@ export function Footer({
   const prefix = variant === "subpage" ? "/" : ""
 
   const handleNav = (e: MouseEvent<HTMLAnchorElement>, target: string) => {
-    if (onNavigate && target.startsWith("/") && isPlainLeftClick(e)) {
-      e.preventDefault()
-      onNavigate(target)
-    }
+    handleInternalNav(e, target, onNavigate)
   }
 
   return (

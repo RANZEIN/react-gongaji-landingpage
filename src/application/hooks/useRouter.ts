@@ -55,6 +55,17 @@ export function isPlainLeftClick(e: MouseEvent<HTMLAnchorElement>) {
   return !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0
 }
 
+export function handleInternalNav(
+  e: MouseEvent<HTMLAnchorElement>,
+  target: string,
+  onNavigate?: (to: string) => void,
+) {
+  if (onNavigate && target.startsWith("/") && isPlainLeftClick(e)) {
+    e.preventDefault()
+    onNavigate(target)
+  }
+}
+
 export function useRouter() {
   const [route, setRoute] = useState<AppRoute>(() => parseLocationRoute())
 

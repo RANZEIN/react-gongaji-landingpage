@@ -565,9 +565,10 @@
 }
 
 .gj-sub-cta {
-  border-radius: 16px;
+  border-radius: var(--r-card, 16px);
   padding: clamp(26px, 3.6vw, 44px);
-  background: radial-gradient(circle at 80% 14%, rgba(167, 159, 248, 0.36), transparent 54%), linear-gradient(155deg, #3a3286, #5145b9);
+  background: var(--blue);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   color: #fff;
   display: flex;
   align-items: center;

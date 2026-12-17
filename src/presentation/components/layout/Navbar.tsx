@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState, type MouseEvent, type RefObject } from "react"
-import { isPlainLeftClick } from "@/application/hooks/useRouter"
+import { handleInternalNav } from "@/application/hooks/useRouter"
 import { NAV_ITEMS } from "@/infrastructure/content/landingContent"
 import { BrandLogo } from "@/presentation/components/ui/BrandLogo"
 import { DownloadDropdown } from "@/presentation/components/ui/DownloadDropdown"
@@ -62,12 +62,13 @@ export function Navbar({
 
   const handleNav = (e: MouseEvent<HTMLAnchorElement>, target: string) => {
     setOpenMenu(null)
-    if (!onNavigate || !target.startsWith("/")) return
-    if (isPlainLeftClick(e)) {
-      e.preventDefault()
-      onNavigate(target)
-    }
+    handleInternalNav(e, target, onNavigate)
   }
+
+  const cleanPath =
+    typeof window !== "undefined" ? (window.location.pathname.replace(/\/+$/, "") || "/").toLowerCase() : "/"
+  const isArticleRoute = cleanPath.startsWith("/artikel")
+  const isProgramRoute = PROGRAM_MENU_ITEMS.some((entry) => entry.href === cleanPath)
 
   const brandHref = variant === "subpage" ? "/" : "#top"
   const cls = variant === "subpage" ? `gj-nav gj-subnav${subpageSolid ? " gj-solid" : ""}` : "gj-nav"
@@ -89,7 +90,7 @@ export function Navbar({
                     ? item.href
                     : "/" + item.href
                 : item.href
-            const isCurrent = variant === "subpage" && item.label === "Artikel"
+            const isCurrent = variant === "subpage" && item.label === "Artikel" && isArticleRoute
 
             return (
               <a
@@ -108,7 +109,11 @@ export function Navbar({
           <div className="gj-nav-drop">
             <button
               type="button"
-              className={"gj-link gj-nav-trigger" + (openMenu === "program" ? " is-open" : "")}
+              className={
+                "gj-link gj-nav-trigger" +
+                (openMenu === "program" ? " is-open" : "") +
+                (isProgramRoute ? " is-current" : "")
+              }
               aria-expanded={openMenu === "program"}
               aria-haspopup="menu"
               onClick={() => setOpenMenu((prev) => (prev === "program" ? null : "program"))}
@@ -118,21 +123,25 @@ export function Navbar({
             </button>
             {openMenu === "program" ? (
               <div className="gj-nav-menu" role="menu" aria-label="Program dan Voucher Gongaji">
-                {PROGRAM_MENU_ITEMS.map((entry) => (
-                  <a
-                    key={entry.href}
-                    href={entry.href}
-                    role="menuitem"
-                    className="gj-nav-menu-item"
-                    onClick={(e) => handleNav(e, entry.href)}
-                  >
-                    <span className="gj-nav-menu-row">
-                      <strong>{entry.label}</strong>
-                      {"badge" in entry && entry.badge ? <span className="gj-new">{entry.badge}</span> : null}
-                    </span>
-                    <small>{entry.desc}</small>
-                  </a>
-                ))}
+                {PROGRAM_MENU_ITEMS.map((entry) => {
+                  const active = cleanPath === entry.href
+                  return (
+                    <a
+                      key={entry.href}
+                      href={entry.href}
+                      role="menuitem"
+                      aria-current={active ? "page" : undefined}
+                      className={"gj-nav-menu-item" + (active ? " is-current" : "")}
+                      onClick={(e) => handleNav(e, entry.href)}
+                    >
+                      <span className="gj-nav-menu-row">
+                        <strong>{entry.label}</strong>
+                        {"badge" in entry && entry.badge ? <span className="gj-new">{entry.badge}</span> : null}
+                      </span>
+                      <small>{entry.desc}</small>
+                    </a>
+                  )
+                })}
               </div>
             ) : null}
           </div>

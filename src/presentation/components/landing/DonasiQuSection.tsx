@@ -1,5 +1,5 @@
 import type { MouseEvent } from "react"
-import { isPlainLeftClick } from "@/application/hooks/useRouter"
+import { handleInternalNav } from "@/application/hooks/useRouter"
 import type { DonasiQuCampaign } from "@/domain/entities/ecosystem"
 import { DownloadDropdown } from "@/presentation/components/ui/DownloadDropdown"
 import { StackedEmptyState } from "@/presentation/components/ui/EmptyState"
@@ -13,10 +13,7 @@ export interface DonasiQuSectionProps {
 
 export function DonasiQuSection({ asset, campaigns, onNavigate }: DonasiQuSectionProps) {
   const handleMushafClick = (e: MouseEvent<HTMLAnchorElement>) => {
-    if (onNavigate && isPlainLeftClick(e)) {
-      e.preventDefault()
-      onNavigate("/tebar-mushaf")
-    }
+    handleInternalNav(e, "/tebar-mushaf", onNavigate)
   }
 
   return (

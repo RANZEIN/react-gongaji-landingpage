@@ -1,7 +1,7 @@
 import "@/presentation/styles/subpages.css"
 
 import { useEffect, useState, type FormEvent } from "react"
-import { isPlainLeftClick } from "@/application/hooks/useRouter"
+import { handleInternalNav } from "@/application/hooks/useRouter"
 import {
   GONGAJI_LINKS,
   VOUCHER_CLAIM_API_BASE,
@@ -17,7 +17,6 @@ type MushafVariantKey = keyof typeof VOUCHER_TYPE_IDS
 
 interface ModeConfig {
   titleTag: string
-  eyebrow: string
   headingLead: string
   headingHighlight: string
   headingTail: string
@@ -31,7 +30,6 @@ interface ModeConfig {
 const CLAIM_MODES: Record<ClaimVoucherMode, ModeConfig> = {
   standard: {
     titleTag: "Klaim Voucher QuLib Premium — Gongaji",
-    eyebrow: "KLAIM VOUCHER · QULIB PREMIUM",
     headingLead: "Voucher aktivasi ",
     headingHighlight: "QuLib Premium",
     headingTail: " selama 1 tahun",
@@ -44,7 +42,6 @@ const CLAIM_MODES: Record<ClaimVoucherMode, ModeConfig> = {
   },
   vr: {
     titleTag: "Klaim Voucher Virtual Reality — Gongaji",
-    eyebrow: "KLAIM VOUCHER · VR HAJI & UMRAH",
     headingLead: "Voucher aktivasi ",
     headingHighlight: "Virtual Reality",
     headingTail: " selama 3 bulan",
@@ -112,10 +109,7 @@ export function ClaimVoucherPage({ mode, dark, onToggleDark, onNavigate }: Claim
   }, [modalState, termsOpen])
 
   const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, target: string) => {
-    if (onNavigate && target.startsWith("/") && isPlainLeftClick(e)) {
-      e.preventDefault()
-      onNavigate(target)
-    }
+    handleInternalNav(e, target, onNavigate)
   }
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -211,7 +205,6 @@ export function ClaimVoucherPage({ mode, dark, onToggleDark, onNavigate }: Claim
 
           <section className="gj-claim-grid" aria-label="Klaim Voucher Gongaji">
             <div className="gj-claim-left">
-              <p className="gj-eyebrow">{cfg.eyebrow}</p>
               <h1 className="gj-h2">
                 {cfg.headingLead}
                 <span className="gj-accent-purple">{cfg.headingHighlight}</span>

@@ -1,7 +1,7 @@
 import "@/presentation/styles/subpages.css"
 
 import { useEffect, useState, type FormEvent } from "react"
-import { isPlainLeftClick } from "@/application/hooks/useRouter"
+import { handleInternalNav } from "@/application/hooks/useRouter"
 import { GONGAJI_LINKS } from "@/infrastructure/config/gongajiConfig"
 import { Footer } from "@/presentation/components/layout/Footer"
 import { Navbar } from "@/presentation/components/layout/Navbar"
@@ -26,10 +26,7 @@ export function ComingSoonPage({ dark, onToggleDark, onNavigate }: ComingSoonPag
   }, [])
 
   const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, target: string) => {
-    if (onNavigate && target.startsWith("/") && isPlainLeftClick(e)) {
-      e.preventDefault()
-      onNavigate(target)
-    }
+    handleInternalNav(e, target, onNavigate)
   }
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -57,7 +54,6 @@ export function ComingSoonPage({ dark, onToggleDark, onNavigate }: ComingSoonPag
 
           <section className="gj-cs-grid" aria-labelledby="comingSoonHeading">
             <div className="gj-cs-left">
-              <p className="gj-eyebrow">SEGERA HADIR · QR CONTENT</p>
               <h1 id="comingSoonHeading" className="gj-h2">
                 Fitur yang akan <span className="gj-accent-purple">segera hadir</span> untukmu
               </h1>

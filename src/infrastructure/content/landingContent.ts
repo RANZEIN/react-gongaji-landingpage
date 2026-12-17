@@ -297,9 +297,9 @@ export const WALL_ASSETS: readonly WallPortraitAsset[] = [
 export const QURSUS_FEATURED_MENTOR = {
   avatar: "mentors/mentor-center.webp",
   video: "media/video-qursus.mp4",
-  name: "Ust. Ahmad Fauzan, Lc.",
+  name: "Tim Pengajar Qursus",
   badge: "Pengajar Bersertifikat",
-  highlights: ["Tahsin & Tajwid", "Makhorijul Huruf", "7+ Thn Mengajar"],
+  highlights: ["Tahsin & Tajwid", "Makhorijul Huruf", "Ikhwan & Akhwat Terpisah"],
   summary: "Kelas live grup kecil 5–8 peserta, Pemula 1 hingga Mahir 2.",
 } as const
 

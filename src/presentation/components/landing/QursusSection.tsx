@@ -110,7 +110,7 @@ export function QursusSection({
           />
           <div className="gj-orange-scrim" aria-hidden="true" />
           <div className="gj-orange-ui">
-            <span className="gj-tag gj-redtag gj-t10">@qursus.gongaji</span>
+            <span className="gj-tag gj-redtag gj-t10">@gongaji.official</span>
             <button
               type="button"
               className={"gj-like" + (liked ? " on" : "")}

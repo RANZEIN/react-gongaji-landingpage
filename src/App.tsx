@@ -9,6 +9,18 @@ const ArticlesDirectoryPage = lazy(() =>
 const ArticleReaderPage = lazy(() =>
   import("@/presentation/pages/ArticleReaderPage").then((m) => ({ default: m.ArticleReaderPage })),
 )
+const ClaimVoucherPage = lazy(() =>
+  import("@/presentation/pages/ClaimVoucherPage").then((m) => ({ default: m.ClaimVoucherPage })),
+)
+const ClaimVoucherPremiumPage = lazy(() =>
+  import("@/presentation/pages/ClaimVoucherPremiumPage").then((m) => ({ default: m.ClaimVoucherPremiumPage })),
+)
+const ComingSoonPage = lazy(() =>
+  import("@/presentation/pages/ComingSoonPage").then((m) => ({ default: m.ComingSoonPage })),
+)
+const TebarMushafPage = lazy(() =>
+  import("@/presentation/pages/TebarMushafPage").then((m) => ({ default: m.TebarMushafPage })),
+)
 
 export default function App() {
   const { route, navigate } = useRouter()
@@ -36,6 +48,43 @@ export default function App() {
           onToggleDark={toggleDark}
           onNavigate={navigate}
         />
+      </Suspense>
+    )
+  }
+
+  if (route.kind === "claim-voucher" || route.kind === "claim-voucher-vr") {
+    return (
+      <Suspense fallback={null}>
+        <ClaimVoucherPage
+          mode={route.kind === "claim-voucher-vr" ? "vr" : "standard"}
+          dark={dark}
+          onToggleDark={toggleDark}
+          onNavigate={navigate}
+        />
+      </Suspense>
+    )
+  }
+
+  if (route.kind === "claim-voucher-premium") {
+    return (
+      <Suspense fallback={null}>
+        <ClaimVoucherPremiumPage dark={dark} onToggleDark={toggleDark} onNavigate={navigate} />
+      </Suspense>
+    )
+  }
+
+  if (route.kind === "coming-soon") {
+    return (
+      <Suspense fallback={null}>
+        <ComingSoonPage dark={dark} onToggleDark={toggleDark} onNavigate={navigate} />
+      </Suspense>
+    )
+  }
+
+  if (route.kind === "tebar-mushaf") {
+    return (
+      <Suspense fallback={null}>
+        <TebarMushafPage dark={dark} onToggleDark={toggleDark} onNavigate={navigate} />
       </Suspense>
     )
   }

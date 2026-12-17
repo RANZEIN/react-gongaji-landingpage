@@ -1,14 +1,28 @@
 import { useCallback, useEffect, useState, type MouseEvent } from "react"
+import { EXTERNAL_REDIRECT_MAP } from "@/infrastructure/config/gongajiConfig"
 
 export type AppRoute =
   | { kind: "home"; anchor?: string }
   | { kind: "articles-list"; category: string }
   | { kind: "article-detail"; uuid: string }
+  | { kind: "claim-voucher" }
+  | { kind: "claim-voucher-vr" }
+  | { kind: "claim-voucher-premium" }
+  | { kind: "coming-soon" }
+  | { kind: "tebar-mushaf" }
 
 export function parseLocationRoute(): AppRoute {
   const { pathname, search, hash } = window.location
+  const cleanPath = (pathname.replace(/\/+$/, "") || "/").toLowerCase()
 
-  if (pathname.startsWith("/artikel")) {
+  if (cleanPath === "/claim-voucher") return { kind: "claim-voucher" }
+  if (cleanPath === "/claim-voucher-vr") return { kind: "claim-voucher-vr" }
+  if (cleanPath === "/claim-voucher-premium") return { kind: "claim-voucher-premium" }
+  if (cleanPath === "/coming-soon") return { kind: "coming-soon" }
+  if (cleanPath === "/tebar-mushaf") return { kind: "tebar-mushaf" }
+  if (cleanPath === "/gongaji-apps" || cleanPath === "/dashboard") return { kind: "home" }
+
+  if (cleanPath.startsWith("/artikel")) {
     const rest = pathname.slice("/artikel".length)
     const cleanRest = rest.replace(/^\/+/, "").split("/")[0]
     if (cleanRest) {
@@ -44,10 +58,18 @@ export function isPlainLeftClick(e: MouseEvent<HTMLAnchorElement>) {
 export function useRouter() {
   const [route, setRoute] = useState<AppRoute>(() => parseLocationRoute())
 
+  useEffect(() => {
+    const cleanPath = (window.location.pathname.replace(/\/+$/, "") || "/").toLowerCase()
+    const externalTarget = EXTERNAL_REDIRECT_MAP[cleanPath]
+    if (externalTarget) {
+      window.location.replace(externalTarget)
+    }
+  }, [])
+
   const syncFromLocation = useCallback(() => {
     const next = parseLocationRoute()
     setRoute(next)
-    if (next.kind === "articles-list" || next.kind === "article-detail") {
+    if (next.kind !== "home") {
       window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior })
     } else if (next.anchor) {
       window.setTimeout(() => {
@@ -85,4 +107,3 @@ export function useRouter() {
 
   return { route, navigate }
 }
-

@@ -91,11 +91,11 @@ export function PhilosophySection({
             <GongajiMarkIcon size={20} />
           </span>
           <h2 className="gj-h2 gj-mid">
-            <RevealWords parts={["Mulai kebiasaan baik,", "\n", "satu ayat setiap hari."]} />
+            <RevealWords parts={["Konsisten ngaji,", "\n", "mulai dari satu ayat."]} />
           </h2>
           <p className="gj-small gj-wrapv">
             <RevealWords
-              parts={["Atur lokasi untuk jadwal shalat akurat, pilih mode mushaf yang nyaman, atau pindai QR mushaf untuk akses audio dan materi."]}
+              parts={["Lanjutkan bacaan terakhir, pasang target tilawah & hafalan harian, dengarkan murottal, dan baca 300+ buku Islami di Qu-Lib—bahkan saat offline."]}
               at={7}
             />
           </p>

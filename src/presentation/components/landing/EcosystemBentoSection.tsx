@@ -18,7 +18,7 @@ export function EcosystemBentoSection({ asset }: EcosystemBentoSectionProps) {
             <RevealWords parts={["EKOSISTEM", ["GONGAJI", "gj-bluew"]]} />
           </p>
           <h2 className="gj-h2 gj-center">
-            <RevealWords parts={["Tiga pilar dalam", "\n", "satu ekosistem"]} at={3} />
+            <RevealWords parts={["Satu ekosistem", "\n", "ibadah harianmu"]} at={3} />
           </h2>
         </div>
 
@@ -35,9 +35,9 @@ export function EcosystemBentoSection({ asset }: EcosystemBentoSectionProps) {
               <span className="gj-label">
                 <Svg d={ICON.download} size={10} stroke={2} /> Gongaji App · Tilawah &amp; Ibadah
               </span>
-              <h3 className="gj-h4">Gongaji App — Mulai dari Aplikasi</h3>
+              <h3 className="gj-h4">Go Ngaji App — Kebiasaan Ibadah</h3>
               <p className="gj-small">
-                Pilih mode tilawah (per ayat, perkata, atau mushaf), pasang target khatam, baca 300+ buku di Qu-Lib, dan pindai QR mushaf.
+                Mushaf digital (tilawah, per ayat, perkata), pelacak target tilawah &amp; hafalan, jadwal shalat sesuai lokasi, serta 300+ buku di Qu-Lib.
               </p>
               <DownloadDropdown variant="chip" label="Unduh Gongaji App" align="start" />
             </article>

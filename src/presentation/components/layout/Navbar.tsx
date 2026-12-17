@@ -8,11 +8,37 @@ import { DownloadDropdown } from "@/presentation/components/ui/DownloadDropdown"
 import { ICON, Svg } from "@/presentation/components/ui/Icon"
 
 const PROGRAM_MENU_ITEMS = [
-  { label: "Tebar Mushaf", desc: "Wakaf Al-Qur'an bersama Wakaf Salman", href: "/tebar-mushaf", badge: "Wakaf" },
-  { label: "Klaim Voucher QuLib", desc: "Aktivasi QuLib Premium 1 tahun", href: "/claim-voucher" },
-  { label: "Klaim Voucher VR", desc: "Aktivasi Virtual Reality 3 bulan", href: "/claim-voucher-vr" },
-  { label: "Upgrade Premium", desc: "Panduan aktivasi Premium di aplikasi", href: "/claim-voucher-premium" },
-  { label: "Segera Hadir", desc: "Info fitur baru & notifikasi rilis", href: "/coming-soon" },
+  {
+    label: "Tebar Mushaf",
+    desc: "Wakaf Al-Qur'an bersama Wakaf Salman",
+    href: "/tebar-mushaf",
+    badge: "Wakaf",
+    icon: ICON.heart,
+  },
+  {
+    label: "Klaim Voucher QuLib",
+    desc: "Aktivasi QuLib Premium 1 tahun",
+    href: "/claim-voucher",
+    icon: ICON.book,
+  },
+  {
+    label: "Klaim Voucher VR",
+    desc: "Aktivasi Virtual Reality 3 bulan",
+    href: "/claim-voucher-vr",
+    icon: ICON.eye,
+  },
+  {
+    label: "Upgrade Premium",
+    desc: "Panduan aktivasi Premium di aplikasi",
+    href: "/claim-voucher-premium",
+    icon: ICON.spark,
+  },
+  {
+    label: "Segera Hadir",
+    desc: "Info fitur baru & notifikasi rilis",
+    href: "/coming-soon",
+    icon: ICON.globe,
+  },
 ] as const
 
 export interface NavbarProps {
@@ -70,6 +96,35 @@ export function Navbar({
   const isArticleRoute = cleanPath.startsWith("/artikel")
   const isProgramRoute = PROGRAM_MENU_ITEMS.some((entry) => entry.href === cleanPath)
 
+  const renderProgramItems = () =>
+    PROGRAM_MENU_ITEMS.map((entry) => {
+      const active = cleanPath === entry.href
+      return (
+        <a
+          key={entry.href}
+          href={entry.href}
+          role="menuitem"
+          aria-current={active ? "page" : undefined}
+          className={"gj-nav-menu-item" + (active ? " is-current" : "")}
+          onClick={(e) => handleNav(e, entry.href)}
+        >
+          <span className="gj-nav-menu-ico" aria-hidden="true">
+            <Svg d={entry.icon} size={15} />
+          </span>
+          <span className="gj-nav-menu-body">
+            <span className="gj-nav-menu-row">
+              <strong>{entry.label}</strong>
+              {"badge" in entry && entry.badge ? <span className="gj-new">{entry.badge}</span> : null}
+            </span>
+            <small>{entry.desc}</small>
+          </span>
+          <span className="gj-nav-menu-arrow" aria-hidden="true">
+            <Svg d={ICON.right} size={13} stroke={1.8} />
+          </span>
+        </a>
+      )
+    })
+
   const brandHref = variant === "subpage" ? "/" : "#top"
   const cls = variant === "subpage" ? `gj-nav gj-subnav${subpageSolid ? " gj-solid" : ""}` : "gj-nav"
 
@@ -123,25 +178,11 @@ export function Navbar({
             </button>
             {openMenu === "program" ? (
               <div className="gj-nav-menu" role="menu" aria-label="Program dan Voucher Gongaji">
-                {PROGRAM_MENU_ITEMS.map((entry) => {
-                  const active = cleanPath === entry.href
-                  return (
-                    <a
-                      key={entry.href}
-                      href={entry.href}
-                      role="menuitem"
-                      aria-current={active ? "page" : undefined}
-                      className={"gj-nav-menu-item" + (active ? " is-current" : "")}
-                      onClick={(e) => handleNav(e, entry.href)}
-                    >
-                      <span className="gj-nav-menu-row">
-                        <strong>{entry.label}</strong>
-                        {"badge" in entry && entry.badge ? <span className="gj-new">{entry.badge}</span> : null}
-                      </span>
-                      <small>{entry.desc}</small>
-                    </a>
-                  )
-                })}
+                <div className="gj-nav-menu-head">
+                  <span>Program &amp; Voucher</span>
+                  <small>5 layanan</small>
+                </div>
+                <div className="gj-nav-menu-list">{renderProgramItems()}</div>
               </div>
             ) : null}
           </div>
@@ -187,21 +228,7 @@ export function Navbar({
                   })}
                 </div>
                 <div className="gj-nav-menu-sec">Program &amp; Voucher</div>
-                {PROGRAM_MENU_ITEMS.map((entry) => (
-                  <a
-                    key={entry.href}
-                    href={entry.href}
-                    role="menuitem"
-                    className="gj-nav-menu-item"
-                    onClick={(e) => handleNav(e, entry.href)}
-                  >
-                    <span className="gj-nav-menu-row">
-                      <strong>{entry.label}</strong>
-                      {"badge" in entry && entry.badge ? <span className="gj-new">{entry.badge}</span> : null}
-                    </span>
-                    <small>{entry.desc}</small>
-                  </a>
-                ))}
+                <div className="gj-nav-menu-list">{renderProgramItems()}</div>
               </div>
             ) : null}
           </div>

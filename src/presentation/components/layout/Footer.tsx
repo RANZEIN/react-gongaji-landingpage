@@ -52,7 +52,7 @@ export function Footer({
         <div className="gj-wrap gj-foot-grid">
           <div className="gj-foot-brand">
             <h2 className="gj-h4">
-              Sahabat Perjalanan Al-Qur’an. <span className="gj-foot-dots">#JadiLebihMudah</span>
+              Teman Ibadah &amp; Ngaji Harianmu. <span className="gj-foot-dots">#JadiLebihMudah</span>
             </h2>
             <p className="gj-small">
               Jl. Babakan Sari 1 No. 71 Kiaracondong, Bandung 40283 · Yayasan Quran Bina Bangsa (Qubba Foundation).
@@ -64,16 +64,16 @@ export function Footer({
               {GONGAJI_LINKS.whatsapp} · {GONGAJI_LINKS.instagram}
             </span>
             <div className="gj-socials">
-              <a href={mail} aria-label="Email Gongaji">
+              <a href={mail} aria-label="Email Go Ngaji">
                 <Svg d={ICON.mail} size={12} />
               </a>
-              <a href={GONGAJI_LINKS.whatsappHref} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Gongaji">
+              <a href={GONGAJI_LINKS.whatsappHref} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Go Ngaji">
                 <Svg d={ICON.globe} size={12} />
               </a>
-              <a href={GONGAJI_LINKS.playStore} target="_blank" rel="noopener noreferrer" aria-label="Gongaji di Google Play">
+              <a href={GONGAJI_LINKS.playStore} target="_blank" rel="noopener noreferrer" aria-label="Go Ngaji di Google Play">
                 <Svg d={ICON.grid} size={12} />
               </a>
-              <a href={GONGAJI_LINKS.qursus} target="_blank" rel="noopener noreferrer" aria-label="Qursus by Gongaji">
+              <a href={GONGAJI_LINKS.qursus} target="_blank" rel="noopener noreferrer" aria-label="Qursus by Go Ngaji">
                 <Svg d={ICON.spark} size={12} />
               </a>
             </div>
@@ -92,20 +92,23 @@ export function Footer({
               <span className="gj-new">Live</span>
             </li>
             <li>
-              <a href={GONGAJI_LINKS.playStore} target="_blank" rel="noopener noreferrer">
-                Google Play
+              <a
+                href={variant === "subpage" ? "/artikel" : "#artikel"}
+                onClick={(e) => handleNav(e, variant === "subpage" ? "/artikel" : "#artikel")}
+              >
+                Artikel Islami
               </a>
             </li>
             <li>
-              <a href={GONGAJI_LINKS.appStore} target="_blank" rel="noopener noreferrer">
-                App Store
+              <a href={`${prefix}#faq`} onClick={(e) => handleNav(e, `${prefix}#faq`)}>
+                FAQ
               </a>
             </li>
           </ul>
           <ul>
             <li>
               <a href={`${prefix}#qursus`} onClick={(e) => handleNav(e, `${prefix}#qursus`)}>
-                Pemula 1 – Mahir 2
+                Kelas Qursus
               </a>
             </li>
             <li>
@@ -116,12 +119,7 @@ export function Footer({
             </li>
             <li>
               <a href="/claim-voucher" onClick={(e) => handleNav(e, "/claim-voucher")}>
-                Klaim Voucher QuLib
-              </a>
-            </li>
-            <li>
-              <a href="/claim-voucher-vr" onClick={(e) => handleNav(e, "/claim-voucher-vr")}>
-                Klaim Voucher VR
+                Klaim Voucher
               </a>
             </li>
             <li>
@@ -129,47 +127,30 @@ export function Footer({
                 Panduan Premium App
               </a>
             </li>
-            <li>
-              <a
-                href={variant === "subpage" ? "/artikel" : "#artikel"}
-                onClick={(e) => handleNav(e, variant === "subpage" ? "/artikel" : "#artikel")}
-              >
-                Artikel Islami
-              </a>
-            </li>
           </ul>
           <ul className="gj-foot-col-legal">
-            <li>Qubba Foundation</li>
             <li>
-              <a href={mail}>Kontak Kami</a>
-            </li>
-            <li>
-              <a href="/AboutPatnershipGoNgaji" target="_blank" rel="noopener noreferrer">
-                Kemitraan &amp; Kolaborasi
+              <a href={GONGAJI_LINKS.playStore} target="_blank" rel="noopener noreferrer">
+                Google Play
               </a>
             </li>
             <li>
-              <a href="/PartnershipGuruNgajiGoNgaji" target="_blank" rel="noopener noreferrer">
-                Daftar Guru Ngaji
+              <a href={GONGAJI_LINKS.appStore} target="_blank" rel="noopener noreferrer">
+                App Store
               </a>
             </li>
             <li>
-              <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">
+              <a href="https://info.gongaji.id/privacy-policy" target="_blank" rel="noopener noreferrer">
                 Kebijakan Privasi
               </a>
             </li>
             <li>
-              <a href="/term" target="_blank" rel="noopener noreferrer">
+              <a href="https://info.gongaji.id/term" target="_blank" rel="noopener noreferrer">
                 Syarat &amp; Ketentuan
               </a>
             </li>
-            <li>
-              <a href="/term-condition-claim-voucher" target="_blank" rel="noopener noreferrer">
-                S&amp;K Klaim Voucher
-              </a>
-            </li>
           </ul>
-          <p className="gj-copy">© 2026 Gongaji. Semua hak dilindungi.</p>
+          <p className="gj-copy">© 2026 Go Ngaji · Yayasan Quran Bina Bangsa. Semua hak dilindungi.</p>
         </div>
       </footer>
     </>

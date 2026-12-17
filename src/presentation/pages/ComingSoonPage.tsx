@@ -144,3 +144,4 @@ export function ComingSoonPage({ dark, onToggleDark, onNavigate }: ComingSoonPag
     </div>
   )
 }
+

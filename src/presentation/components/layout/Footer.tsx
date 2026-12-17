@@ -100,6 +100,11 @@ export function Footer({
               </a>
             </li>
             <li>
+              <a href="/tebar-mushaf" onClick={(e) => handleNav(e, "/tebar-mushaf")}>
+                Tebar Mushaf <span className="gj-new">Wakaf</span>
+              </a>
+            </li>
+            <li>
               <a href={GONGAJI_LINKS.playStore} target="_blank" rel="noopener noreferrer">
                 Google Play
               </a>
@@ -123,8 +128,23 @@ export function Footer({
               </a>
             </li>
             <li>
-              <a href={`${prefix}#donasiqu`} onClick={(e) => handleNav(e, `${prefix}#donasiqu`)}>
-                Program DonasiQu <span className="gj-soon">Segera</span>
+              <a href="/claim-voucher" onClick={(e) => handleNav(e, "/claim-voucher")}>
+                Klaim Voucher QuLib
+              </a>
+            </li>
+            <li>
+              <a href="/claim-voucher-vr" onClick={(e) => handleNav(e, "/claim-voucher-vr")}>
+                Klaim Voucher VR
+              </a>
+            </li>
+            <li>
+              <a href="/claim-voucher-premium" onClick={(e) => handleNav(e, "/claim-voucher-premium")}>
+                Upgrade Premium
+              </a>
+            </li>
+            <li>
+              <a href="/coming-soon" onClick={(e) => handleNav(e, "/coming-soon")}>
+                Segera Hadir <span className="gj-soon">Info</span>
               </a>
             </li>
             <li>
@@ -142,8 +162,30 @@ export function Footer({
               <a href={mail}>Kontak Kami</a>
             </li>
             <li>
-              Kemitraan <span className="gj-soon">Mitra</span>
-              Kemitraan &amp; Kolaborasi
+              <a href="/AboutPatnershipGoNgaji" target="_blank" rel="noopener noreferrer">
+                Kemitraan &amp; Kolaborasi
+              </a>{" "}
+              <span className="gj-soon">Mitra</span>
+            </li>
+            <li>
+              <a href="/PartnershipGuruNgajiGoNgaji" target="_blank" rel="noopener noreferrer">
+                Daftar Guru Ngaji
+              </a>
+            </li>
+            <li>
+              <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">
+                Kebijakan Privasi
+              </a>
+            </li>
+            <li>
+              <a href="/term" target="_blank" rel="noopener noreferrer">
+                Syarat &amp; Ketentuan
+              </a>
+            </li>
+            <li>
+              <a href="/term-condition-claim-voucher" target="_blank" rel="noopener noreferrer">
+                S&amp;K Klaim Voucher
+              </a>
             </li>
           </ul>
           <p className="gj-copy">© 2026 Gongaji. Semua hak dilindungi.</p>

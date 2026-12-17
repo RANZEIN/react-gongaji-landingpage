@@ -390,3 +390,4 @@ export function ClaimVoucherPage({ mode, dark, onToggleDark, onNavigate }: Claim
     </div>
   )
 }
+

@@ -114,7 +114,7 @@ export function LandingPage({
 
       <QursusPricingSection />
 
-      <DonasiQuSection asset={asset} campaigns={campaigns} />
+      <DonasiQuSection asset={asset} campaigns={campaigns} onNavigate={onNavigate} />
 
       <FeaturedArticlesSection asset={asset} articles={articles} onNavigate={onNavigate} />
 
@@ -129,7 +129,7 @@ export function LandingPage({
 
       <DownloadSplitSection asset={asset} />
 
-      <Footer variant="landing" email={email} />
+      <Footer variant="landing" email={email} onNavigate={onNavigate} />
     </div>
   )
 }

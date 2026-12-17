@@ -1,3 +1,5 @@
+import type { MouseEvent } from "react"
+import { isPlainLeftClick } from "@/application/hooks/useRouter"
 import type { DonasiQuCampaign } from "@/domain/entities/ecosystem"
 import { DownloadDropdown } from "@/presentation/components/ui/DownloadDropdown"
 import { StackedEmptyState } from "@/presentation/components/ui/EmptyState"
@@ -6,9 +8,17 @@ import { RevealWords } from "@/presentation/components/ui/RevealWords"
 export interface DonasiQuSectionProps {
   asset: (rel: string) => string
   campaigns: readonly DonasiQuCampaign[]
+  onNavigate?: (to: string) => void
 }
 
-export function DonasiQuSection({ asset, campaigns }: DonasiQuSectionProps) {
+export function DonasiQuSection({ asset, campaigns, onNavigate }: DonasiQuSectionProps) {
+  const handleMushafClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (onNavigate && isPlainLeftClick(e)) {
+      e.preventDefault()
+      onNavigate("/tebar-mushaf")
+    }
+  }
+
   return (
     <section id="donasiqu" className="gj-sec gj-donasiqu" aria-label="DonasiQu by Gongaji">
       <div className="gj-wrap">
@@ -38,7 +48,12 @@ export function DonasiQuSection({ asset, campaigns }: DonasiQuSectionProps) {
               <span>Sedekah Rutin</span>
               <span>Laporan Terbuka</span>
             </div>
-            <DownloadDropdown variant="pill" label="Ikuti Kabarnya di App" align="start" placement="top" />
+            <div className="gj-dqs-actions">
+              <DownloadDropdown variant="pill" label="Ikuti Kabarnya di App" align="start" placement="top" />
+              <a href="/tebar-mushaf" className="gj-dqs-link" onClick={handleMushafClick}>
+                Program Tebar Mushaf →
+              </a>
+            </div>
             <img
               src={asset("media/donasiqu-program.webp")}
               alt="Ilustrasi sedekah dan wakaf DonasiQu by Gongaji"

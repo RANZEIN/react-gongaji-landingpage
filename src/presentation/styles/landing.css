@@ -2044,10 +2044,6 @@
   align-items: stretch;
 }
 
-.gj-dqs-grid.is-single {
-  grid-template-columns: 1fr;
-}
-
 .gj-dqs-hero {
   position: relative;
   border-radius: 16px;
@@ -2262,6 +2258,13 @@
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.01em;
+}
+
+.gj-dqs-desc {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--mute);
+  margin: 0;
 }
 
 .gj-dqs-bar {

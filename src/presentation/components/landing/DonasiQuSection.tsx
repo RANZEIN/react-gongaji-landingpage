@@ -7,6 +7,38 @@ export interface DonasiQuSectionProps {
   campaigns: readonly DonasiQuCampaign[]
 }
 
+interface DonasiQuChannel {
+  id: string
+  category: string
+  title: string
+  description: string
+  icon: string
+}
+
+const DONASIQU_CHANNELS: readonly DonasiQuChannel[] = [
+  {
+    id: "sedekah-rutin",
+    category: "SEDEKAH RUTIN",
+    title: "Sedekah Subuh & Jumat",
+    description: "Salurkan infak harian langsung dari aplikasi dengan pencatatan riwayat yang rapi.",
+    icon: "icons/donasi.webp",
+  },
+  {
+    id: "wakaf-zakat",
+    category: "WAKAF & ZAKAT",
+    title: "Wakaf Produktif & Zakat",
+    description: "Hitung kewajiban zakat dan salurkan wakaf kebaikan ke program yang terverifikasi.",
+    icon: "icons/kalkulator-zakat.webp",
+  },
+  {
+    id: "transparansi",
+    category: "TRANSPARANSI",
+    title: "Laporan Penyaluran Terbuka",
+    description: "Pantau status penghimpunan dan penyaluran dana bersama Yayasan Quran Bina Bangsa.",
+    icon: "icons/qurban.webp",
+  },
+]
+
 export function DonasiQuSection({ asset, campaigns }: DonasiQuSectionProps) {
   return (
     <section id="donasiqu" className="gj-sec gj-donasiqu" aria-label="DonasiQu by Gongaji">
@@ -25,18 +57,13 @@ export function DonasiQuSection({ asset, campaigns }: DonasiQuSectionProps) {
           </p>
         </div>
 
-        <div className={"gj-dqs-grid" + (campaigns.length === 0 ? " is-single" : "")}>
+        <div className="gj-dqs-grid">
           <div className="gj-dqs-hero" data-rv>
             <span className="gj-dqs-pill">Segera Hadir</span>
             <h3>Salurkan kebaikan lebih aman &amp; transparan</h3>
             <p>
               Mulai dari sedekah Subuh, sedekah Jumat, hingga wakaf—semua laporan penyaluran bisa kamu pantau langsung dari aplikasi.
             </p>
-            <div className="gj-dqs-chips">
-              <span>Sedekah Subuh &amp; Jumat</span>
-              <span>Wakaf &amp; Zakat</span>
-              <span>Laporan Terbuka</span>
-            </div>
             <div className="gj-dqs-actions">
               <DownloadDropdown variant="pill" label="Ikuti Kabarnya di Go Ngaji" align="start" placement="top" />
             </div>
@@ -78,7 +105,25 @@ export function DonasiQuSection({ asset, campaigns }: DonasiQuSectionProps) {
                 </article>
               ))}
             </div>
-          ) : null}
+          ) : (
+            <div className="gj-dqs-list" data-rv>
+              {DONASIQU_CHANNELS.map((channel) => (
+                <article key={channel.id} className="gj-dqs-item">
+                  <div className="gj-dqs-thumb is-icon">
+                    <img src={asset(channel.icon)} alt={channel.title} width={76} height={76} loading="lazy" decoding="async" />
+                  </div>
+                  <div className="gj-dqs-body">
+                    <div className="gj-dqs-meta">
+                      <span>{channel.category}</span>
+                      <small>Segera Hadir</small>
+                    </div>
+                    <h4>{channel.title}</h4>
+                    <p className="gj-dqs-desc">{channel.description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>

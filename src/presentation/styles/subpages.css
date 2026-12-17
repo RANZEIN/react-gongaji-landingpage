@@ -72,15 +72,77 @@
   gap: 16px;
 }
 
+.gj-claim-left h1,
+.gj-cs-left h1,
+.gj-tm-head h1 {
+  font-size: clamp(32px, 3.8vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.gj-sub-lead {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--mute);
+  max-width: 460px;
+}
+
+/* Voucher Pass Summary Card */
+.gj-voucher-pass {
+  border-radius: var(--r-card, 16px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.gj-voucher-pass-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.gj-voucher-pass-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px 18px;
+}
+
+.gj-voucher-pass-meta div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.gj-voucher-pass-meta small {
+  font-size: 11px;
+  color: var(--mute);
+}
+
+.gj-voucher-pass-meta strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
 .gj-claim-testi {
-  margin-top: 12px;
-  padding: 22px;
-  border-radius: 16px;
+  margin-top: 4px;
+  padding: 20px;
+  border-radius: var(--r-card, 16px);
   background: var(--card);
   border: 1px solid var(--line);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .gj-claim-stars {
@@ -190,6 +252,7 @@
 .gj-field input:focus,
 .gj-field select:focus {
   border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(81, 69, 185, 0.14);
 }
 
 .gj-terms-note {
@@ -445,7 +508,7 @@
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--blue), #7b6ef6);
+  background: var(--blue);
 }
 
 .gj-cs-notif {
@@ -484,11 +547,12 @@
 
 .gj-cs-notif-ok {
   padding: 12px 14px;
-  border-radius: 12px;
-  background: rgba(166, 232, 193, 0.25);
-  border: 1px solid rgba(15, 91, 56, 0.22);
+  border-radius: var(--r-inner, 10px);
+  background: var(--bg);
+  border: 1px solid var(--blue);
   font-size: 12.5px;
   line-height: 1.5;
+  color: var(--ink);
 }
 
 .gj-cs-foot {
@@ -523,9 +587,10 @@
 
 .gj-tm-hero {
   position: relative;
-  border-radius: 18px;
-  padding: clamp(22px, 3vw, 32px);
-  background: radial-gradient(circle at 82% 20%, rgba(255, 218, 3, 0.22), transparent 52%), linear-gradient(150deg, #3a3286 0%, #5145b9 100%);
+  border-radius: var(--r-card, 16px);
+  padding: clamp(22px, 3vw, 30px);
+  background: var(--blue);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   color: #fff;
   display: flex;
   align-items: center;
@@ -534,10 +599,10 @@
 }
 
 .gj-tm-hero img {
-  width: 128px;
-  height: 152px;
+  width: 124px;
+  height: 148px;
   object-fit: cover;
-  border-radius: 12px;
+  border-radius: var(--r-inner, 10px);
   flex: none;
 }
 
@@ -569,7 +634,7 @@
 .gj-tm-story {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--r-card, 16px);
   padding: clamp(20px, 3vw, 28px);
   display: flex;
   flex-direction: column;
@@ -582,10 +647,10 @@
 }
 
 .gj-tm-quote {
-  padding: 14px 18px;
-  border-left: 3px solid var(--blue);
+  padding: 16px 18px;
+  border: 1px solid var(--line);
   background: var(--bg);
-  border-radius: 0 12px 12px 0;
+  border-radius: var(--r-inner, 10px);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -794,7 +859,8 @@
 }
 
 @media (max-width: 767px) {
-  .gj-input-row {
+  .gj-input-row,
+  .gj-voucher-pass-meta {
     grid-template-columns: 1fr;
   }
 

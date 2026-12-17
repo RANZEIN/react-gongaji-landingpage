@@ -20,6 +20,10 @@ interface ModeConfig {
   headingLead: string
   headingHighlight: string
   headingTail: string
+  leadDesc: string
+  passLabel: string
+  duration: string
+  eligibility: string
   badge: string
   formTitle: string
   formDesc: string
@@ -33,6 +37,10 @@ const CLAIM_MODES: Record<ClaimVoucherMode, ModeConfig> = {
     headingLead: "Voucher aktivasi ",
     headingHighlight: "QuLib Premium",
     headingTail: " selama 1 tahun",
+    leadDesc: "Nikmati akses penuh ke 300+ buku Islami di QuLib langsung dari akun Gongaji kamu.",
+    passLabel: "QuLib Premium Pass",
+    duration: "1 Tahun",
+    eligibility: "Mushaf Syaamil",
     badge: "Promo Terbatas",
     formTitle: "Khusus pemilik varian Mushaf Syaamil",
     formDesc: "Isi data diri di bawah untuk mengaktifkan akses QuLib Premium secara gratis.",
@@ -45,6 +53,10 @@ const CLAIM_MODES: Record<ClaimVoucherMode, ModeConfig> = {
     headingLead: "Voucher aktivasi ",
     headingHighlight: "Virtual Reality",
     headingTail: " selama 3 bulan",
+    leadDesc: "Pelajari tata cara manasik Haji dan Umrah secara interaktif melalui simulasi Virtual Reality.",
+    passLabel: "VR Manasik Pass",
+    duration: "3 Bulan",
+    eligibility: "Edisi Haji & Umrah",
     badge: "Promo Terbatas",
     formTitle: "Khusus pemilik Mushaf Syaamil Haji & Umrah",
     formDesc: "Isi data diri di bawah untuk mendapatkan akses simulasi Virtual Reality Haji & Umrah gratis.",
@@ -210,7 +222,27 @@ export function ClaimVoucherPage({ mode, dark, onToggleDark, onNavigate }: Claim
                 <span className="gj-accent-purple">{cfg.headingHighlight}</span>
                 {cfg.headingTail}
               </h1>
-              <span className="gj-sub-badge is-gold">{cfg.badge}</span>
+              <p className="gj-sub-lead">{cfg.leadDesc}</p>
+              <div className="gj-voucher-pass">
+                <div className="gj-voucher-pass-bar">
+                  <span>{cfg.passLabel}</span>
+                  <span>{cfg.badge}</span>
+                </div>
+                <div className="gj-voucher-pass-meta">
+                  <div>
+                    <small>Masa Aktif</small>
+                    <strong>{cfg.duration}</strong>
+                  </div>
+                  <div>
+                    <small>Khusus Pemilik</small>
+                    <strong>{cfg.eligibility}</strong>
+                  </div>
+                  <div>
+                    <small>Pengiriman Kode</small>
+                    <strong>Maks. 24 Jam</strong>
+                  </div>
+                </div>
+              </div>
               <TestimonialRotatorCard />
             </div>
 

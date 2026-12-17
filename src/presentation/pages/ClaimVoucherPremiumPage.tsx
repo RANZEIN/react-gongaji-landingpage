@@ -93,7 +93,29 @@ export function ClaimVoucherPremiumPage({
               <h1 className="gj-h2">
                 Silakan tingkatkan ke <span className="gj-accent-purple">Premium</span> lewat aplikasi
               </h1>
-              <span className="gj-sub-badge is-mint">Tersedia di iOS &amp; Android</span>
+              <p className="gj-sub-lead">
+                Akses seluruh buku QuLib, audio qari, dan fitur belajar tanpa batas langsung dari perangkatmu.
+              </p>
+              <div className="gj-voucher-pass">
+                <div className="gj-voucher-pass-bar">
+                  <span>Gongaji App Premium</span>
+                  <span>iOS &amp; Android</span>
+                </div>
+                <div className="gj-voucher-pass-meta">
+                  <div>
+                    <small>Aktivasi</small>
+                    <strong>Dalam Aplikasi</strong>
+                  </div>
+                  <div>
+                    <small>Perpustakaan</small>
+                    <strong>300+ Buku QuLib</strong>
+                  </div>
+                  <div>
+                    <small>Sinkronisasi</small>
+                    <strong>Semua Perangkat</strong>
+                  </div>
+                </div>
+              </div>
               <TestimonialRotatorCard />
             </div>
 

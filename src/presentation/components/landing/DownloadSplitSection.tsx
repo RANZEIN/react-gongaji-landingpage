@@ -1,4 +1,5 @@
 import { GONGAJI_LINKS } from "@/infrastructure/config/gongajiConfig"
+import { QursusLogoIcon } from "@/presentation/components/ui/BrandLogo"
 import { ICON, Svg } from "@/presentation/components/ui/Icon"
 import { IPhoneFrame } from "@/presentation/components/ui/PhoneMockup"
 
@@ -59,7 +60,7 @@ export function DownloadSplitSection({ asset }: DownloadSplitSectionProps) {
             </IPhoneFrame>
           </div>
           <div className="gj-duo-copy">
-            <Svg d={ICON.spark} size={14} />
+            <QursusLogoIcon size={16} />
             <h3 className="gj-h3">
               Mulai Belajar
               <br />

@@ -1,6 +1,7 @@
 import { GONGAJI_LINKS } from "@/infrastructure/config/gongajiConfig"
 import { DownloadDropdown } from "@/presentation/components/ui/DownloadDropdown"
 import { StackedEmptyState } from "@/presentation/components/ui/EmptyState"
+import { QursusLogoIcon } from "@/presentation/components/ui/BrandLogo"
 import { ICON, Svg } from "@/presentation/components/ui/Icon"
 import { PhoneMockup, IPhoneFrame } from "@/presentation/components/ui/PhoneMockup"
 import { RevealWords } from "@/presentation/components/ui/RevealWords"
@@ -51,7 +52,7 @@ export function EcosystemBentoSection({ asset }: EcosystemBentoSectionProps) {
                   meta="5–8 Peserta"
                 />
                 <span className="gj-label">
-                  <Svg d={ICON.spark} size={10} stroke={2} /> Qursus by Gongaji · Ikhwan &amp; Akhwat Terpisah
+                  <QursusLogoIcon size={11} /> Qursus by Gongaji · Ikhwan &amp; Akhwat Terpisah
                 </span>
                 <h3 className="gj-h4">Qursus — Belajar Terbimbing</h3>
                 <p className="gj-small">

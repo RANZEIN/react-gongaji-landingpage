@@ -1,6 +1,7 @@
 import type { MouseEvent } from "react"
 import { handleInternalNav } from "@/application/hooks/useRouter"
 import { GONGAJI_LINKS } from "@/infrastructure/config/gongajiConfig"
+import { QursusLogoIcon } from "@/presentation/components/ui/BrandLogo"
 import { DownloadDropdown } from "@/presentation/components/ui/DownloadDropdown"
 import { ICON, Svg } from "@/presentation/components/ui/Icon"
 
@@ -74,7 +75,7 @@ export function Footer({
                 <Svg d={ICON.grid} size={12} />
               </a>
               <a href={GONGAJI_LINKS.qursus} target="_blank" rel="noopener noreferrer" aria-label="Qursus by Go Ngaji">
-                <Svg d={ICON.spark} size={12} />
+                <QursusLogoIcon size={13} />
               </a>
             </div>
           </div>

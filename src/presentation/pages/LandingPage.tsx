@@ -90,8 +90,6 @@ export function LandingPage({
         />
       ) : null}
 
-      <TrustMarqueeSection asset={asset} />
-
       <PhilosophySection
         height={height}
         asset={asset}
@@ -104,6 +102,8 @@ export function LandingPage({
       />
 
       <FeatureBandsSection asset={asset} bandsRef={refs.bands} bandARef={refs.bandA} bandBRef={refs.bandB} />
+
+      <TrustMarqueeSection asset={asset} />
 
       <EcosystemBentoSection asset={asset} />
 

@@ -98,9 +98,9 @@ export function EcosystemBentoSection({ asset }: EcosystemBentoSectionProps) {
                   <small>Satu Ekosistem</small>
                   <b>#JadiLebihMudah</b>
                   <div className="gj-ph-pills">
-                    <span>Go Ngaji App</span>
+                    <span>Go Ngaji</span>
                     <span>Qursus</span>
-                    <span>Qu-Lib</span>
+                    <span>DonasiQu</span>
                   </div>
                 </div>
                 <div className="gj-ph-qulib">
@@ -111,8 +111,8 @@ export function EcosystemBentoSection({ asset }: EcosystemBentoSectionProps) {
                   </div>
                 </div>
                 <div className="gj-ph-foot">
-                  <em>Bersama Qubba Foundation</em>
-                  <small>Go Ngaji App · Qursus · Qu-Lib</small>
+                  <em>Bersama Go Ngaji</em>
+                  <small>Teman Ibadah Harianmu.</small>
                 </div>
               </IPhoneFrame>
             </article>

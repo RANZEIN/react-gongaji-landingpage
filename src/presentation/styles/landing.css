@@ -1032,11 +1032,9 @@
 .gj-logos-track {
   display: flex;
   width: max-content;
-  animation: gj-marq 30s linear infinite;
-}
-
-.gj-logos-track.is-paused {
-  animation-play-state: paused;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  animation: gj-marq 28s linear infinite;
 }
 
 .gj-logos-half {
@@ -1112,6 +1110,10 @@
 }
 
 @keyframes gj-marq {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
   to {
     transform: translate3d(-50%, 0, 0);
   }

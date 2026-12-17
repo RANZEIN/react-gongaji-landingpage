@@ -1,6 +1,5 @@
 "use client"
 
-import { useEffect, useRef } from "react"
 import { PARTNER_LOGOS } from "@/infrastructure/content/landingContent"
 import { RevealWords } from "@/presentation/components/ui/RevealWords"
 
@@ -9,26 +8,8 @@ export interface TrustMarqueeSectionProps {
 }
 
 export function TrustMarqueeSection({ asset }: TrustMarqueeSectionProps) {
-  const sectionRef = useRef<HTMLElement>(null)
-  const trackRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const sec = sectionRef.current
-    const track = trackRef.current
-    if (!sec || !track || typeof IntersectionObserver === "undefined") return
-    track.classList.add("is-paused")
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        track.classList.toggle("is-paused", !entry.isIntersecting)
-      },
-      { rootMargin: "120px 0px", threshold: 0 },
-    )
-    io.observe(sec)
-    return () => io.disconnect()
-  }, [])
-
   return (
-    <section ref={sectionRef} className="gj-sec gj-trust" aria-label="Partner Kami">
+    <section className="gj-sec gj-trust" aria-label="Partner Kami">
       <div className="gj-wrap" data-rv>
         <div className="gj-trust-head">
           <div>
@@ -47,7 +28,7 @@ export function TrustMarqueeSection({ asset }: TrustMarqueeSectionProps) {
 
       <div className="gj-wrap">
         <div className="gj-logos" aria-label="Daftar partner Gongaji">
-          <div ref={trackRef} className="gj-logos-track">
+          <div className="gj-logos-track">
             {[0, 1].map((half) => (
               <div key={half} className="gj-logos-half" aria-hidden={half === 1}>
                 {PARTNER_LOGOS.map((partner) => (

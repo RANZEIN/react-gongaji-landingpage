@@ -84,19 +84,13 @@ export function HeroShowcaseSection({
         <div className="gj-deck" aria-hidden="true">
           {DECK1_ASSETS.map((item, i) => {
             if (item.kind === "cutout") {
-              const bgCls =
-                item.theme === "sky"
-                  ? "gj-s1-sky"
-                  : item.theme === "sunburst"
-                    ? "gj-s1-sunburst"
-                    : "gj-s1-rose"
               return (
                 <div
                   key={`${item.path}-${i}`}
                   ref={(el) => {
                     deckRefs.current[i] = el
                   }}
-                  className={"gj-card gj-c1 " + bgCls}
+                  className="gj-card gj-c1 gj-s1-rose"
                 >
                   <img
                     src={asset(item.path)}
@@ -107,9 +101,8 @@ export function HeroShowcaseSection({
                     decoding="async"
                     draggable={false}
                   />
-                  <div className={"gj-s1-phead " + (item.darkText ? "gj-s1-pdark" : "")}>
-                    <span className={"gj-s1-pill " + (item.inkPill ? "gj-s1-pill-ink" : "")}>{item.badge}</span>
-                    {item.sub ? <small>{item.sub}</small> : null}
+                  <div className="gj-s1-phead">
+                    <span className="gj-s1-pill">{item.badge}</span>
                   </div>
                 </div>
               )
@@ -167,7 +160,15 @@ export function HeroShowcaseSection({
             }
             if (item.kind === "showcase") {
               const isMint = item.theme === "mint"
-              const bgCls = isMint ? "gj-s1-mint" : "gj-s1-dark"
+              const isLight = isMint || item.theme === "sunburst"
+              const bgCls =
+                item.theme === "mint"
+                  ? "gj-s1-mint"
+                  : item.theme === "sunburst"
+                    ? "gj-s1-sunburst"
+                    : item.theme === "sky"
+                      ? "gj-s1-sky"
+                      : "gj-s1-dark"
               return (
                 <div
                   key={`${item.badge}-${i}`}
@@ -177,14 +178,14 @@ export function HeroShowcaseSection({
                   className={"gj-card gj-c1 gj-s1 " + bgCls}
                 >
                   <div className="gj-s1-top">
-                    <span className={"gj-s1-pill " + (isMint ? "gj-s1-pill-ink" : "gj-s1-pill-gold")}>
+                    <span className={"gj-s1-pill " + (isLight ? "gj-s1-pill-ink" : item.theme === "dark" ? "gj-s1-pill-gold" : "")}>
                       {item.badge}
                     </span>
                   </div>
-                  <div className={"gj-s1-heroico " + (isMint ? "is-mint" : "")}>
+                  <div className={"gj-s1-heroico " + (isLight ? "is-mint" : "")}>
                     <img src={asset(item.icon)} alt="" width={60} height={60} className="gj-s1-bigico" decoding="async" />
                   </div>
-                  <div className={"gj-s1-copy gj-s1-copy-sm " + (isMint ? "gj-s1-copydark" : "")}>
+                  <div className={"gj-s1-copy gj-s1-copy-sm " + (isLight ? "gj-s1-copydark" : "")}>
                     <b>{item.title}</b>
                     <small>{item.sub}</small>
                   </div>

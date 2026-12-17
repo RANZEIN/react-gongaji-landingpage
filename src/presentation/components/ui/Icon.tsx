@@ -13,6 +13,8 @@ export const ICON = {
   pen: "M4 20l4-1 11-11-3-3L5 16zM14 6l3 3",
   mail: "M3 6h18v12H3zM3 7l9 6 9-6",
   dots: "M5 12h.01M12 12h.01M19 12h.01",
+  menu: "M4 7h16M4 12h16M4 17h12",
+  close: "M6 6l12 12M18 6l-12 12",
   grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
   globe: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18",
   spark: "M12 3v6M12 15v6M3 12h6M15 12h6",

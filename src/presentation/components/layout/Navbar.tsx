@@ -191,48 +191,20 @@ export function Navbar({
           <div className="gj-nav-drop gj-nav-mobile-only">
             <button
               type="button"
-              className="gj-round"
-              aria-label="Menu Program & Navigasi"
+              className={"gj-round" + (isProgramRoute ? " is-current" : "")}
+              aria-label="Lihat semua program & fitur"
               aria-expanded={openMenu === "mobile"}
               aria-haspopup="menu"
               onClick={() => setOpenMenu((prev) => (prev === "mobile" ? null : "mobile"))}
             >
-              <Svg d={ICON.grid} size={14} />
+              <Svg d={openMenu === "mobile" ? ICON.close : ICON.menu} size={15} />
             </button>
             {openMenu === "mobile" ? (
-              <div className="gj-nav-menu is-mobile" role="menu" aria-label="Menu Navigasi dan Program">
+              <div className="gj-nav-menu is-mobile" role="menu" aria-label="Program dan Layanan Gongaji">
                 <div className="gj-nav-menu-head">
-                  <span>Menu &amp; Program</span>
-                  <small>Gongaji</small>
+                  <span>Program &amp; Layanan</span>
+                  <small>4 layanan</small>
                 </div>
-                <div className="gj-nav-menu-sec">Bagian Halaman</div>
-                <div className="gj-nav-mobile-pills">
-                  {NAV_ITEMS.map((item) => {
-                    const isMail = item.href.startsWith("mailto:")
-                    const target =
-                      variant === "subpage"
-                        ? item.label === "Artikel"
-                          ? "/artikel"
-                          : isMail
-                            ? item.href
-                            : "/" + item.href
-                        : item.href
-                    const pillActive = variant === "subpage" && item.label === "Artikel" && isArticleRoute
-                    return (
-                      <a
-                        key={item.label}
-                        href={target}
-                        role="menuitem"
-                        aria-current={pillActive ? "page" : undefined}
-                        className={"gj-nav-mobile-pill" + (pillActive ? " is-current" : "")}
-                        onClick={(e) => handleNav(e, target)}
-                      >
-                        {item.label}
-                      </a>
-                    )
-                  })}
-                </div>
-                <div className="gj-nav-menu-sec">Program &amp; Layanan</div>
                 <div className="gj-nav-menu-list">{renderProgramItems()}</div>
               </div>
             ) : null}

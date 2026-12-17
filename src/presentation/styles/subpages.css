@@ -892,6 +892,10 @@
 }
 
 @media (max-width: 767px) {
+  .gj-submain {
+    padding-top: 96px;
+  }
+
   .gj-input-row {
     grid-template-columns: 1fr;
   }
@@ -934,6 +938,10 @@
 
   .gj-tm-stat {
     padding: 12px 10px;
+  }
+
+  .gj-tm-stat b {
+    font-size: 19px;
   }
 
   .gj-cs-notif-row {

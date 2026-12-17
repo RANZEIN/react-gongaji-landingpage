@@ -29,7 +29,7 @@ export function FeatureBandsSection({ asset, bandsRef, bandARef, bandBRef }: Fea
           <GongajiMarkIcon size={18} />
         </span>
         <h2 className="gj-h2 gj-center">
-          <RevealWords parts={["Di temani 25+ fitur ibadah", "\n", "dalam satu aplikasi"]} />
+          <RevealWords parts={["Ditemani 25+ fitur ibadah", "\n", "dalam satu aplikasi"]} />
         </h2>
         <p className="gj-small gj-center">
           <RevealWords

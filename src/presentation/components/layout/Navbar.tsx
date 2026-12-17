@@ -197,7 +197,7 @@ export function Navbar({
                 <div className="gj-nav-menu" role="menu" aria-label="Program Ekosistem Gongaji">
                   <div className="gj-nav-menu-head">
                     <span>Program Gongaji</span>
-                    <small>2 program</small>
+                    <small>{PROGRAM_MENU_ITEMS.length} program</small>
                   </div>
                   <div className="gj-nav-menu-list">{renderProgramItems()}</div>
                 </div>
@@ -247,7 +247,7 @@ export function Navbar({
               <div className="gj-nav-menu is-mobile" role="menu" aria-label="Menu Program dan Voucher Gongaji">
                 <div className="gj-nav-menu-head">
                   <span>Program Gongaji</span>
-                  <small>2 program</small>
+                  <small>{PROGRAM_MENU_ITEMS.length} program</small>
                 </div>
                 <div className="gj-nav-menu-list">{renderProgramItems()}</div>
                 <div className="gj-nav-menu-head">

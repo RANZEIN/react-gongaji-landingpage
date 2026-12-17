@@ -42,7 +42,7 @@ export function HeroShowcaseSection({
               Aplikasi kebiasaan ibadah harian untuk membantumu konsisten tilawah, hafalan, dzikir, dan shalat tepat waktu.
             </p>
             <div className="gj-btns gj-fade" style={{ ["--d" as string]: "2.05s" } as CSSProperties}>
-              <DownloadDropdown variant="pill" label="Unduh Gongaji App" align="center" />
+              <DownloadDropdown variant="pill" label="Unduh Go Ngaji" align="center" />
               <a className="gj-ghost" href="#ekosistem">
                 Kenali Go Ngaji
               </a>

@@ -38,7 +38,7 @@ export function Footer({
                 </p>
               </div>
               <div className="gj-sub-cta-btns">
-                <DownloadDropdown variant="pill-white" label="Unduh Gongaji App" align="start" />
+                <DownloadDropdown variant="pill-white" label="Unduh Go Ngaji" align="start" />
                 <a className="gj-btn-outline-w" href={GONGAJI_LINKS.qursus} target="_blank" rel="noopener noreferrer">
                   Kenali Qursus
                 </a>
@@ -81,7 +81,7 @@ export function Footer({
           <ul>
             <li>
               <a href={`${prefix}#fitur`} onClick={(e) => handleNav(e, `${prefix}#fitur`)}>
-                Gongaji App
+                Go Ngaji App
               </a>
             </li>
             <li>

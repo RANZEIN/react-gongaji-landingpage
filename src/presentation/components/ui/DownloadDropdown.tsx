@@ -19,7 +19,7 @@ export interface DownloadDropdownProps {
 /** Direct download CTA that automatically routes to Google Play or App Store based on device OS. */
 export function DownloadDropdown({
   variant = "pill",
-  label = "Unduh Gongaji App",
+  label = "Unduh Go Ngaji",
   className = "",
   ariaLabel,
 }: DownloadDropdownProps) {
@@ -35,7 +35,7 @@ export function DownloadDropdown({
           : "gj-btn gj-dl-link"
 
   const resolvedAriaLabel =
-    ariaLabel || (variant === "icon" ? `Unduh Gongaji App di ${store.storeName}` : undefined)
+    ariaLabel || (variant === "icon" ? `Unduh Go Ngaji di ${store.storeName}` : undefined)
 
   return (
     <a

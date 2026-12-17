@@ -52,7 +52,7 @@ export function PhilosophySection({
             <span className="gj-chip gj-sw">
               <img src={asset("icons/tafsir.webp")} alt="" width={44} height={44} loading="lazy" decoding="async" />
             </span>{" "}
-            <span className="gj-sw">Gongaji App</span>
+            <span className="gj-sw">Go Ngaji</span>
             <br />
             {"hadir menemani setiap".split(" ").map((w, i) => (
               <span key={"c" + i}>
@@ -78,7 +78,7 @@ export function PhilosophySection({
           <div className="gj-folder-tab">
             <span>Aplikasi</span>
             <b>
-              <i className="gj-dot" /> Gongaji App
+              <i className="gj-dot" /> Go Ngaji
             </b>
           </div>
           <div className="gj-folder-bar">

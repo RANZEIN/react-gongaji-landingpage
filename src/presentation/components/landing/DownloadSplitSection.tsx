@@ -25,7 +25,7 @@ export function DownloadSplitSection({ asset }: DownloadSplitSectionProps) {
             <h3 className="gj-h3">
               Unduh
               <br />
-              <span>Gongaji App</span>
+              <span>Go Ngaji</span>
             </h3>
             <p className="gj-small">Gratis di Google Play &amp; App Store. Mulai jaga kebiasaan tilawahmu hari ini.</p>
             <div className="gj-store-row">

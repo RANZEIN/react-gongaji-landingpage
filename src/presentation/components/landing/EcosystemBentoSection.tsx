@@ -33,13 +33,13 @@ export function EcosystemBentoSection({ asset }: EcosystemBentoSectionProps) {
                 meta="4.8★"
               />
               <span className="gj-label">
-                <Svg d={ICON.download} size={10} stroke={2} /> Gongaji App · Tilawah &amp; Ibadah
+                <Svg d={ICON.download} size={10} stroke={2} /> Go Ngaji · Tilawah &amp; Ibadah
               </span>
-              <h3 className="gj-h4">Go Ngaji App — Kebiasaan Ibadah</h3>
+              <h3 className="gj-h4">Go Ngaji — Kebiasaan Ibadah</h3>
               <p className="gj-small">
                 Mushaf digital (tilawah, per ayat, perkata), pelacak target tilawah &amp; hafalan, jadwal shalat sesuai lokasi, serta 300+ buku di Qu-Lib.
               </p>
-              <DownloadDropdown variant="chip" label="Unduh Gongaji App" align="start" />
+              <DownloadDropdown variant="chip" label="Unduh Go Ngaji" align="start" />
             </article>
 
             <article className="gj-bcard gj-img" data-rv>

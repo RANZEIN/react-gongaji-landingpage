@@ -73,7 +73,7 @@ export function ClaimVoucherPremiumPage({
               </p>
               <div className="gj-voucher-pass">
                 <div className="gj-voucher-pass-bar">
-                  <span>Gongaji App Premium</span>
+                  <span>Go Ngaji Premium</span>
                   <span>iOS &amp; Android</span>
                 </div>
                 <div className="gj-voucher-pass-meta">
@@ -115,7 +115,7 @@ export function ClaimVoucherPremiumPage({
               </ol>
 
               <div className="gj-upgrade-actions">
-                <DownloadDropdown variant="pill" label="Unduh Gongaji App" align="start" />
+                <DownloadDropdown variant="pill" label="Unduh Go Ngaji" align="start" />
               </div>
             </div>
           </section>

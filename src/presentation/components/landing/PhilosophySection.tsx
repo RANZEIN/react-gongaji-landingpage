@@ -130,7 +130,7 @@ export function PhilosophySection({
                     App
                   </b>
                   <small>4.8★ · Ibadah Harian</small>
-                  <p>Mushaf digital, target tilawah &amp; hafalan, audio murottal, Qu-Lib, &amp; jadwal shalat.</p>
+                  <p>Mushaf digital, target tilawah &amp; hafalan, tafsir, hadits, hingga kalkulator zakat.</p>
                 </div>
               )
             }

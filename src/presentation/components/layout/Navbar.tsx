@@ -13,6 +13,14 @@ const PROGRAM_MENU_ITEMS = [
     desc: "Kelas mengaji live terbimbing pengajar",
     href: "#qursus",
     icon: ICON.spark,
+    soon: false,
+  },
+  {
+    label: "DonasiQu",
+    desc: "Kanal sedekah, zakat & wakaf transparan",
+    href: "#donasiqu",
+    icon: ICON.heart,
+    soon: true,
   },
 ] as const
 
@@ -93,6 +101,28 @@ export function Navbar({
 
     const renderProgramItems = () =>
       PROGRAM_MENU_ITEMS.map((entry) => {
+        if (entry.soon) {
+          return (
+            <div
+              key={entry.label}
+              role="menuitem"
+              aria-disabled="true"
+              className="gj-nav-menu-item is-soon"
+            >
+              <span className="gj-nav-menu-ico" aria-hidden="true">
+                <Svg d={entry.icon} size={15} />
+              </span>
+              <span className="gj-nav-menu-body">
+                <span className="gj-nav-menu-row">
+                  <strong>{entry.label}</strong>
+                  <span className="gj-nav-soon">Segera Hadir</span>
+                </span>
+                <small>{entry.desc}</small>
+              </span>
+            </div>
+          )
+        }
+
         const target = variant === "subpage" ? "/" + entry.href : entry.href
         return (
           <a

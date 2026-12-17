@@ -352,6 +352,37 @@
   color: var(--blue);
 }
 
+.gj-nav-menu-item.is-soon {
+  opacity: 0.72;
+  cursor: default;
+}
+
+.gj-nav-menu-item.is-soon:hover {
+  background: transparent;
+}
+
+.gj-nav-menu-item.is-soon:hover .gj-nav-menu-ico {
+  background: var(--bg);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.gj-nav-soon {
+  font-size: 9.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(81, 69, 185, 0.12);
+  color: var(--blue);
+  letter-spacing: 0.01em;
+}
+
+.dark .gj-nav-soon,
+.gj-dark .gj-nav-soon {
+  background: rgba(171, 166, 222, 0.16);
+  color: #aba6de;
+}
+
 .gj-nav-menu-row {
   display: flex;
   align-items: center;

@@ -55,7 +55,7 @@ export function Footer({
               Sahabat Perjalanan Al-Qur’an. <span className="gj-foot-dots">#JadiLebihMudah</span>
             </h2>
             <p className="gj-small">
-              Jl. Babakan Sari 1 No. 71 Kiaracondong, Bandung 40283. DonasiQu dikelola oleh Yayasan Quran Bina Bangsa (Qubba Foundation).
+              Jl. Babakan Sari 1 No. 71 Kiaracondong, Bandung 40283 · Yayasan Quran Bina Bangsa (Qubba Foundation).
             </p>
             <a className="gj-mail" href={mail}>
               {email}

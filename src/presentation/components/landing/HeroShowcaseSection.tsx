@@ -35,11 +35,11 @@ export function HeroShowcaseSection({
       <div ref={pin1Ref} className="gj-pin" style={{ height }}>
         <div ref={heroTextRef} className="gj-hero">
           <h1 className="gj-h1">
-            <RevealWords parts={["Belajar Islam jadi mudah,", "\n", "dalam genggamanmu."]} />
+            <RevealWords parts={["Jalani hari bersama", "\n", "Al-Qur’an."]} />
           </h1>
           <div className="gj-hero-foot">
             <p className="gj-fade" style={{ ["--d" as string]: "1.9s" } as CSSProperties}>
-              Sahabat perjalanan Al-Qur’an-mu. Platform digital Islami terlengkap untuk membaca, menghafal di Gongaji App, belajar terbimbing di Qursus, dan berbagi lewat DonasiQu.
+              Satu aplikasi untuk membaca Al-Qur’an, ikut kelas mengaji di Qursus, dan berbagi kebaikan lewat DonasiQu.
             </p>
             <div className="gj-btns gj-fade" style={{ ["--d" as string]: "2.05s" } as CSSProperties}>
               <DownloadDropdown variant="pill" label="Unduh Gongaji App" align="center" />
@@ -54,14 +54,14 @@ export function HeroShowcaseSection({
 
         <div ref={showTextRef} id="ekosistem" className="gj-show">
           <p className="gj-eyebrow">
-            <RevealWords parts={["TENTANG APLIKASI · SAHABAT PERJALANAN AL-QUR’AN"]} />
+            <RevealWords parts={["TENTANG GONGAJI"]} />
           </p>
           <h2 className="gj-h2 gj-big">
             <RevealWords parts={["Solusi cerdas", "\n", ["belajar Qur’an?", "gj-red"], "\n", "Gongaji jawabannya."]} at={4} />
           </h2>
           <p className="gj-body gj-wrapp">
             <RevealWords
-              parts={["Dirancang untuk anak-anak, remaja, orang tua, hingga guru ngaji agar membaca, menghafal, dan memahami Al-Qur’an terasa lebih interaktif dan bermakna."]}
+              parts={["Untuk anak-anak, remaja, orang tua, hingga guru ngaji—belajar dan menjaga kebiasaan ngaji jadi lebih terarah."]}
               at={12}
             />
           </p>

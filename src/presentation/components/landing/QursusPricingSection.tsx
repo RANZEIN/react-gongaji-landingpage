@@ -25,7 +25,7 @@ export function QursusPricingSection({ onNavigate }: QursusPricingSectionProps) 
           </h2>
           <p className="gj-small gj-wrapp">
             <RevealWords
-              parts={["Biaya seragam untuk semua level (Pemula 1 – Mahir 2). Sudah termasuk kelas live 3 bulan, evaluasi berkala, rapor, dan sertifikat."]}
+              parts={["Satu tarif untuk semua jenjang selama 3 bulan, sudah termasuk evaluasi berkala, rapor progres, dan sertifikat."]}
               at={2}
             />
           </p>

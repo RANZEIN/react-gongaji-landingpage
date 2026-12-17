@@ -62,16 +62,16 @@ export function PhilosophySection({
             <span className="gj-chip gj-sw">
               <img src={asset("mentors/qursus-session.webp")} alt="" width={44} height={44} loading="lazy" decoding="async" />
             </span>{" "}
-            <span className="gj-sw">25+ fitur</span>{" "}
-            <span className="gj-sw">ibadah harian.</span>
+            <span className="gj-sw">Gongaji menemani</span>{" "}
+            <span className="gj-sw">ritme ibadahmu.</span>
           </p>
           <div className="gj-iconrow" aria-hidden="true">
             <Svg d={ICON.book} size={14} />
             <Svg d={ICON.grid} size={14} />
             <Svg d={ICON.heart} size={14} />
           </div>
-          <span className="gj-tag gj-ink gj-t6">Rating 4.8★</span>
-          <span className="gj-tag gj-blue gj-t7">25+ fitur ibadah</span>
+          <span className="gj-tag gj-ink gj-t6">Mudah &amp; Gratis</span>
+          <span className="gj-tag gj-blue gj-t7">Nyaman Setiap Hari</span>
         </div>
 
         <div ref={folderRef} className="gj-folder" aria-hidden="true">
@@ -82,7 +82,7 @@ export function PhilosophySection({
             </b>
           </div>
           <div className="gj-folder-bar">
-            <span>25+ Fitur Tilawah &amp; Ibadah</span>
+            <span>Teman Ibadah Harian</span>
           </div>
         </div>
 
@@ -91,11 +91,11 @@ export function PhilosophySection({
             <GongajiMarkIcon size={20} />
           </span>
           <h2 className="gj-h2 gj-mid">
-            <RevealWords parts={["Semua kebutuhan tilawah", "\n", "dalam satu aplikasi."]} />
+            <RevealWords parts={["Mulai kebiasaan baik,", "\n", "satu ayat setiap hari."]} />
           </h2>
           <p className="gj-small gj-wrapv">
             <RevealWords
-              parts={["Dari mushaf digital, target khatam 30 hari, murottal 11 qari, hingga 300+ buku di Qu-Lib — gratis dan nyaman digunakan setiap hari."]}
+              parts={["Tanpa ribet—cukup buka aplikasi untuk lanjutkan bacaan terakhir, dengarkan murottal, atau catat progres hafalanmu."]}
               at={7}
             />
           </p>

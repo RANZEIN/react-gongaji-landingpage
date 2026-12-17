@@ -40,7 +40,7 @@ export function TrustMarqueeSection({ asset }: TrustMarqueeSectionProps) {
             </h2>
           </div>
           <p className="gj-small gj-trust-desc gj-late">
-            Gongaji bermitra dengan lembaga pendidikan Al-Qur’an dan filantropi Islam untuk memperluas akses belajar mengaji serta penyaluran kebaikan yang amanah.
+            Berkolaborasi dengan lembaga pendidikan Al-Qur’an dan filantropi untuk memperluas akses belajar yang amanah.
           </p>
         </div>
       </div>

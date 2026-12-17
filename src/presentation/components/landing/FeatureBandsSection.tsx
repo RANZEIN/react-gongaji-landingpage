@@ -29,11 +29,11 @@ export function FeatureBandsSection({ asset, bandsRef, bandARef, bandBRef }: Fea
           <GongajiMarkIcon size={18} />
         </span>
         <h2 className="gj-h2 gj-center">
-          <RevealWords parts={["Jelajahi 25+ fitur", "\n", "unggulan Gongaji"]} />
+          <RevealWords parts={["25+ fitur ibadah", "\n", "dalam satu aplikasi"]} />
         </h2>
         <p className="gj-small gj-center">
           <RevealWords
-            parts={["Mushaf tilawah & hafalan, QR Reader mushaf & buku, 300+ buku di Qu-Lib, dzikir harian, hingga simulasi manasik VR Haji & Umrah."]}
+            parts={["Jadwal shalat, arah kiblat, dzikir harian, QR Reader mushaf & buku, hingga simulasi manasik VR."]}
             at={6}
           />
         </p>

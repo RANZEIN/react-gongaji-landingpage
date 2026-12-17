@@ -22,6 +22,8 @@ import { TrustMarqueeSection } from "@/presentation/components/landing/TrustMarq
 import { Footer } from "@/presentation/components/layout/Footer"
 import { Navbar } from "@/presentation/components/layout/Navbar"
 
+const SHOW_GATEWAY_BANNER = false
+
 export interface LandingPageProps {
   height?: string
   email?: string
@@ -76,15 +78,17 @@ export function LandingPage({
         deckRefs={refs.deck}
       />
 
-      <GatewayBannerSection
-        height={height}
-        asset={asset}
-        gateRef={refs.gate}
-        gatePinRef={refs.gatePin}
-        gateTrackRef={refs.gateTrack}
-        subscribeSlide={subscribeGateSlide}
-        onSelectSlide={scrollToGateSlide}
-      />
+      {SHOW_GATEWAY_BANNER ? (
+        <GatewayBannerSection
+          height={height}
+          asset={asset}
+          gateRef={refs.gate}
+          gatePinRef={refs.gatePin}
+          gateTrackRef={refs.gateTrack}
+          subscribeSlide={subscribeGateSlide}
+          onSelectSlide={scrollToGateSlide}
+        />
+      ) : null}
 
       <TrustMarqueeSection asset={asset} />
 

@@ -5,24 +5,24 @@ import { RevealWords } from "@/presentation/components/ui/RevealWords"
 
 const FAQ_ITEMS = [
   {
-    q: "Cara klaim premium untuk pengguna Mushaf Syaamil Qur’an?",
-    a: "Kamu bisa klaim langsung lewat halaman Klaim Voucher di web ini atau melalui aplikasi Go Ngaji: buka menu Langganan, pilih varian Mushaf Syaamil yang dimiliki, lalu pindai QR Code pada mushaf milikmu.",
+    q: "Bagaimana cara klaim voucher Mushaf Syaamil?",
+    a: "Isi formulir di halaman Klaim Voucher pada web ini, atau pindai QR Code mushaf langsung dari menu Langganan di aplikasi Gongaji.",
   },
   {
-    q: "Apakah jadwal kelas Qursus bisa diubah setelah pembayaran?",
-    a: "Setelah pembayaran berhasil, jadwal tidak dapat diubah otomatis melalui sistem. Namun kamu masih bisa menghubungi guru ngaji pendamping untuk mengatur ulang jadwal, maksimal satu kali perubahan.",
+    q: "Apakah jadwal kelas Qursus bisa diubah?",
+    a: "Jadwal tidak berubah otomatis di sistem, tetapi kamu bisa menghubungi guru ngaji untuk mengatur ulang maksimal satu kali.",
   },
   {
-    q: "Kapan laporan penyaluran donasi Tebar Mushaf diperbarui?",
-    a: "Laporan hasil penyaluran donasi Tebar Mushaf diperbarui setiap akhir bulan bersama dokumentasi penyaluran. Kamu dapat memantaunya secara berkala di dalam aplikasi.",
+    q: "Kapan laporan donasi Tebar Mushaf diperbarui?",
+    a: "Laporan dan dokumentasi penyaluran diperbarui setiap akhir bulan dan bisa dipantau langsung di dalam aplikasi.",
   },
   {
-    q: "Bagaimana cara mengakses Virtual Reality Haji dan Umrah?",
-    a: "Fitur simulasi VR Manasik Haji & Umrah dapat diaktifkan gratis selama 3 bulan bagi pemilik Mushaf Syaamil Haji & Umrah melalui halaman Klaim Voucher VR, atau aktif selamanya pada paket Premium di aplikasi.",
+    q: "Bagaimana cara mengakses VR Haji & Umrah?",
+    a: "Pemilik Mushaf Syaamil Haji & Umrah bisa mengaktifkan akses gratis 3 bulan lewat halaman Klaim Voucher VR, atau berlangganan Premium di aplikasi.",
   },
   {
-    q: "QR Reader tidak bisa digunakan, bagaimana solusinya?",
-    a: "Pastikan kamu sudah mengizinkan aplikasi Gongaji untuk mengakses kamera di pengaturan perangkat, lalu pastikan pencahayaan cukup saat memindai QR Code pada mushaf atau buku.",
+    q: "Bagaimana jika QR Reader tidak bisa memindai?",
+    a: "Pastikan izin kamera untuk aplikasi Gongaji sudah aktif di pengaturan HP dan pencahayaan cukup terang saat memindai.",
   },
 ] as const
 

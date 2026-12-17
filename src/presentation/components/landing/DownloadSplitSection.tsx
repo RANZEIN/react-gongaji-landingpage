@@ -27,7 +27,7 @@ export function DownloadSplitSection({ asset }: DownloadSplitSectionProps) {
               <br />
               <span>Gongaji App</span>
             </h3>
-            <p className="gj-small">Gratis di Google Play &amp; App Store dengan rating 4.8★. Mulai jaga kebiasaan tilawahmu hari ini.</p>
+            <p className="gj-small">Gratis di Google Play &amp; App Store. Mulai jaga kebiasaan tilawahmu hari ini.</p>
             <div className="gj-store-row">
               <a
                 className="gj-store-badge"
@@ -65,7 +65,7 @@ export function DownloadSplitSection({ asset }: DownloadSplitSectionProps) {
               <br />
               di Qursus
             </h3>
-            <p className="gj-small">Ikuti asesmen penempatan level, pilih jadwal kelas live grup kecil, dan pantau progres bacaanmu.</p>
+            <p className="gj-small">Ikuti tes penempatan level, pilih jadwal yang pas, dan pantau progres bacaanmu.</p>
             <a className="gj-btn" href={GONGAJI_LINKS.qursus} target="_blank" rel="noopener noreferrer">
               Daftar Qursus
             </a>

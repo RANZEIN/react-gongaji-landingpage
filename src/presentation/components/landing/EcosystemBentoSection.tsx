@@ -18,7 +18,7 @@ export function EcosystemBentoSection({ asset }: EcosystemBentoSectionProps) {
               <RevealWords parts={["EKOSISTEM", ["GONGAJI", "gj-bluew"]]} />
             </p>
             <h2 className="gj-h2 gj-center">
-              <RevealWords parts={["Gongaji App, Qursus,", "\n", "dan DonasiQu"]} at={3} />
+              <RevealWords parts={["Tiga pilar dalam", "\n", "satu ekosistem"]} at={3} />
             </h2>
           </div>
 
@@ -35,9 +35,9 @@ export function EcosystemBentoSection({ asset }: EcosystemBentoSectionProps) {
                 <span className="gj-label">
                   <Svg d={ICON.download} size={10} stroke={2} /> Gongaji App · Tilawah &amp; Ibadah
                 </span>
-                <h3 className="gj-h4">01 — Gongaji App · Teman Tilawah &amp; Ibadah</h3>
+                <h3 className="gj-h4">Gongaji App — Tilawah &amp; Referensi</h3>
                 <p className="gj-small">
-                  Al-Qur’an digital dengan penanda ayat otomatis, target khatam 30 hari, murottal 11 qari, Qu-Lib 300+ buku, serta 25+ fitur ibadah gratis.
+                  Mushaf digital dengan target khatam 30 hari, murottal 11 qari, dan 300+ buku Islami di Qu-Lib.
                 </p>
                 <DownloadDropdown variant="chip" label="Unduh Gongaji App" align="start" />
               </article>
@@ -53,9 +53,9 @@ export function EcosystemBentoSection({ asset }: EcosystemBentoSectionProps) {
                 <span className="gj-label">
                   <Svg d={ICON.spark} size={10} stroke={2} /> Qursus by Gongaji · Ikhwan &amp; Akhwat Terpisah
                 </span>
-                <h3 className="gj-h4">02 — Qursus · Belajar Ngaji Dibimbing Pengajar</h3>
+                <h3 className="gj-h4">Qursus — Kelas Live Interaktif</h3>
                 <p className="gj-small">
-                  Kelas mengaji live berjenjang (Pemula 1 – Mahir 2) bersama pengajar bersertifikat, lengkap dengan evaluasi berkala, rapor progres, dan sertifikat resmi.
+                  Belajar langsung bersama pengajar bersertifikat dalam kelas kecil yang fokus pada bacaan dan tajwid.
                 </p>
                 <a className="gj-chipbtn" href={GONGAJI_LINKS.qursusSignup} target="_blank" rel="noopener noreferrer">
                   Daftar Qursus
@@ -75,9 +75,9 @@ export function EcosystemBentoSection({ asset }: EcosystemBentoSectionProps) {
                     stackTag="DonasiQu"
                   />
                 </div>
-                <h3 className="gj-h4">03 — DonasiQu · Salurkan Kebaikan</h3>
+                <h3 className="gj-h4">DonasiQu — Filantropi Transparan</h3>
                 <p className="gj-small">
-                  Kanal kebaikan dan filantropi bersama Yayasan Quran Bina Bangsa (Qubba Foundation) untuk menyalurkan sedekah, zakat, dan wakaf secara transparan.
+                  Salurkan wakaf mushaf, kafalah guru ngaji, dan aksi kemanusiaan dengan laporan penyaluran yang terbuka.
                 </p>
                 <a className="gj-chipbtn" href="#donasiqu">
                   Info DonasiQu →

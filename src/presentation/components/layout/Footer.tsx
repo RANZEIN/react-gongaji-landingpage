@@ -92,6 +92,18 @@ export function Footer({
               <span className="gj-new">Live</span>
             </li>
             <li>
+              <a href={`${prefix}#qursus`} onClick={(e) => handleNav(e, `${prefix}#qursus`)}>
+                Kelas Qursus
+              </a>
+            </li>
+            <li>
+              <a href={`${prefix}#pricing`} onClick={(e) => handleNav(e, `${prefix}#pricing`)}>
+                Biaya &amp; Beasiswa
+              </a>
+            </li>
+          </ul>
+          <ul>
+            <li>
               <a
                 href={variant === "subpage" ? "/artikel" : "#artikel"}
                 onClick={(e) => handleNav(e, variant === "subpage" ? "/artikel" : "#artikel")}
@@ -104,26 +116,6 @@ export function Footer({
                 FAQ
               </a>
             </li>
-          </ul>
-          <ul>
-            <li>
-              <a href={`${prefix}#qursus`} onClick={(e) => handleNav(e, `${prefix}#qursus`)}>
-                Kelas Qursus
-              </a>
-            </li>
-            <li>
-              <i className="gj-dot" />{" "}
-              <a href={`${prefix}#pricing`} onClick={(e) => handleNav(e, `${prefix}#pricing`)}>
-                Biaya &amp; Beasiswa
-              </a>
-            </li>
-            <li>
-              <a href="/claim-voucher" onClick={(e) => handleNav(e, "/claim-voucher")}>
-                Klaim Voucher
-              </a>
-            </li>
-          </ul>
-          <ul className="gj-foot-col-legal">
             <li>
               <a href={GONGAJI_LINKS.playStore} target="_blank" rel="noopener noreferrer">
                 Google Play
@@ -133,6 +125,11 @@ export function Footer({
               <a href={GONGAJI_LINKS.appStore} target="_blank" rel="noopener noreferrer">
                 App Store
               </a>
+            </li>
+          </ul>
+          <ul className="gj-foot-col-legal">
+            <li>
+              <a href={mail}>Kontak Kami</a>
             </li>
             <li>
               <a href="https://info.gongaji.id/privacy-policy" target="_blank" rel="noopener noreferrer">

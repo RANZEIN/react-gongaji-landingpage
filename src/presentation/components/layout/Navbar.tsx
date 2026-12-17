@@ -24,16 +24,6 @@ const PROGRAM_MENU_ITEMS = [
   },
 ] as const
 
-const VOUCHER_MENU_ITEMS = [
-  {
-    label: "Klaim Voucher",
-    desc: "Aktivasi voucher QuLib Premium & VR",
-    href: "/claim-voucher",
-    matchPaths: ["/claim-voucher", "/claim-voucher-vr"],
-    icon: ICON.book,
-  },
-] as const
-
 export interface NavbarProps {
   variant?: "landing" | "subpage"
   navRef?: RefObject<HTMLElement>
@@ -50,7 +40,7 @@ export function Navbar({
   onNavigate,
 }: NavbarProps) {
   const [subpageSolid, setSubpageSolid] = useState(false)
-  const [openMenu, setOpenMenu] = useState<"program" | "voucher" | "mobile" | null>(null)
+  const [openMenu, setOpenMenu] = useState<"program" | "mobile" | null>(null)
   const headerInnerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -87,9 +77,6 @@ export function Navbar({
   const cleanPath =
     typeof window !== "undefined" ? (window.location.pathname.replace(/\/+$/, "") || "/").toLowerCase() : "/"
   const isArticleRoute = cleanPath.startsWith("/artikel")
-  const isVoucherActive = (entry: (typeof VOUCHER_MENU_ITEMS)[number]) =>
-        (entry.matchPaths as readonly string[]).includes(cleanPath)
-  const isVoucherRoute = VOUCHER_MENU_ITEMS.some(isVoucherActive)
 
   const renderProgramItems = () =>
     PROGRAM_MENU_ITEMS.map((entry) => {
@@ -123,34 +110,6 @@ export function Navbar({
           role="menuitem"
           className="gj-nav-menu-item"
           onClick={(e) => handleNav(e, target)}
-        >
-          <span className="gj-nav-menu-ico" aria-hidden="true">
-            <Svg d={entry.icon} size={15} />
-          </span>
-          <span className="gj-nav-menu-body">
-            <span className="gj-nav-menu-row">
-              <strong>{entry.label}</strong>
-            </span>
-            <small>{entry.desc}</small>
-          </span>
-          <span className="gj-nav-menu-arrow" aria-hidden="true">
-            <Svg d={ICON.right} size={13} stroke={1.8} />
-          </span>
-        </a>
-      )
-    })
-
-  const renderVoucherItems = () =>
-    VOUCHER_MENU_ITEMS.map((entry) => {
-      const active = isVoucherActive(entry)
-      return (
-        <a
-          key={entry.href}
-          href={entry.href}
-          role="menuitem"
-          aria-current={active ? "page" : undefined}
-          className={"gj-nav-menu-item" + (active ? " is-current" : "")}
-          onClick={(e) => handleNav(e, entry.href)}
         >
           <span className="gj-nav-menu-ico" aria-hidden="true">
             <Svg d={entry.icon} size={15} />
@@ -225,23 +184,14 @@ export function Navbar({
               </div>
             ) : null}
           </div>
-
-          <a
-            className={"gj-link" + (isVoucherRoute ? " is-current" : "")}
-            href="/claim-voucher"
-            aria-current={isVoucherRoute ? "page" : undefined}
-            onClick={(e) => handleNav(e, "/claim-voucher")}
-          >
-            Klaim Voucher
-          </a>
         </nav>
 
         <div className="gj-tools">
           <div className="gj-nav-drop gj-nav-mobile-only">
             <button
               type="button"
-              className={"gj-round" + (isVoucherRoute ? " is-current" : "")}
-              aria-label="Menu Program & Voucher"
+              className="gj-round"
+              aria-label="Menu Program"
               aria-expanded={openMenu === "mobile"}
               aria-haspopup="menu"
               onClick={() => setOpenMenu((prev) => (prev === "mobile" ? null : "mobile"))}
@@ -249,17 +199,12 @@ export function Navbar({
               <Svg d={openMenu === "mobile" ? ICON.close : ICON.menu} size={15} />
             </button>
             {openMenu === "mobile" ? (
-              <div className="gj-nav-menu is-mobile" role="menu" aria-label="Menu Program dan Voucher Gongaji">
+              <div className="gj-nav-menu is-mobile" role="menu" aria-label="Menu Program Gongaji">
                 <div className="gj-nav-menu-head">
                   <span>Program Gongaji</span>
                   <small>{PROGRAM_MENU_ITEMS.length} program</small>
                 </div>
                 <div className="gj-nav-menu-list">{renderProgramItems()}</div>
-                <div className="gj-nav-menu-head">
-                  <span>Layanan Voucher</span>
-                  <small>{VOUCHER_MENU_ITEMS.length} layanan</small>
-                </div>
-                <div className="gj-nav-menu-list">{renderVoucherItems()}</div>
               </div>
             ) : null}
           </div>

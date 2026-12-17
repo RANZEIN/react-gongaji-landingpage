@@ -125,12 +125,12 @@ export function PhilosophySection({
                 >
                   <span className="gj-info-dot" />
                   <b>
-                    Gongaji
+                    Go Ngaji
                     <br />
                     App
                   </b>
-                  <small>4.8★ · Gratis</small>
-                  <p>Mushaf digital, target khatam, audio murottal, Qu-Lib 300+ buku, &amp; jadwal shalat.</p>
+                  <small>4.8★ · Ibadah Harian</small>
+                  <p>Mushaf digital, target tilawah &amp; hafalan, audio murottal, Qu-Lib, &amp; jadwal shalat.</p>
                 </div>
               )
             }
@@ -171,7 +171,16 @@ export function PhilosophySection({
                 >
                   <div className="gj-s2-top">
                     <span className="gj-s2-pill">{card.badge}</span>
-                    <img src={asset(card.icon)} alt="" width={44} height={44} className="gj-s2-ico" loading="lazy" decoding="async" />
+                    <img
+                      src={asset(card.icon)}
+                      alt=""
+                      width={44}
+                      height={44}
+                      className="gj-s2-ico"
+                      style={{ borderRadius: "50%", objectFit: "cover", objectPosition: "top center" }}
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
                   <div className="gj-s2-copy">
                     <b>{card.title}</b>

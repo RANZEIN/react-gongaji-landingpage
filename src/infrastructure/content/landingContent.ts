@@ -69,9 +69,9 @@ export const DECK1_ASSETS = [
   {
     kind: "showcase" as const,
     theme: "mint" as const,
-    badge: "QR CONTENT",
-    title: "QR Content",
-    sub: "Pindai Video & Materi Ngaji",
+    badge: "QR READER",
+    title: "QR Reader",
+    sub: "Pindai QR Mushaf & Buku",
     icon: "icons/qr.webp",
   },
   {
@@ -89,7 +89,7 @@ export const DECK1_ASSETS = [
     theme: "dark" as const,
     badge: "VR MANASIK",
     title: "VR Haji Umrah",
-    sub: "Simulasi Tawaf & Sa’i 3D",
+    sub: "Simulasi Manasik 3D",
     icon: "icons/vr.webp",
   },
   {
@@ -97,7 +97,7 @@ export const DECK1_ASSETS = [
     badge: "QU-LIB",
     title: "Qu-Lib",
     sub: "300+ buku & referensi Islami",
-    chips: ["Tafsir & Sirah", "Gratis di Aplikasi"],
+    chips: ["Tafsir & Sirah", "Baca Offline"],
     icon: "icons/sirah.webp",
   },
   {
@@ -149,7 +149,7 @@ export const DECK2_CARDS = [
     kind: "features" as const,
     badge: "IBADAH HARIAN",
     title: "Panduan Ibadah Harian",
-    sub: "Shalat, Kiblat, Doa & Manasik",
+    sub: "Shalat, Kiblat, Dzikir & VR",
     icons: [
       "icons/jadwal-sholat.webp",
       "icons/arah-kiblat.webp",
@@ -172,7 +172,7 @@ export const DECK2_CARDS = [
     title: "Qari Pilihan",
     sub: "Putar & ulangi per ayat",
     meta: "Syekh Abu Bakr al-Shatri",
-    icon: "icons/dzikir.webp",
+    icon: "app/murottal-qari.webp",
   },
   {
     kind: "photo" as const,
@@ -193,7 +193,7 @@ export const DECK2_CARDS = [
     badge: "QU-LIB",
     title: "300+ Buku Islami",
     sub: "Tafsir, sirah & bacaan offline",
-    meta: "Tersedia di Gongaji App",
+    meta: "Tersedia di Go Ngaji",
     icon: "icons/sirah.webp",
   },
 ] as const

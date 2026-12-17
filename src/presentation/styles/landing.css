@@ -558,6 +558,62 @@
   background: #ffda03;
 }
 
+.gj-s1-sunburst .gj-s1-bar {
+  background: rgba(20, 20, 20, 0.14);
+}
+
+.gj-s1-sunburst .gj-s1-bar i {
+  background: #141414;
+}
+
+.gj-s1-sunburst .gj-s1-foot span {
+  color: rgba(20, 20, 20, 0.78);
+  font-weight: 600;
+}
+
+.gj-s1-note {
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #fff;
+}
+
+.gj-s1-note strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.gj-s1-note small {
+  font-size: 11px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.gj-s1-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.gj-s1-steps span {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.gj-s1-steps span.is-on {
+  background: #ffda03;
+  color: #141414;
+  font-weight: 600;
+}
+
 .gj-s1-chips {
   display: flex;
   flex-direction: column;

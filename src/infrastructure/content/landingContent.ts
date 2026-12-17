@@ -47,19 +47,22 @@ export const DOWNLOAD_OPTIONS: readonly DownloadPlatformOption[] = [
 
 export const DECK1_ASSETS = [
   {
-    kind: "showcase" as const,
+    kind: "tilawah" as const,
     theme: "sunburst" as const,
     badge: "TILAWAH",
-    title: "Target Tilawah",
-    sub: "Progres Khatam Harian",
+    title: "Target Khatam",
+    sub: "30 Hari · Juz 12",
+    pct: 72,
+    meta: "72% Selesai",
     icon: "icons/tafsir.webp",
   },
   {
-    kind: "showcase" as const,
+    kind: "hafalan" as const,
     theme: "sky" as const,
     badge: "HAFALAN",
     title: "Mushaf Hafalan",
     sub: "Mode Tikrar & Evaluasi",
+    chips: ["An-Naba : 1–10", "Ulangi 5×"],
     icon: "icons/hadist.webp",
   },
   {
@@ -71,19 +74,22 @@ export const DECK1_ASSETS = [
     icon: "icons/qr.webp",
   },
   {
-    kind: "showcase" as const,
+    kind: "article" as const,
     theme: "rose" as const,
     badge: "TAFSIR & ARTIKEL",
     title: "Tafsir & Kajian",
     sub: "Tadabbur Ayat & Artikel",
+    noteTitle: "Tafsir An-Naba",
+    noteLines: "Tadabbur & penjelasan ayat ringkas.",
     icon: "icons/artikel.webp",
   },
   {
-    kind: "showcase" as const,
+    kind: "steps" as const,
     theme: "dark" as const,
     badge: "VR MANASIK",
     title: "VR Haji Umrah",
     sub: "Simulasi Manasik 3D",
+    steps: ["Ihram & Wukuf", "Tawaf & Sa’i", "Tahalul"],
     icon: "icons/vr.webp",
   },
   {

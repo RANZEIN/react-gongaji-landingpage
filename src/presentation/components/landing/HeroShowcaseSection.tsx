@@ -83,6 +83,108 @@ export function HeroShowcaseSection({
 
         <div className="gj-deck" aria-hidden="true">
           {DECK1_ASSETS.map((item, i) => {
+            if (item.kind === "tilawah") {
+              return (
+                <div
+                  key={`${item.kind}-${i}`}
+                  ref={(el) => {
+                    deckRefs.current[i] = el
+                  }}
+                  className="gj-card gj-c1 gj-s1 gj-s1-sunburst"
+                >
+                  <div className="gj-s1-top">
+                    <span className="gj-s1-pill gj-s1-pill-ink">{item.badge}</span>
+                    <img src={asset(item.icon)} alt="" width={36} height={36} className="gj-s1-ico" decoding="async" />
+                  </div>
+                  <div className="gj-s1-copy gj-s1-copydark">
+                    <b>{item.title}</b>
+                    <small>{item.sub}</small>
+                  </div>
+                  <div className="gj-s1-foot">
+                    <div className="gj-s1-bar">
+                      <i style={{ width: `${item.pct}%` }} />
+                    </div>
+                    <span>{item.meta}</span>
+                  </div>
+                </div>
+              )
+            }
+            if (item.kind === "hafalan") {
+              return (
+                <div
+                  key={`${item.kind}-${i}`}
+                  ref={(el) => {
+                    deckRefs.current[i] = el
+                  }}
+                  className="gj-card gj-c1 gj-s1 gj-s1-sky"
+                >
+                  <div className="gj-s1-top">
+                    <span className="gj-s1-pill">{item.badge}</span>
+                    <img src={asset(item.icon)} alt="" width={36} height={36} className="gj-s1-ico" decoding="async" />
+                  </div>
+                  <div className="gj-s1-copy">
+                    <b>{item.title}</b>
+                    <small>{item.sub}</small>
+                  </div>
+                  <div className="gj-s1-chips">
+                    {item.chips.map((c) => (
+                      <span key={c}>{c}</span>
+                    ))}
+                  </div>
+                </div>
+              )
+            }
+            if (item.kind === "article") {
+              return (
+                <div
+                  key={`${item.kind}-${i}`}
+                  ref={(el) => {
+                    deckRefs.current[i] = el
+                  }}
+                  className="gj-card gj-c1 gj-s1 gj-s1-rose"
+                >
+                  <div className="gj-s1-top">
+                    <span className="gj-s1-pill">{item.badge}</span>
+                    <img src={asset(item.icon)} alt="" width={36} height={36} className="gj-s1-ico" decoding="async" />
+                  </div>
+                  <div className="gj-s1-note">
+                    <strong>{item.noteTitle}</strong>
+                    <small>{item.noteLines}</small>
+                  </div>
+                  <div className="gj-s1-copy gj-s1-copy-sm">
+                    <b>{item.title}</b>
+                    <small>{item.sub}</small>
+                  </div>
+                </div>
+              )
+            }
+            if (item.kind === "steps") {
+              return (
+                <div
+                  key={`${item.kind}-${i}`}
+                  ref={(el) => {
+                    deckRefs.current[i] = el
+                  }}
+                  className="gj-card gj-c1 gj-s1 gj-s1-dark"
+                >
+                  <div className="gj-s1-top">
+                    <span className="gj-s1-pill gj-s1-pill-gold">{item.badge}</span>
+                    <img src={asset(item.icon)} alt="" width={34} height={34} className="gj-s1-ico" decoding="async" />
+                  </div>
+                  <div className="gj-s1-steps">
+                    {item.steps.map((st, si) => (
+                      <span key={st} className={si === 0 ? "is-on" : ""}>
+                        {st}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="gj-s1-copy gj-s1-copy-sm">
+                    <b>{item.title}</b>
+                    <small>{item.sub}</small>
+                  </div>
+                </div>
+              )
+            }
             if (item.kind === "features") {
               return (
                 <div
@@ -135,35 +237,21 @@ export function HeroShowcaseSection({
               )
             }
             if (item.kind === "showcase") {
-              const isMint = item.theme === "mint"
-              const isLight = isMint || item.theme === "sunburst"
-              const bgCls =
-                item.theme === "mint"
-                  ? "gj-s1-mint"
-                  : item.theme === "sunburst"
-                    ? "gj-s1-sunburst"
-                    : item.theme === "sky"
-                      ? "gj-s1-sky"
-                      : item.theme === "rose"
-                        ? "gj-s1-rose"
-                        : "gj-s1-dark"
               return (
                 <div
                   key={`${item.badge}-${i}`}
                   ref={(el) => {
                     deckRefs.current[i] = el
                   }}
-                  className={"gj-card gj-c1 gj-s1 " + bgCls}
+                  className="gj-card gj-c1 gj-s1 gj-s1-mint"
                 >
                   <div className="gj-s1-top">
-                    <span className={"gj-s1-pill " + (isLight ? "gj-s1-pill-ink" : item.theme === "dark" ? "gj-s1-pill-gold" : "")}>
-                      {item.badge}
-                    </span>
+                    <span className="gj-s1-pill gj-s1-pill-ink">{item.badge}</span>
                   </div>
-                  <div className={"gj-s1-heroico " + (isLight ? "is-mint" : "")}>
+                  <div className="gj-s1-heroico is-mint">
                     <img src={asset(item.icon)} alt="" width={60} height={60} className="gj-s1-bigico" decoding="async" />
                   </div>
-                  <div className={"gj-s1-copy gj-s1-copy-sm " + (isLight ? "gj-s1-copydark" : "")}>
+                  <div className="gj-s1-copy gj-s1-copy-sm gj-s1-copydark">
                     <b>{item.title}</b>
                     <small>{item.sub}</small>
                   </div>

@@ -52,10 +52,10 @@ export function Footer({
         <div className="gj-wrap gj-foot-grid">
           <div className="gj-foot-brand">
             <h2 className="gj-h4">
-              Baca. Belajar. Berbagi. <span className="gj-foot-dots">#JadiLebihMudah</span>
+              Sahabat Perjalanan Al-Qur’an. <span className="gj-foot-dots">#JadiLebihMudah</span>
             </h2>
             <p className="gj-small">
-              Membantu siapa pun membaca, belajar, dan berbagi kebaikan bersama Al-Qur’an. DonasiQu dikelola oleh Yayasan Quran Bina Bangsa (Qubba Foundation).
+              Jl. Babakan Sari 1 No. 71 Kiaracondong, Bandung 40283. DonasiQu dikelola oleh Yayasan Quran Bina Bangsa (Qubba Foundation).
             </p>
             <a className="gj-mail" href={mail}>
               {email}

@@ -1,8 +1,18 @@
+import type { MouseEvent } from "react"
+import { handleInternalNav } from "@/application/hooks/useRouter"
 import { GONGAJI_LINKS } from "@/infrastructure/config/gongajiConfig"
 import { ICON, Svg } from "@/presentation/components/ui/Icon"
 import { RevealWords } from "@/presentation/components/ui/RevealWords"
 
-export function QursusPricingSection() {
+export interface QursusPricingSectionProps {
+  onNavigate?: (to: string) => void
+}
+
+export function QursusPricingSection({ onNavigate }: QursusPricingSectionProps) {
+  const handleVoucher = (e: MouseEvent<HTMLAnchorElement>) => {
+    handleInternalNav(e, "/claim-voucher", onNavigate)
+  }
+
   return (
     <section id="pricing" className="gj-sec gj-price" aria-label="Biaya Program Qursus">
       <div className="gj-wrap gj-price-grid">
@@ -22,6 +32,9 @@ export function QursusPricingSection() {
           <div className="gj-btns gj-price-cta">
             <a className="gj-btn" href={GONGAJI_LINKS.qursusSignup} target="_blank" rel="noopener noreferrer">
               Daftar Qursus →
+            </a>
+            <a className="gj-ghost" href="/claim-voucher" onClick={handleVoucher}>
+              Klaim Voucher Mushaf
             </a>
           </div>
         </div>

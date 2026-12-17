@@ -35,11 +35,11 @@ export function HeroShowcaseSection({
       <div ref={pin1Ref} className="gj-pin" style={{ height }}>
         <div ref={heroTextRef} className="gj-hero">
           <h1 className="gj-h1">
-            <RevealWords parts={["Jalani hari bersama", "\n", "Al-Qur’an."]} />
+            <RevealWords parts={["Belajar Islam jadi mudah,", "\n", "dalam genggamanmu."]} />
           </h1>
           <div className="gj-hero-foot">
             <p className="gj-fade" style={{ ["--d" as string]: "1.9s" } as CSSProperties}>
-              Satu ekosistem Muslim untuk menjaga tilawah harian di Gongaji App, belajar mengaji terbimbing di Qursus, dan berbagi kebaikan lewat DonasiQu.
+              Sahabat perjalanan Al-Qur’an-mu. Platform digital Islami terlengkap untuk membaca, menghafal di Gongaji App, belajar terbimbing di Qursus, dan berbagi lewat DonasiQu.
             </p>
             <div className="gj-btns gj-fade" style={{ ["--d" as string]: "2.05s" } as CSSProperties}>
               <DownloadDropdown variant="pill" label="Unduh Gongaji App" align="center" />
@@ -49,28 +49,28 @@ export function HeroShowcaseSection({
             </div>
           </div>
         </div>
-        <span className="gj-tag gj-t1 gj-blue">@gongaji.app</span>
+        <span className="gj-tag gj-t1 gj-blue">@gongaji.official</span>
         <span className="gj-tag gj-t2 gj-mint">#JadiLebihMudah</span>
 
         <div ref={showTextRef} id="ekosistem" className="gj-show">
           <p className="gj-eyebrow">
-            <RevealWords parts={["APA ITU GONGAJI · EKOSISTEM DIGITAL"]} />
+            <RevealWords parts={["TENTANG APLIKASI · SAHABAT PERJALANAN AL-QUR’AN"]} />
           </p>
           <h2 className="gj-h2 gj-big">
-            <RevealWords parts={["Berawal dari aplikasi,", "\n", ["tumbuh jadi", "gj-red"], "\n", "ekosistem Al-Qur’an."]} at={4} />
+            <RevealWords parts={["Solusi cerdas", "\n", ["belajar Qur’an?", "gj-red"], "\n", "Gongaji jawabannya."]} at={4} />
           </h2>
           <p className="gj-body gj-wrapp">
             <RevealWords
-              parts={["Dari sahabat tilawah harian di Gongaji App, kini hadir Qursus untuk belajar mengaji bersama pengajar dan DonasiQu untuk menyalurkan kebaikan."]}
+              parts={["Dirancang untuk anak-anak, remaja, orang tua, hingga guru ngaji agar membaca, menghafal, dan memahami Al-Qur’an terasa lebih interaktif dan bermakna."]}
               at={12}
             />
           </p>
           <div className="gj-btns gj-late">
             <a className="gj-btn" href="#fitur">
-              Lihat Fitur App
+              Jelajahi 25+ Fitur
             </a>
             <a className="gj-ghost" href="#qursus">
-              Jelajahi Program
+              Gabung Qursus
             </a>
           </div>
         </div>

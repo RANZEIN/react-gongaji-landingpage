@@ -9,6 +9,7 @@ import { DONASIQU_CAMPAIGNS } from "@/infrastructure/content/landingContent"
 import { DonasiQuSection } from "@/presentation/components/landing/DonasiQuSection"
 import { DownloadSplitSection } from "@/presentation/components/landing/DownloadSplitSection"
 import { EcosystemBentoSection } from "@/presentation/components/landing/EcosystemBentoSection"
+import { FaqSection } from "@/presentation/components/landing/FaqSection"
 import { FeatureBandsSection } from "@/presentation/components/landing/FeatureBandsSection"
 import { FeaturedArticlesSection } from "@/presentation/components/landing/FeaturedArticlesSection"
 import { GatewayBannerSection } from "@/presentation/components/landing/GatewayBannerSection"
@@ -63,7 +64,7 @@ export function LandingPage({
       className={"gj-root" + (dark ? " gj-dark" : "") + (className ? " " + className : "")}
       style={style}
     >
-      <Navbar variant="landing" navRef={refs.navRef} dark={dark} onToggleDark={toggleDark} />
+      <Navbar variant="landing" navRef={refs.navRef} dark={dark} onToggleDark={toggleDark} onNavigate={onNavigate} />
 
       <HeroShowcaseSection
         height={height}
@@ -112,11 +113,13 @@ export function LandingPage({
         wallRefs={refs.wall}
       />
 
-      <QursusPricingSection />
+      <QursusPricingSection onNavigate={onNavigate} />
 
       <DonasiQuSection asset={asset} campaigns={campaigns} onNavigate={onNavigate} />
 
       <FeaturedArticlesSection asset={asset} articles={articles} onNavigate={onNavigate} />
+
+      <FaqSection />
 
       <InteractiveHoopSection
         asset={asset}

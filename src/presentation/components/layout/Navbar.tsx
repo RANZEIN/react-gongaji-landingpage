@@ -9,6 +9,21 @@ import { ICON, Svg } from "@/presentation/components/ui/Icon"
 
 const PROGRAM_MENU_ITEMS = [
   {
+    label: "Qursus",
+    desc: "Kelas mengaji live terbimbing pengajar",
+    href: "#qursus",
+    icon: ICON.spark,
+  },
+  {
+    label: "DonasiQu",
+    desc: "Kanal sedekah & wakaf transparan",
+    href: "#donasiqu",
+    icon: ICON.heart,
+  },
+] as const
+
+const VOUCHER_MENU_ITEMS = [
+  {
     label: "Klaim Voucher",
     desc: "Aktivasi voucher QuLib Premium & VR",
     href: "/claim-voucher",
@@ -39,7 +54,7 @@ export function Navbar({
   onNavigate,
 }: NavbarProps) {
   const [subpageSolid, setSubpageSolid] = useState(false)
-  const [openMenu, setOpenMenu] = useState<"program" | "mobile" | null>(null)
+  const [openMenu, setOpenMenu] = useState<"program" | "voucher" | "mobile" | null>(null)
   const headerInnerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -76,122 +91,176 @@ export function Navbar({
   const cleanPath =
     typeof window !== "undefined" ? (window.location.pathname.replace(/\/+$/, "") || "/").toLowerCase() : "/"
   const isArticleRoute = cleanPath.startsWith("/artikel")
-  const isEntryActive = (entry: (typeof PROGRAM_MENU_ITEMS)[number]) =>
+  const isVoucherActive = (entry: (typeof VOUCHER_MENU_ITEMS)[number]) =>
     "matchPaths" in entry
       ? (entry.matchPaths as readonly string[]).includes(cleanPath)
       : cleanPath === entry.href
-  const isProgramRoute = PROGRAM_MENU_ITEMS.some(isEntryActive)
+    const isVoucherRoute = VOUCHER_MENU_ITEMS.some(isVoucherActive)
 
-  const renderProgramItems = () =>
-    PROGRAM_MENU_ITEMS.map((entry) => {
-      const active = isEntryActive(entry)
-      return (
-        <a
-          key={entry.href}
-          href={entry.href}
-          role="menuitem"
-          aria-current={active ? "page" : undefined}
-          className={"gj-nav-menu-item" + (active ? " is-current" : "")}
-          onClick={(e) => handleNav(e, entry.href)}
-        >
-          <span className="gj-nav-menu-ico" aria-hidden="true">
-            <Svg d={entry.icon} size={15} />
-          </span>
-          <span className="gj-nav-menu-body">
-            <span className="gj-nav-menu-row">
-              <strong>{entry.label}</strong>
+    const renderProgramItems = () =>
+      PROGRAM_MENU_ITEMS.map((entry) => {
+        const target = variant === "subpage" ? "/" + entry.href : entry.href
+        return (
+          <a
+            key={entry.href}
+            href={target}
+            role="menuitem"
+            className="gj-nav-menu-item"
+            onClick={(e) => handleNav(e, target)}
+          >
+            <span className="gj-nav-menu-ico" aria-hidden="true">
+              <Svg d={entry.icon} size={15} />
             </span>
-            <small>{entry.desc}</small>
-          </span>
-          <span className="gj-nav-menu-arrow" aria-hidden="true">
-            <Svg d={ICON.right} size={13} stroke={1.8} />
-          </span>
-        </a>
-      )
-    })
+            <span className="gj-nav-menu-body">
+              <span className="gj-nav-menu-row">
+                <strong>{entry.label}</strong>
+              </span>
+              <small>{entry.desc}</small>
+            </span>
+            <span className="gj-nav-menu-arrow" aria-hidden="true">
+              <Svg d={ICON.right} size={13} stroke={1.8} />
+            </span>
+          </a>
+        )
+      })
 
-  const brandHref = variant === "subpage" ? "/" : "#top"
-  const cls = variant === "subpage" ? `gj-nav gj-subnav${subpageSolid ? " gj-solid" : ""}` : "gj-nav"
+    const renderVoucherItems = () =>
+      VOUCHER_MENU_ITEMS.map((entry) => {
+        const active = isVoucherActive(entry)
+        return (
+          <a
+            key={entry.href}
+            href={entry.href}
+            role="menuitem"
+            aria-current={active ? "page" : undefined}
+            className={"gj-nav-menu-item" + (active ? " is-current" : "")}
+            onClick={(e) => handleNav(e, entry.href)}
+          >
+            <span className="gj-nav-menu-ico" aria-hidden="true">
+              <Svg d={entry.icon} size={15} />
+            </span>
+            <span className="gj-nav-menu-body">
+              <span className="gj-nav-menu-row">
+                <strong>{entry.label}</strong>
+              </span>
+              <small>{entry.desc}</small>
+            </span>
+            <span className="gj-nav-menu-arrow" aria-hidden="true">
+              <Svg d={ICON.right} size={13} stroke={1.8} />
+            </span>
+          </a>
+        )
+      })
 
-  return (
-    <header ref={variant === "landing" ? navRef : undefined} className={cls}>
-      <div ref={headerInnerRef} className="gj-nav-inner">
-        <a className="gj-brand" href={brandHref} onClick={(e) => handleNav(e, brandHref)} aria-label="Gongaji — Beranda">
-          <BrandLogo dark={dark} />
-        </a>
-        <nav className="gj-links" aria-label="Navigasi utama">
-          {NAV_ITEMS.map((item) => {
-            const isMail = item.href.startsWith("mailto:")
-            const target =
-              variant === "subpage"
-                ? item.label === "Artikel"
-                  ? "/artikel"
-                  : isMail
-                    ? item.href
-                    : "/" + item.href
-                : item.href
-            const isCurrent = variant === "subpage" && item.label === "Artikel" && isArticleRoute
+    const brandHref = variant === "subpage" ? "/" : "#top"
+    const cls = variant === "subpage" ? `gj-nav gj-subnav${subpageSolid ? " gj-solid" : ""}` : "gj-nav"
 
-            return (
-              <a
-                key={item.label}
-                className={"gj-link" + (isCurrent ? " is-current" : "")}
-                href={target}
-                aria-current={isCurrent ? "page" : undefined}
-                onClick={(e) => handleNav(e, target)}
+    return (
+      <header ref={variant === "landing" ? navRef : undefined} className={cls}>
+        <div ref={headerInnerRef} className="gj-nav-inner">
+          <a className="gj-brand" href={brandHref} onClick={(e) => handleNav(e, brandHref)} aria-label="Gongaji — Beranda">
+            <BrandLogo dark={dark} />
+          </a>
+          <nav className="gj-links" aria-label="Navigasi utama">
+            {NAV_ITEMS.map((item) => {
+              const isMail = item.href.startsWith("mailto:")
+              const target =
+                variant === "subpage"
+                  ? item.label === "Artikel"
+                    ? "/artikel"
+                    : isMail
+                      ? item.href
+                      : "/" + item.href
+                  : item.href
+              const isCurrent = variant === "subpage" && item.label === "Artikel" && isArticleRoute
+
+              return (
+                <a
+                  key={item.label}
+                  className={"gj-link" + (isCurrent ? " is-current" : "")}
+                  href={target}
+                  aria-current={isCurrent ? "page" : undefined}
+                  onClick={(e) => handleNav(e, target)}
+                >
+                  {item.live ? <i className="gj-dot" aria-hidden="true" /> : null}
+                  {item.label}
+                </a>
+              )
+            })}
+
+            <div className="gj-nav-drop">
+              <button
+                type="button"
+                className={"gj-link gj-nav-trigger" + (openMenu === "program" ? " is-open" : "")}
+                aria-expanded={openMenu === "program"}
+                aria-haspopup="menu"
+                onClick={() => setOpenMenu((prev) => (prev === "program" ? null : "program"))}
               >
-                {item.live ? <i className="gj-dot" aria-hidden="true" /> : null}
-                {item.label}
-              </a>
-            )
-          })}
+                Program
+                <Svg d={ICON.down} size={13} stroke={1.8} />
+              </button>
+              {openMenu === "program" ? (
+                <div className="gj-nav-menu" role="menu" aria-label="Program Ekosistem Gongaji">
+                  <div className="gj-nav-menu-head">
+                    <span>Program Gongaji</span>
+                    <small>2 program</small>
+                  </div>
+                  <div className="gj-nav-menu-list">{renderProgramItems()}</div>
+                </div>
+              ) : null}
+            </div>
 
-          <div className="gj-nav-drop">
-            <button
-              type="button"
-              className={
-                "gj-link gj-nav-trigger" +
-                (openMenu === "program" ? " is-open" : "") +
-                (isProgramRoute ? " is-current" : "")
-              }
-              aria-expanded={openMenu === "program"}
-              aria-haspopup="menu"
-              onClick={() => setOpenMenu((prev) => (prev === "program" ? null : "program"))}
-            >
-              Voucher
-              <Svg d={ICON.down} size={13} stroke={1.8} />
-            </button>
-            {openMenu === "program" ? (
-              <div className="gj-nav-menu" role="menu" aria-label="Layanan Voucher Gongaji">
+            <div className="gj-nav-drop">
+              <button
+                type="button"
+                className={
+                  "gj-link gj-nav-trigger" +
+                    (openMenu === "voucher" ? " is-open" : "") +
+                  (isVoucherRoute ? " is-current" : "")
+                }
+                aria-expanded={openMenu === "voucher"}
+                aria-haspopup="menu"
+                onClick={() => setOpenMenu((prev) => (prev === "voucher" ? null : "voucher"))}
+              >
+                Voucher
+                <Svg d={ICON.down} size={13} stroke={1.8} />
+              </button>
+                { openMenu === "voucher" ? (
+                  <div className="gj-nav-menu" role="menu" aria-label="Layanan Voucher Gongaji">
+                    <div className="gj-nav-menu-head">
+                      <span>Voucher &amp; Premium</span>
+                      <small>2 layanan</small>
+                    </div>
+                    <div className="gj-nav-menu-list">{renderVoucherItems()}</div>
+                  </div>
+                ) : null}
+            </div>
+          </nav>
+
+          <div className="gj-tools">
+            <div className="gj-nav-drop gj-nav-mobile-only">
+              <button
+                type="button"
+                className={"gj-round" + (isVoucherRoute ? " is-current" : "")}
+                aria-label="Menu Program & Voucher"
+                aria-expanded={openMenu === "mobile"}
+                aria-haspopup="menu"
+                onClick={() => setOpenMenu((prev) => (prev === "mobile" ? null : "mobile"))}
+              >
+                <Svg d={openMenu === "mobile" ? ICON.close : ICON.menu} size={15} />
+              </button>
+              {openMenu === "mobile" ? (
+              <div className="gj-nav-menu is-mobile" role="menu" aria-label="Menu Program dan Voucher Gongaji">
+                <div className="gj-nav-menu-head">
+                  <span>Program Gongaji</span>
+                  <small>2 program</small>
+                </div>
+                <div className="gj-nav-menu-list">{renderProgramItems()}</div>
                 <div className="gj-nav-menu-head">
                   <span>Voucher &amp; Premium</span>
                   <small>2 layanan</small>
                 </div>
-                <div className="gj-nav-menu-list">{renderProgramItems()}</div>
-              </div>
-            ) : null}
-          </div>
-        </nav>
-
-        <div className="gj-tools">
-          <div className="gj-nav-drop gj-nav-mobile-only">
-            <button
-              type="button"
-              className={"gj-round" + (isProgramRoute ? " is-current" : "")}
-              aria-label="Menu Voucher & Premium"
-              aria-expanded={openMenu === "mobile"}
-              aria-haspopup="menu"
-              onClick={() => setOpenMenu((prev) => (prev === "mobile" ? null : "mobile"))}
-            >
-              <Svg d={openMenu === "mobile" ? ICON.close : ICON.menu} size={15} />
-            </button>
-            {openMenu === "mobile" ? (
-              <div className="gj-nav-menu is-mobile" role="menu" aria-label="Layanan Voucher Gongaji">
-                <div className="gj-nav-menu-head">
-                  <span>Voucher &amp; Premium</span>
-                  <small>2 layanan</small>
-                </div>
-                <div className="gj-nav-menu-list">{renderProgramItems()}</div>
+                <div className="gj-nav-menu-list">{renderVoucherItems()}</div>
               </div>
             ) : null}
           </div>
@@ -207,7 +276,7 @@ export function Navbar({
             <Svg d={ICON.sun} size={15} />
           </button>
         </div>
-      </div>
-    </header>
-  )
-}
+          </div>
+      </header>
+    )
+  }

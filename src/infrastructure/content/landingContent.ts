@@ -181,8 +181,8 @@ export const DECK2_CARDS = [
   {
     kind: "photo" as const,
     badge: "MUSHAF DIGITAL",
-    title: "Beragam pilihan Mushaf",
-    sub: "Pilihan mushaf Tilawah, Per ayat dan perkata",
+    title: "Beragam Pilihan Mushaf",
+    sub: "Mode tilawah, per ayat, hingga perkata",
     photo: "app/app-quran.webp",
   },
   {

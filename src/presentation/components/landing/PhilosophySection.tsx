@@ -99,9 +99,9 @@ export function PhilosophySection({
               at={7}
             />
           </p>
-          <a className="gj-textlink gj-late" href="#fitur">
+          {/* <a className="gj-textlink gj-late" href="#fitur">
             Lihat semua fitur
-          </a>
+          </a> */}
         </div>
 
         <div className="gj-doodles" aria-hidden="true">

@@ -95,7 +95,7 @@ export function PhilosophySection({
           </h2>
           <p className="gj-small gj-wrapv">
             <RevealWords
-              parts={["Tanpa ribet—cukup buka aplikasi untuk lanjutkan bacaan terakhir, dengarkan murottal, atau catat progres hafalanmu."]}
+              parts={["Atur lokasi untuk jadwal shalat akurat, pilih mode mushaf yang nyaman, atau pindai QR mushaf untuk akses audio dan materi."]}
               at={7}
             />
           </p>

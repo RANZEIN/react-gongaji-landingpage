@@ -71,14 +71,12 @@ export const DECK1_ASSETS = [
     icon: "icons/qr.webp",
   },
   {
-    kind: "cutout" as const,
+    kind: "showcase" as const,
     theme: "rose" as const,
-    badge: "Qori",
-    sub: "",
-    inkPill: false,
-    darkText: false,
-    float: true,
-    path: "app/murottal-qari.webp",
+    badge: "TAFSIR & ARTIKEL",
+    title: "Tafsir & Kajian",
+    sub: "Tadabbur Ayat & Artikel",
+    icon: "icons/artikel.webp",
   },
   {
     kind: "showcase" as const,
@@ -98,9 +96,9 @@ export const DECK1_ASSETS = [
   },
   {
     kind: "features" as const,
-    badge: "IBADAH HARIAN",
-    title: "Ibadah Harian",
-    sub: "Shalat, Kiblat, Dzikir & Doa",
+    badge: "SHALAT & DZIKIR",
+    title: "Shalat & Dzikir",
+    sub: "Adzan, Kiblat, Doa & Tasbih",
     icons: [
       "icons/jadwal-sholat.webp",
       "icons/arah-kiblat.webp",

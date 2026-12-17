@@ -83,30 +83,6 @@ export function HeroShowcaseSection({
 
         <div className="gj-deck" aria-hidden="true">
           {DECK1_ASSETS.map((item, i) => {
-            if (item.kind === "cutout") {
-              return (
-                <div
-                  key={`${item.path}-${i}`}
-                  ref={(el) => {
-                    deckRefs.current[i] = el
-                  }}
-                  className="gj-card gj-c1 gj-s1-rose"
-                >
-                  <img
-                    src={asset(item.path)}
-                    alt=""
-                    width={240}
-                    height={254}
-                    className={item.float ? "gj-s1-mcut" : "gj-s1-cut"}
-                    decoding="async"
-                    draggable={false}
-                  />
-                  <div className="gj-s1-phead">
-                    <span className="gj-s1-pill">{item.badge}</span>
-                  </div>
-                </div>
-              )
-            }
             if (item.kind === "features") {
               return (
                 <div
@@ -168,7 +144,9 @@ export function HeroShowcaseSection({
                     ? "gj-s1-sunburst"
                     : item.theme === "sky"
                       ? "gj-s1-sky"
-                      : "gj-s1-dark"
+                      : item.theme === "rose"
+                        ? "gj-s1-rose"
+                        : "gj-s1-dark"
               return (
                 <div
                   key={`${item.badge}-${i}`}

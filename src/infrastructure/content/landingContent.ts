@@ -24,12 +24,10 @@ export const GONGAJI_LOGO = {
 } as const
 
 export const NAV_ITEMS: readonly NavItem[] = [
-  { label: "Tentang", href: "#ekosistem" },
   { label: "Fitur App", href: "#fitur", live: true },
   { label: "Qursus", href: "#qursus" },
   { label: "DonasiQu", href: "#donasiqu" },
   { label: "Artikel", href: "#artikel" },
-  { label: "Kontak", href: `mailto:${GONGAJI_LINKS.email}` },
 ]
 
 export const DOWNLOAD_OPTIONS: readonly DownloadPlatformOption[] = [

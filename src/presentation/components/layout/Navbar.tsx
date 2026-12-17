@@ -158,13 +158,13 @@ export function Navbar({
               aria-haspopup="menu"
               onClick={() => setOpenMenu((prev) => (prev === "program" ? null : "program"))}
             >
-              Program
+              Voucher
               <Svg d={ICON.down} size={13} stroke={1.8} />
             </button>
             {openMenu === "program" ? (
-              <div className="gj-nav-menu" role="menu" aria-label="Program dan Voucher Gongaji">
+              <div className="gj-nav-menu" role="menu" aria-label="Layanan Voucher Gongaji">
                 <div className="gj-nav-menu-head">
-                  <span>Program &amp; Layanan</span>
+                  <span>Voucher &amp; Premium</span>
                   <small>2 layanan</small>
                 </div>
                 <div className="gj-nav-menu-list">{renderProgramItems()}</div>
@@ -178,7 +178,7 @@ export function Navbar({
             <button
               type="button"
               className={"gj-round" + (isProgramRoute ? " is-current" : "")}
-              aria-label="Lihat semua program & fitur"
+              aria-label="Menu Voucher & Premium"
               aria-expanded={openMenu === "mobile"}
               aria-haspopup="menu"
               onClick={() => setOpenMenu((prev) => (prev === "mobile" ? null : "mobile"))}
@@ -186,9 +186,9 @@ export function Navbar({
               <Svg d={openMenu === "mobile" ? ICON.close : ICON.menu} size={15} />
             </button>
             {openMenu === "mobile" ? (
-              <div className="gj-nav-menu is-mobile" role="menu" aria-label="Program dan Layanan Gongaji">
+              <div className="gj-nav-menu is-mobile" role="menu" aria-label="Layanan Voucher Gongaji">
                 <div className="gj-nav-menu-head">
-                  <span>Program &amp; Layanan</span>
+                  <span>Voucher &amp; Premium</span>
                   <small>2 layanan</small>
                 </div>
                 <div className="gj-nav-menu-list">{renderProgramItems()}</div>

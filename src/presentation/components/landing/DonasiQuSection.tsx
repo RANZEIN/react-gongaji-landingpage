@@ -22,24 +22,24 @@ export function DonasiQuSection({ asset, campaigns }: DonasiQuSectionProps) {
             </h2>
           </div>
           <p className="gj-small gj-dqs-sub">
-            Platform donasi online, sedekah, dan wakaf bersama Yayasan Quran Bina Bangsa (Qubba Foundation) dengan rincian dana &amp; laporan penyaluran terbuka.
+            Kanal donasi, sedekah, dan wakaf bersama Yayasan Quran Bina Bangsa (Qubba Foundation) dengan rincian dana terbuka.
           </p>
         </div>
 
         <div className="gj-dqs-grid">
           <div className="gj-dqs-hero" data-rv>
             <span className="gj-dqs-pill">Segera Hadir</span>
-            <h3>Berbagi Lebih Dekat lewat DonasiQu</h3>
+            <h3>Salurkan kebaikan lebih aman &amp; transparan</h3>
             <p>
-              Sedang dipersiapkan sebagai kanal resmi sedekah, zakat, dan wakaf bersama Yayasan Quran Bina Bangsa dengan laporan penyaluran terbuka.
+              Mulai dari sedekah Subuh, sedekah Jumat, hingga wakaf—semua laporan penyaluran bisa kamu pantau langsung dari aplikasi.
             </p>
             <div className="gj-dqs-chips">
+              <span>Sedekah Subuh &amp; Jumat</span>
               <span>Wakaf &amp; Zakat</span>
-              <span>Sedekah Rutin</span>
               <span>Laporan Terbuka</span>
             </div>
             <div className="gj-dqs-actions">
-              <DownloadDropdown variant="pill" label="Ikuti Kabarnya di App" align="start" placement="top" />
+              <DownloadDropdown variant="pill" label="Ikuti Kabarnya di Go Ngaji" align="start" placement="top" />
             </div>
             <img
               src={asset("media/donasiqu-program.webp")}

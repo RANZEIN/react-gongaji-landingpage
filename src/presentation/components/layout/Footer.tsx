@@ -53,7 +53,7 @@ export function Footer({
         <div className="gj-wrap gj-foot-grid">
           <div className="gj-foot-brand">
             <h2 className="gj-h4">
-              Teman Ibadah &amp; Ngaji Harianmu. <span className="gj-foot-dots">#JadiLebihMudah</span>
+              Teman Ibadah Harianmu. <span className="gj-foot-dots">#JadiLebihMudah</span>
             </h2>
             <p className="gj-small">
               Jl. Babakan Sari 1 No. 71 Kiaracondong, Bandung 40283 · Yayasan Quran Bina Bangsa (Qubba Foundation).

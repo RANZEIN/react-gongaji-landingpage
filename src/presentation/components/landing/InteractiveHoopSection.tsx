@@ -45,7 +45,7 @@ export function InteractiveHoopSection({
                   <img src={asset("app/app-quran.webp")} alt="" width={44} height={44} loading="lazy" decoding="async" />
                   <small>#JADILEBIHMUDAH</small>
                 </span>
-                25+ Fitur di Gongaji App
+                25+ Fitur di Go Ngaji
                 <span className="gj-mthumbs">
                   <img src={asset("mentors/mentor-center.webp")} alt="" width={44} height={44} loading="lazy" decoding="async" />
                 </span>

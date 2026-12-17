@@ -123,8 +123,6 @@ export function LandingPage({
 
       <FeaturedArticlesSection asset={asset} articles={articles} onNavigate={onNavigate} />
 
-      <FaqSection />
-
       <InteractiveHoopSection
         asset={asset}
         limeRef={refs.limeRef}
@@ -133,6 +131,8 @@ export function LandingPage({
         ballsRef={refs.balls}
         subscribeHoopScore={subscribeHoopScore}
       />
+
+      <FaqSection />
 
       <DownloadSplitSection asset={asset} />
 

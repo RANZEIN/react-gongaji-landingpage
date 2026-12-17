@@ -6,19 +6,19 @@ import { RevealWords } from "@/presentation/components/ui/RevealWords"
 const FAQ_ITEMS = [
   {
     q: "Bagaimana cara klaim voucher Mushaf Syaamil?",
-    a: "Isi formulir di halaman Klaim Voucher pada web ini, atau pindai QR Code mushaf langsung dari menu Langganan di aplikasi Gongaji.",
+    a: "Isi formulir di halaman Klaim Voucher pada web ini, atau buka aplikasi Go Ngaji → Langganan → pindai QR Code pada mushaf kamu.",
   },
   {
     q: "Apakah jadwal kelas Qursus bisa diubah?",
-    a: "Jadwal tidak berubah otomatis di sistem, tetapi kamu bisa menghubungi guru ngaji untuk mengatur ulang maksimal satu kali.",
+    a: "Jadwal tidak berubah otomatis di sistem, tapi kamu bisa hubungi guru ngaji pendamping untuk atur ulang jadwal maksimal satu kali.",
   },
   {
     q: "Bagaimana cara mengakses VR Haji & Umrah?",
-    a: "Pemilik Mushaf Syaamil Haji & Umrah bisa mengaktifkan akses gratis 3 bulan lewat halaman Klaim Voucher VR, atau berlangganan Premium di aplikasi.",
+    a: "Pemilik Mushaf Syaamil Haji & Umrah bisa aktifkan akses gratis 3 bulan lewat halaman Klaim Voucher VR, atau aktifkan Premium di aplikasi.",
   },
   {
-    q: "Bagaimana jika QR Reader tidak bisa memindai?",
-    a: "Pastikan izin kamera untuk aplikasi Gongaji sudah aktif di pengaturan HP dan pencahayaan cukup terang saat memindai.",
+    q: "QR Reader tidak bisa memindai, apa yang perlu dicek?",
+    a: "Go Ngaji butuh akses kamera untuk memindai kode QR. Pastikan izin kamera aktif di Pengaturan HP dan pencahayaan cukup terang.",
   },
 ] as const
 

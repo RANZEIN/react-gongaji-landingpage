@@ -24,8 +24,9 @@ export const GONGAJI_LOGO = {
 } as const
 
 export const NAV_ITEMS: readonly NavItem[] = [
-  { label: "Ekosistem App", href: "#fitur", live: true },
+  { label: "Ekosistem", href: "#fitur", live: true },
   { label: "Artikel", href: "/artikel" },
+  { label: "Kontak", href: `mailto:${GONGAJI_LINKS.email}` },
 ]
 
 export const DOWNLOAD_OPTIONS: readonly DownloadPlatformOption[] = [

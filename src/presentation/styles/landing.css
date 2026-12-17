@@ -940,14 +940,13 @@
 
 .gj-trust-head {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 20px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
 }
 
 .gj-trust-desc {
-  max-width: 390px;
+  max-width: 520px;
 }
 
 .gj-logos {

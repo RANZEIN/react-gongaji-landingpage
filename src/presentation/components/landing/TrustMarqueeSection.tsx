@@ -36,11 +36,11 @@ export function TrustMarqueeSection({ asset }: TrustMarqueeSectionProps) {
               <RevealWords parts={["PARTNER KAMI ·", ["KOLABORASI KEBAIKAN", "gj-purplew"]]} />
             </p>
             <h2 className="gj-h2">
-              <RevealWords parts={["Dipercaya mitra", "\n", "pendidikan & wakaf."]} at={2} />
+              <RevealWords parts={["Tumbuh bersama", "\n", "lembaga terpercaya."]} at={2} />
             </h2>
           </div>
           <p className="gj-small gj-trust-desc gj-late">
-            Berkolaborasi dengan lembaga pendidikan Al-Qur’an dan filantropi untuk memperluas akses belajar yang amanah.
+            Berkolaborasi dengan mitra untuk memperluas akses belajar yang amanah.
           </p>
         </div>
       </div>

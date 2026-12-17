@@ -1,6 +1,5 @@
 import type { DonasiQuCampaign } from "@/domain/entities/ecosystem"
 import { DownloadDropdown } from "@/presentation/components/ui/DownloadDropdown"
-import { StackedEmptyState } from "@/presentation/components/ui/EmptyState"
 import { RevealWords } from "@/presentation/components/ui/RevealWords"
 
 export interface DonasiQuSectionProps {
@@ -26,7 +25,7 @@ export function DonasiQuSection({ asset, campaigns }: DonasiQuSectionProps) {
           </p>
         </div>
 
-        <div className="gj-dqs-grid">
+        <div className={"gj-dqs-grid" + (campaigns.length === 0 ? " is-single" : "")}>
           <div className="gj-dqs-hero" data-rv>
             <span className="gj-dqs-pill">Segera Hadir</span>
             <h3>Salurkan kebaikan lebih aman &amp; transparan</h3>
@@ -53,9 +52,9 @@ export function DonasiQuSection({ asset, campaigns }: DonasiQuSectionProps) {
             />
           </div>
 
-          <div className="gj-dqs-list" data-rv>
-            {campaigns.length > 0 ? (
-              campaigns.map((camp) => (
+          {campaigns.length > 0 ? (
+            <div className="gj-dqs-list" data-rv>
+              {campaigns.map((camp) => (
                 <article key={camp.id} className="gj-dqs-item">
                   <div className={"gj-dqs-thumb" + (camp.isIcon ? " is-icon" : "")}>
                     <img src={asset(camp.image)} alt={camp.title} width={76} height={76} loading="lazy" decoding="async" />
@@ -77,18 +76,9 @@ export function DonasiQuSection({ asset, campaigns }: DonasiQuSectionProps) {
                     </div>
                   </div>
                 </article>
-              ))
-            ) : (
-              <StackedEmptyState
-                icon="heart"
-                badge="Segera Hadir"
-                title="Program DonasiQu Sedang Disiapkan"
-                description="Penyaluran wakaf mushaf santri, kafalah guru ngaji, dan bantuan kemanusiaan akan segera dibuka saat DonasiQu resmi meluncur."
-                topics={["Wakaf Mushaf", "Kafalah Guru Ngaji", "Kemanusiaan"]}
-                stackTag="DonasiQu"
-              />
-            )}
-          </div>
+              ))}
+            </div>
+          ) : null}
         </div>
       </div>
     </section>

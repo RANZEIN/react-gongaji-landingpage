@@ -2044,6 +2044,10 @@
   align-items: stretch;
 }
 
+.gj-dqs-grid.is-single {
+  grid-template-columns: 1fr;
+}
+
 .gj-dqs-hero {
   position: relative;
   border-radius: 16px;

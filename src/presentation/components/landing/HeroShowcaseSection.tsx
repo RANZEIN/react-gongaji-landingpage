@@ -74,8 +74,8 @@ export function HeroShowcaseSection({
             </a>
           </div>
         </div>
-        <span className="gj-tag gj-t3 gj-soontag">Segera Hadir</span>
-        <span className="gj-tag gj-t4 gj-ink">50rb+ unduhan</span>
+        <span className="gj-tag gj-t3 gj-soontag">iOS &amp; Android</span>
+        <span className="gj-tag gj-t4 gj-ink">Rating 4.8★</span>
         <div className="gj-updown" aria-hidden="true">
           <Svg d={ICON.up} size={12} />
           <Svg d={ICON.down} size={12} />

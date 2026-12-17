@@ -20,9 +20,9 @@ const FALLBACK_TESTIMONIALS: readonly TestimonyItem[] = [
   },
   {
     quote:
-      "Murottal, target tilawah, dan materi di Gongaji App sangat membantu menjaga konsistensi membaca Al-Qur’an di tengah kesibukan.",
+      "Murottal, target tilawah, dan materi di Go Ngaji sangat membantu menjaga konsistensi membaca Al-Qur’an di tengah kesibukan.",
     name: "Budi Santoso",
-    position: "Pengguna Gongaji App",
+    position: "Pengguna Go Ngaji",
     avatar: "BS",
     stars: 5,
   },

@@ -12,7 +12,7 @@ export function DownloadSplitSection({ asset }: DownloadSplitSectionProps) {
       <div className="gj-wrap gj-duo-grid">
         <article className="gj-meet" data-rv>
           <div className="gj-duo-phones" aria-hidden="true">
-            <span className="gj-duo-pill">50rb+ Unduhan</span>
+            <span className="gj-duo-pill">Rating 4.8★</span>
             <IPhoneFrame className="gj-phone-back">
               <img src={asset("app/app-quran.webp")} alt="" width={210} height={380} loading="lazy" decoding="async" draggable={false} />
             </IPhoneFrame>

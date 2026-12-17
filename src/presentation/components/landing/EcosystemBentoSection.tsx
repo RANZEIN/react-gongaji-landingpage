@@ -91,7 +91,7 @@ export function EcosystemBentoSection({ asset }: EcosystemBentoSectionProps) {
               <IPhoneFrame className="gj-phone" darkScreen>
                 <div className="gj-ph-status">
                   <span>Ekosistem Gongaji</span>
-                  <span>50rb+ Unduhan</span>
+                  <span>iOS &amp; Android</span>
                 </div>
                 <div className="gj-ph-hero">
                   <small>Satu Ekosistem</small>

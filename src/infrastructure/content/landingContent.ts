@@ -101,16 +101,12 @@ export const DECK1_ASSETS = [
     icon: "icons/sirah.webp",
   },
   {
-    kind: "features" as const,
-    badge: "DZIKIR & KIBLAT",
-    title: "Kiblat & Wirid",
-    sub: "Kompas, Doa & Asmaul Husna",
-    icons: [
-      "icons/arah-kiblat.webp",
-      "icons/asmaul-husna.webp",
-      "icons/dzikir.webp",
-      "icons/tata-cara-sholat.webp",
-    ],
+    kind: "asmaul" as const,
+    badge: "ASMAUL HUSNA",
+    title: "99 Asmaul Husna",
+    sub: "Teks Arab, Arti & Audio",
+    names: ["Ar-Rahman · Maha Pengasih", "Ar-Rahim · Maha Penyayang", "Al-Malik · Maha Merajai"],
+    icon: "icons/asmaul-husna.webp",
   },
   {
     kind: "app" as const,

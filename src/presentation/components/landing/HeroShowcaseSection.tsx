@@ -185,7 +185,7 @@ export function HeroShowcaseSection({
                 </div>
               )
             }
-            if (item.kind === "features") {
+            if (item.kind === "asmaul") {
               return (
                 <div
                   key={`${item.kind}-${i}`}
@@ -196,12 +196,11 @@ export function HeroShowcaseSection({
                 >
                   <div className="gj-s1-top">
                     <span className="gj-s1-pill">{item.badge}</span>
+                    <img src={asset(item.icon)} alt="" width={36} height={36} className="gj-s1-ico" decoding="async" />
                   </div>
-                  <div className="gj-s1-tiles">
-                    {item.icons.map((ic) => (
-                      <span key={ic} className="gj-s1-tile">
-                        <img src={asset(ic)} alt="" width={34} height={34} className="gj-s1-timg" decoding="async" />
-                      </span>
+                  <div className="gj-s1-asmaul">
+                    {item.names.map((nm) => (
+                      <span key={nm}>{nm}</span>
                     ))}
                   </div>
                   <div className="gj-s1-copy gj-s1-copy-sm">

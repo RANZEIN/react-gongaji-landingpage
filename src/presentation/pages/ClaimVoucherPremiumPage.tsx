@@ -2,7 +2,7 @@ import "@/presentation/styles/subpages.css"
 
 import { useEffect } from "react"
 import { handleInternalNav } from "@/application/hooks/useRouter"
-import { buildAssetResolver, GONGAJI_LINKS } from "@/infrastructure/config/gongajiConfig"
+import { GONGAJI_LINKS } from "@/infrastructure/config/gongajiConfig"
 import { Footer } from "@/presentation/components/layout/Footer"
 import { Navbar } from "@/presentation/components/layout/Navbar"
 import { DownloadDropdown } from "@/presentation/components/ui/DownloadDropdown"
@@ -38,9 +38,7 @@ export function ClaimVoucherPremiumPage({
   dark,
   onToggleDark,
   onNavigate,
-  assetBase = "/assets/",
 }: ClaimVoucherPremiumPageProps) {
-  const asset = buildAssetResolver(assetBase)
 
   useEffect(() => {
     document.title = "Tingkatkan ke Premium — Gongaji"
@@ -141,26 +139,6 @@ export function ClaimVoucherPremiumPage({
 
               <div className="gj-upgrade-actions">
                 <DownloadDropdown variant="pill" label="Unduh Gongaji App" align="start" />
-                <div className="gj-store-row">
-                  <a
-                    className="gj-store-badge"
-                    href={GONGAJI_LINKS.playStore}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Unduh Gongaji App di Google Play"
-                  >
-                    <img src={asset("badges/google-play.svg")} alt="" height={40} decoding="async" />
-                  </a>
-                  <a
-                    className="gj-store-badge"
-                    href={GONGAJI_LINKS.appStore}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Unduh Gongaji App di App Store"
-                  >
-                    <img src={asset("badges/app-store.svg")} alt="" height={40} decoding="async" />
-                  </a>
-                </div>
               </div>
             </div>
           </section>

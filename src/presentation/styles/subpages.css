@@ -56,7 +56,14 @@
 }
 
 /* Shared 2-Column Subpage Cards (Claim Voucher, Premium, Coming Soon) */
-.gj-claim-grid,
+.gj-claim-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(24px, 4vw, 54px);
+  align-items: stretch;
+  margin-top: 12px;
+}
+
 .gj-cs-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
@@ -211,9 +218,19 @@
 }
 
 .gj-form-stack {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+.gj-claim-grid .gj-form-card {
+  height: 100%;
+}
+
+.gj-claim-grid .gj-form-card .gj-btn-full,
+.gj-upgrade-actions {
+  margin-top: auto;
 }
 
 .gj-input-row {

@@ -122,7 +122,7 @@ export const GATEWAY_SLIDES: readonly GatewaySlide[] = [
     video: "media/gongaji-fitur-demo-v4.mp4",
     alt: "Gongaji App — sahabat tilawah dan ibadah harian bersama Al-Qur’an",
     badge: "Gongaji App",
-    caption: "Tilawah harian, murottal, dan 25+ fitur ibadah",
+    caption: "Tilawah harian, murottal, dan panduan ibadah lengkap",
   },
   {
     path: "mentors/qursus-mentor.webp",

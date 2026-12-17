@@ -38,22 +38,22 @@ export function InteractiveHoopSection({
           <div ref={limeTrackRef} className="gj-mtrack">
             {[0, 1].map((rep) => (
               <span key={rep} className="gj-mrun" aria-hidden={rep === 1}>
-                Baca. Belajar. Berbagi.
+                Baca. Belajar. Istiqamah.
                 <span className="gj-mthumbs">
                   <i style={{ background: "#5145B9" }} />
                   <img src={asset("app/screen-gongaji.webp")} alt="" width={44} height={44} loading="lazy" decoding="async" />
                   <img src={asset("app/app-quran.webp")} alt="" width={44} height={44} loading="lazy" decoding="async" />
                   <small>#JADILEBIHMUDAH</small>
                 </span>
-                25+ Fitur di Go Ngaji
+                Tilawah, Hafalan &amp; Ibadah di Go Ngaji
                 <span className="gj-mthumbs">
                   <img src={asset("mentors/mentor-center.webp")} alt="" width={44} height={44} loading="lazy" decoding="async" />
                 </span>
-                Kelas Mengaji Qursus · 5 Jenjang
+                Kelas Mengaji Qursus · Terbimbing
                 <span className="gj-mthumbs">
                   <img src={asset("mentors/qursus-murid.webp")} alt="" width={44} height={44} loading="lazy" decoding="async" />
                 </span>
-                DonasiQu · Bersama Qubba Foundation
+                Qu-Lib · 300+ Buku Islami &amp; Tafsir
                 <span className="gj-mthumbs">
                   <img src={asset("mentors/teaching-mushaf.webp")} alt="" width={44} height={44} loading="lazy" decoding="async" />
                 </span>

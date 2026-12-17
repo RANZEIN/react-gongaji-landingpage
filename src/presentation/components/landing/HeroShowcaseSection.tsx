@@ -67,7 +67,7 @@ export function HeroShowcaseSection({
           </p>
           <div className="gj-btns gj-late">
             <a className="gj-btn" href="#fitur">
-              Jelajahi 25+ Fitur
+              Jelajahi Fitur
             </a>
             <a className="gj-ghost" href="#qursus">
               Gabung Qursus

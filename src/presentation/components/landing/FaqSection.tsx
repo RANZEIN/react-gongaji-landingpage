@@ -36,7 +36,7 @@ export function FaqSection() {
             <RevealWords parts={["Masih ada", "\n", "pertanyaan?"]} at={2} />
           </h2>
           <p className="gj-small">
-            Tim kami siap membantumu terkait aplikasi, kelas Qursus, klaim voucher mushaf, maupun program DonasiQu.
+            Tim kami siap membantumu terkait aplikasi Go Ngaji, kelas Qursus, maupun klaim voucher.
           </p>
           <div className="gj-btns gj-faq-cta">
             <a className="gj-btn" href={GONGAJI_LINKS.whatsappHref} target="_blank" rel="noopener noreferrer">

@@ -29,12 +29,12 @@ export function Footer({
           <div className="gj-wrap">
             <div className="gj-sub-cta">
               <div>
-                <span className="gj-duo-pill">Ekosistem Gongaji · App, Qursus &amp; DonasiQu</span>
+                <span className="gj-duo-pill">Ekosistem Gongaji · App &amp; Qursus</span>
                 <h2 className="gj-h3">
                   Baca Al-Qur’an &amp; Belajar <span>Lebih Terarah</span>
                 </h2>
                 <p className="gj-small">
-                  Nikmati 25+ fitur ibadah gratis di Gongaji App, kelas live Qursus 5–8 peserta, dan transparansi donasi DonasiQu.
+                  Nikmati fitur ibadah gratis di Go Ngaji App dan kelas live Qursus 5–8 peserta bersama pengajar.
                 </p>
               </div>
               <div className="gj-sub-cta-btns">

@@ -683,13 +683,13 @@
 
 .gj-foot-grid {
   display: grid;
-  grid-template-columns: 1.4fr 0.8fr 0.8fr 0.6fr;
-  gap: 32px;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 36px;
   position: relative;
 }
 
 .gj-foot-grid .gj-small {
-  max-width: 300px;
+  max-width: 340px;
   margin-top: 12px;
 }
 
@@ -1151,31 +1151,59 @@
   }
 
   .gj-foot-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 24px;
+  }
+
+  .gj-foot-brand {
+    grid-column: 1 / -1;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
   }
 
   .gj-copy {
     position: static;
     grid-column: 1 / -1;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
   }
 }
 
 @media (max-width: 767px) {
   .gj-nav {
-    height: 76px;
-    margin-bottom: -76px;
-    padding-top: 16px;
+    height: 68px;
+    margin-bottom: -68px;
+    padding: 0 clamp(18px, 5vw, 24px);
   }
 
   .gj-nav::before {
+    bottom: 0;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
-    background: rgba(246, 246, 245, 0.96);
+    background: var(--bg);
   }
 
   .dark .gj-nav::before,
   .gj-dark .gj-nav::before {
-    background: rgba(15, 15, 16, 0.95);
+    background: var(--bg);
+  }
+
+  .gj-nav-menu.is-mobile {
+    top: 64px;
+  }
+
+  .gj-foot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+
+  .gj-foot-col-legal {
+    grid-column: 1 / -1;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
   }
 
   .gj-duo-pill,

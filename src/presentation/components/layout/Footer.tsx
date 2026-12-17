@@ -50,7 +50,7 @@ export function Footer({
 
       <footer className="gj-foot">
         <div className="gj-wrap gj-foot-grid">
-          <div>
+          <div className="gj-foot-brand">
             <h2 className="gj-h4">
               Baca. Belajar. Berbagi. <span className="gj-foot-dots">#JadiLebihMudah</span>
             </h2>
@@ -93,7 +93,7 @@ export function Footer({
             </li>
             <li>
               <a href={`${prefix}#donasiqu`} onClick={(e) => handleNav(e, `${prefix}#donasiqu`)}>
-                DonasiQu <span className="gj-soon">Segera</span>
+                DonasiQu
               </a>
             </li>
             <li>
@@ -141,7 +141,7 @@ export function Footer({
             </li>
             <li>
               <a href="/coming-soon" onClick={(e) => handleNav(e, "/coming-soon")}>
-                Segera Hadir <span className="gj-soon">Info</span>
+                Segera Hadir
               </a>
             </li>
             <li>
@@ -149,11 +149,11 @@ export function Footer({
                 href={variant === "subpage" ? "/artikel" : "#artikel"}
                 onClick={(e) => handleNav(e, variant === "subpage" ? "/artikel" : "#artikel")}
               >
-                Artikel Islami <span className="gj-soon">Baru</span>
+                Artikel Islami
               </a>
             </li>
           </ul>
-          <ul>
+          <ul className="gj-foot-col-legal">
             <li>Qubba Foundation</li>
             <li>
               <a href={mail}>Kontak Kami</a>
@@ -161,8 +161,7 @@ export function Footer({
             <li>
               <a href="/AboutPatnershipGoNgaji" target="_blank" rel="noopener noreferrer">
                 Kemitraan &amp; Kolaborasi
-              </a>{" "}
-              <span className="gj-soon">Mitra</span>
+              </a>
             </li>
             <li>
               <a href="/PartnershipGuruNgajiGoNgaji" target="_blank" rel="noopener noreferrer">
